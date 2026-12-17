@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://*.execute-api.af-south-1.amazonaws.com https://*.execute-api.ap-east-1.amazonaws.com https://*.execute-api.ap-east-2.amazonaws.com https://*.execute-api.ap-northeast-1.amazonaws.com https://*.execute-api.ap-northeast-2.amazonaws.com https://*.execute-api.ap-northeast-3.amazonaws.com https://*.execute-api.ap-south-1.amazonaws.com https://*.execute-api.ap-south-2.amazonaws.com https://*.execute-api.ap-southeast-1.amazonaws.com https://*.execute-api.ap-southeast-2.amazonaws.com https://*.execute-api.ap-southeast-3.amazonaws.com https://*.execute-api.ap-southeast-4.amazonaws.com https://*.execute-api.ap-southeast-5.amazonaws.com https://*.execute-api.ap-southeast-6.amazonaws.com https://*.execute-api.ap-southeast-7.amazonaws.com https://*.execute-api.ca-central-1.amazonaws.com https://*.execute-api.ca-west-1.amazonaws.com https://*.execute-api.eu-central-1.amazonaws.com https://*.execute-api.eu-central-2.amazonaws.com https://*.execute-api.eu-north-1.amazonaws.com https://*.execute-api.eu-south-1.amazonaws.com https://*.execute-api.eu-south-2.amazonaws.com https://*.execute-api.eu-west-1.amazonaws.com https://*.execute-api.eu-west-2.amazonaws.com https://*.execute-api.eu-west-3.amazonaws.com https://*.execute-api.il-central-1.amazonaws.com https://*.execute-api.me-central-1.amazonaws.com https://*.execute-api.me-south-1.amazonaws.com https://*.execute-api.mx-central-1.amazonaws.com https://*.execute-api.sa-east-1.amazonaws.com https://*.execute-api.sa-west-1.amazonaws.com https://*.execute-api.us-east-1.amazonaws.com https://*.execute-api.us-east-2.amazonaws.com https://*.execute-api.us-west-1.amazonaws.com https://*.execute-api.us-west-2.amazonaws.com http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Bug Time Machine</title>
+  <meta name="description" content="Two checkout fixes pass the original cart. Inspect 100 holiday checkouts to find the 15 wrong receipts.">
+  <meta property="og:title" content="Bug Time Machine">
+  <meta property="og:description" content="Try the dashboard: recorded, scrubbed crashes from a demo store, replayed in your browser.">
+  <meta property="og:image" content="https://d3mmqpd155h0c0.cloudfront.net/cover.png">
+  <meta property="og:url" content="https://d3mmqpd155h0c0.cloudfront.net/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Cpath d='M9 16a7 7 0 1 0 2.1-5' fill='none' stroke='%2358a6ff' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M8 7v5h5' fill='none' stroke='%2358a6ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">⟲</span>
+      <div>
+        <h1>Bug Time Machine</h1>
+        <p class="sub" id="region-label">checkout-orders</p>
+      </div>
+    </div>
+    <form id="config" class="config" autocomplete="off">
+      <label>API URL <input id="api-url" type="url" placeholder="https://xxxx.execute-api.ap-southeast-2.amazonaws.com" required></label>
+      <label>Token <input id="api-token" type="password" placeholder="x-btm-token" autocomplete="off" required></label>
+      <button type="submit">Connect</button>
+      <span id="conn" class="conn" role="status">not connected</span>
+      <button id="change-conn" type="button" class="link-button" hidden>Change</button>
+    </form>
+  </header>
+
+  <section id="demo-note" hidden>
+    <div class="journey">
+      <div>
+        <div class="eyebrow">Winter sale &nbsp; / &nbsp; Recorded demo</div>
+        <div id="stepper" aria-hidden="true"></div>
+        <div id="guide" aria-live="polite">Loading the checkout…</div>
+      </div>
+      <aside id="basket">
+        <div class="store">Kurta &amp; Co. <small>WINTER ’26</small></div>
+        <div class="product"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="#243141" d="M20 8 5 17 11 29 17 26 16 52H44L43 26 49 29 55 17 40 8Q30 20 20 8"/><path fill="none" stroke="#778291" d="M20 9Q30 24 40 9M18 49H42"/></svg><span>Classic tee<small>Black · 2 × ₹799</small></span>₹1,598.00</div>
+        <div class="product"><svg viewBox="0 0 60 60" aria-hidden="true"><path fill="none" stroke="#647885" stroke-width="5" d="M39 19Q60 15 50 33L39 38"/><path fill="#90a5ae" d="M10 13H42V43Q26 54 10 43Z"/><ellipse fill="#324452" cx="26" cy="13" rx="16" ry="4"/><path stroke="#cad9dc" stroke-width="5" d="M18 20V44"/></svg><span>Steel mug<small>Brushed steel · 1 × ₹349.50</small></span>₹349.50</div>
+        <div class="sum">Subtotal <b>₹1,947.50</b></div>
+        <div class="promo">WINTER10 <b>10% off</b></div>
+        <div id="bill"></div>
+        <small>18% GST after discount · No payment collected</small>
+      </aside>
+    </div>
+    <div class="shortcut">
+      <button id="reset-tour">Start over</button>
+      <button id="view-checks">Original crash & fixes</button>
+      <a href="#developer">Developer dashboard ↓</a>
+    </div>
+  </section>
+
+  <dialog id="checks" aria-labelledby="checks-title">
+    <div class="panel-head">
+      <p class="eyebrow">Kurta &amp; Co. / Release review</p>
+      <button id="close-checks" type="button">Close</button>
+    </div>
+    <h2 id="checks-title">Which fix is safe to ship?</h2>
+    <p id="check-date" class="muted"></p>
+    <div class="build-options" role="group" aria-label="Choose test results">
+      <button id="original" type="button" aria-pressed="true">Original</button>
+      <button id="bypass" type="button" aria-pressed="false">Skip discount</button>
+      <button id="patched" type="button" aria-pressed="false">Half-up fix</button>
+    </div>
+    <div id="check-report" aria-live="polite"></div>
+    <p class="muted small">Run <code>make sale-check</code> locally to repeat these tests. The gift service uses a separate FastAPI app. The privacy check runs independently of both builds.</p>
+  </dialog>
+
+  <section id="developer" class="judge" aria-labelledby="judge-title">
+    <h2 id="judge-title">Send a test crash</h2>
+    <div id="rush-box" hidden><button id="rush">Simulate 25 failed checkouts</button> <span id="rush-result" role="status">Browser only · No live traffic</span></div>
+
+    <div class="judge-buttons">
+      <button class="trigger" data-scenario="checkout-gst-decimal">
+        <strong>Checkout with a coupon</strong><span>Decimal price × float rate → TypeError</span>
+      </button>
+      <button class="trigger" data-scenario="payment-webhook-unsigned-ping">
+        <strong>Payment webhook ping</strong><span>No signature header → KeyError</span>
+      </button>
+      <button class="trigger" data-scenario="refund-rupee-string">
+        <strong>Refund of "₹1,299.00"</strong><span>Formatted amount → InvalidOperation</span>
+      </button>
+      <button class="trigger canary" data-scenario="pii-canary">
+        <strong>Crash with personal data</strong><span>Skips the scrubber on purpose; must be blocked</span>
+      </button>
+    </div>
+    <p id="trigger-status" class="hint" role="status"></p>
+  </section>
+
+  <main class="layout">
+    <section class="panel list-panel" aria-labelledby="list-title">
+      <div class="panel-head">
+        <h2 id="list-title">Crashes</h2>
+        <span id="list-meta" class="muted"></span>
+      </div>
+      <div id="impact" hidden>
+        <p class="eyebrow">Open checkout crashes in this list</p>
+        <div class="totals">
+          <div><b id="failures"></b>Failures</div>
+          <div><b id="fingerprints"></b>Distinct errors</div>
+          <div><b id="waiting"></b>Awaiting fix</div>
+        </div>
+      </div>
+      <details id="proof" hidden>
+        <summary>How the checkout fix passed replay</summary>
+        <p>The coupon rate was a float. Multiplying it by a Decimal price crashed checkout. The patch converts the rate to Decimal and rounds to the nearest paisa.</p>
+        <p><strong>Local test · 18 Dec 2026</strong><br>Same scrubbed WINTER10 request, two builds</p>
+        <div class="outcome"><span>Original &nbsp; 500</span> → <strong>Patched &nbsp; 200</strong></div>
+        <p>The replay also checked the discount and total. Browser simulations leave incidents open.</p>
+        <button type="button" id="review-checks">Review the original fixes →</button>
+      </details>
+      <table class="crashes" aria-describedby="list-meta">
+        <thead><tr><th>Problem</th><th>Status</th><th>Last seen</th></tr></thead>
+        <tbody id="crash-rows"><tr><td colspan="3" class="muted">Connect to an API to see crashes.</td></tr></tbody>
+      </table>
+    </section>
+
+    <section class="panel detail-panel" aria-labelledby="detail-title">
+      <div class="panel-head">
+        <div><h2 id="detail-title">Select a crash</h2><code id="detail-id" class="muted small"></code></div>
+        <span id="detail-status"></span>
+      </div>
+      <ol id="intro" class="intro">
+        <li><strong>Send a test crash</strong> with one of the buttons above, or pick a crash on the left.</li>
+        <li><strong>Watch it move</strong> through the pipeline: scrubbed, re-checked for personal data, diagnosed, then parked until it is fixed.</li>
+        <li><strong>Copy the <code>btm replay</code> command</strong> to reproduce the exact request on your machine. <code>btm resolve</code> closes it only when the replay passes.</li>
+      </ol>
+      <div id="detail" hidden>
+        <ol id="stages" class="stages" aria-label="Pipeline progress"></ol>
+        <p id="seen-banner" class="seen-banner" hidden></p>
+        <dl id="facts" class="facts"></dl>
+
+        <div class="replay-cmd">
+          <code id="replay-cmd"></code>
+          <button id="copy-cmd" type="button" aria-live="polite">Copy</button>
+        </div>
+
+        <article class="card" id="diagnosis-card" hidden>
+          <header class="card-head">
+            <h3 id="diag-title">Diagnosis</h3>
+            <span id="diag-source" class="pill"></span>
+          </header>
+          <p id="diag-summary" class="summary"></p>
+          <p id="diag-root"></p>
+          <div class="confidence"><span>confidence</span><div class="bar"><div id="diag-bar"></div></div><span id="diag-conf"></span></div>
+          <p><span class="muted">Suspected:</span> <code id="diag-where"></code></p>
+          <p><span class="muted">Suggested fix:</span> <span id="diag-fix"></span></p>
+          <p><span class="muted">Matched runbook:</span> <a id="diag-runbook" target="_blank" rel="noopener noreferrer"></a></p>
+          <p><span class="muted">Replay notes:</span> <span id="diag-replay"></span></p>
+          <pre id="diag-patch" class="patch"></pre>
+          <div id="citations-block">
+            <h4>Citations</h4>
+            <ol id="citations" class="citations"></ol>
+            <p id="no-citations" class="hint" hidden></p>
+          </div>
+        </article>
+
+        <article class="card">
+          <header class="card-head">
+            <h3 id="payload-title">Stored payload</h3>
+            <button id="load-payload" type="button">Reload</button>
+          </header>
+          <p id="diff-note" class="hint"></p>
+          <button id="toggle-same" type="button" class="link-button" aria-controls="diff" aria-expanded="false" hidden>Show unchanged fields</button>
+          <table class="diff" id="diff" hidden>
+            <thead><tr><th>Field</th><th id="raw-col">Sent by the trigger</th><th>Stored in S3</th></tr></thead>
+            <tbody id="diff-rows"></tbody>
+          </table>
+        </article>
+
+        <article class="card">
+          <h3>Timeline</h3>
+          <ol id="timeline" class="timeline"></ol>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
