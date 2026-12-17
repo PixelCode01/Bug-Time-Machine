@@ -1,0 +1,282 @@
+{
+  "schema_version": "1.0",
+  "service": {
+    "name": "checkout-orders",
+    "version": "0.1.0",
+    "git_sha": "unknown",
+    "environment": "local-docker",
+    "python_version": "3.12.8"
+  },
+  "request": {
+    "method": "POST",
+    "path": "/checkout",
+    "route_template": "/checkout",
+    "query": {},
+    "headers": {
+      "host": "testserver",
+      "accept": "*/*",
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMTAyNCIsIm5hbWUiOiJQcml5YSJ9.dGVzdC1zaWduYXR1cmUtbm90LXJlYWw",
+      "user-agent": "KurtaCo-Android/5.9.1",
+      "x-request-id": "req-7d1c0b52",
+      "content-length": "260",
+      "content-type": "application/json"
+    },
+    "body": {
+      "customer": {
+        "name": "Priya Sharma",
+        "email": "priya.sharma@example.in",
+        "phone": "+91 98765 43210",
+        "pan": "ABCDE1234F"
+      },
+      "items": [
+        {
+          "sku": "HOODIE-GRY-L",
+          "qty": 1
+        }
+      ],
+      "coupon_code": "NEWYEAR15",
+      "payment": {
+        "method": "CARD",
+        "card_number": "4111 1111 1111 1111",
+        "upi_id": null
+      }
+    },
+    "body_encoding": "json",
+    "client_ip": "49.36.12.7"
+  },
+  "response": {
+    "status_code": 500
+  },
+  "exception": {
+    "type": "TypeError",
+    "message": "unsupported operand type(s) for *: 'decimal.Decimal' and 'float'",
+    "traceback_text": "Traceback (most recent call last):\n  File \"/app/shared/capture.py\", line 245, in __call__\n    await self.app(scope, tee_receive, tracking_send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__\n    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__\n    await self.app(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 683, in __call__\n    await self.middleware_stack(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 2965, in app\n    await route.handle(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 1381, in handle\n    await super().handle(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 289, in handle\n    await self.app(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 179, in app\n    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 165, in app\n    response = await f(request)\n               ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 769, in app\n    raw_response = await run_endpoint_function(\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 390, in run_endpoint_function\n    return await run_in_threadpool(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/starlette/concurrency.py\", line 34, in run_in_threadpool\n    return await anyio.to_thread.run_sync(func)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/to_thread.py\", line 65, in run_sync\n    return await get_async_backend().run_sync_in_worker_thread(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread\n    return await future\n           ^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run\n    result = context.run(func, *args)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/telemetry/_api.py\", line 251, in _run_sync_endpoint\n    return function(**arguments)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/demo_app/main.py\", line 59, in checkout\n    quote = price_cart(req.items, req.coupon_code)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/demo_app/pricing.py\", line 45, in price_cart\n    discount = apply_coupon(subtotal, coupon_code)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/demo_app/pricing.py\", line 36, in apply_coupon\n    return subtotal * rate\n           ~~~~~~~~~^~~~~~\nTypeError: unsupported operand type(s) for *: 'decimal.Decimal' and 'float'\n",
+    "frames": [
+      {
+        "file": "<lib>/starlette/_exception_handler.py",
+        "line": 42,
+        "function": "wrapped_app",
+        "code": "await app(scope, receive, sender)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/fastapi/middleware/asyncexitstack.py",
+        "line": 18,
+        "function": "__call__",
+        "code": "await self.app(scope, receive, send)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/starlette/routing.py",
+        "line": 683,
+        "function": "__call__",
+        "code": "await self.middleware_stack(scope, receive, send)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/fastapi/routing.py",
+        "line": 2965,
+        "function": "app",
+        "code": "await route.handle(scope, receive, send)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/fastapi/routing.py",
+        "line": 1381,
+        "function": "handle",
+        "code": "await super().handle(scope, receive, send)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/starlette/routing.py",
+        "line": 289,
+        "function": "handle",
+        "code": "await self.app(scope, receive, send)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/fastapi/routing.py",
+        "line": 179,
+        "function": "app",
+        "code": "await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/starlette/_exception_handler.py",
+        "line": 53,
+        "function": "wrapped_app",
+        "code": "raise exc",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/starlette/_exception_handler.py",
+        "line": 42,
+        "function": "wrapped_app",
+        "code": "await app(scope, receive, sender)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/fastapi/routing.py",
+        "line": 165,
+        "function": "app",
+        "code": "response = await f(request)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/fastapi/routing.py",
+        "line": 769,
+        "function": "app",
+        "code": "raw_response = await run_endpoint_function(",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/fastapi/routing.py",
+        "line": 390,
+        "function": "run_endpoint_function",
+        "code": "return await run_in_threadpool(",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/starlette/concurrency.py",
+        "line": 34,
+        "function": "run_in_threadpool",
+        "code": "return await anyio.to_thread.run_sync(func)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/anyio/to_thread.py",
+        "line": 65,
+        "function": "run_sync",
+        "code": "return await get_async_backend().run_sync_in_worker_thread(",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/anyio/_backends/_asyncio.py",
+        "line": 2779,
+        "function": "run_sync_in_worker_thread",
+        "code": "return await future",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/anyio/_backends/_asyncio.py",
+        "line": 1124,
+        "function": "run",
+        "code": "result = context.run(func, *args)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/fastapi/telemetry/_api.py",
+        "line": 251,
+        "function": "_run_sync_endpoint",
+        "code": "return function(**arguments)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "demo_app/main.py",
+        "line": 59,
+        "function": "checkout",
+        "code": "        quote = price_cart(req.items, req.coupon_code)",
+        "in_app": true,
+        "context_before": [
+          "    @app.get(\"/healthz\")",
+          "    def healthz() -> dict[str, str]:",
+          "        return {\"status\": \"ok\", \"git_sha\": os.environ.get(\"BTM_GIT_SHA\", \"unknown\")}",
+          "",
+          "    @app.post(\"/checkout\")",
+          "    def checkout(req: CheckoutRequest) -> Quote:"
+        ],
+        "context_after": [
+          "        return quote",
+          "",
+          "    @app.get(\"/orders/{order_id}\")",
+          "    def get_order(order_id: str) -> dict[str, Any]:",
+          "        return order_view(_get_order(order_id))"
+        ]
+      },
+      {
+        "file": "demo_app/pricing.py",
+        "line": 45,
+        "function": "price_cart",
+        "code": "    discount = apply_coupon(subtotal, coupon_code)",
+        "in_app": true,
+        "context_before": [
+          "def price_cart(items: list[CartItem], coupon_code: str | None) -> Quote:",
+          "    subtotal = Decimal(\"0.00\")",
+          "    for item in items:",
+          "        if item.sku not in CATALOG:",
+          "            raise HTTPException(status_code=422, detail=f\"unknown sku {item.sku}\")",
+          "        subtotal += CATALOG[item.sku] * item.qty"
+        ],
+        "context_after": [
+          "    taxable = subtotal - discount",
+          "    gst = (taxable * GST_RATE).quantize(PAISA, rounding=ROUND_HALF_UP)",
+          "    return Quote(subtotal=subtotal, discount=discount, gst=gst, total=taxable + gst)"
+        ]
+      },
+      {
+        "file": "demo_app/pricing.py",
+        "line": 36,
+        "function": "apply_coupon",
+        "code": "    return subtotal * rate",
+        "in_app": true,
+        "context_before": [
+          "def apply_coupon(subtotal: Decimal, code: str | None) -> Decimal:",
+          "    if code is None:",
+          "        return Decimal(\"0.00\")",
+          "    if code not in COUPON_RATES:",
+          "        raise HTTPException(status_code=422, detail=\"unknown coupon\")",
+          "    rate = COUPON_RATES[code]"
+        ],
+        "context_after": [
+          "",
+          "",
+          "def price_cart(items: list[CartItem], coupon_code: str | None) -> Quote:",
+          "    subtotal = Decimal(\"0.00\")",
+          "    for item in items:",
+          "        if item.sku not in CATALOG:"
+        ]
+      }
+    ]
+  },
+  "scrub": {
+    "scrubber_version": "1.2.0",
+    "redaction_count": 0,
+    "redactions": []
+  }
+}

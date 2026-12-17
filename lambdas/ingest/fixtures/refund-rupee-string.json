@@ -1,0 +1,275 @@
+{
+  "schema_version": "1.0",
+  "service": {
+    "name": "checkout-orders",
+    "version": "0.1.0",
+    "git_sha": "unknown",
+    "environment": "local-docker",
+    "python_version": "3.12.8"
+  },
+  "request": {
+    "method": "POST",
+    "path": "/orders/ORD-2026-000418/refund",
+    "route_template": "/orders/{order_id}/refund",
+    "query": {},
+    "headers": {
+      "host": "testserver",
+      "accept": "*/*",
+      "accept-encoding": "gzip, deflate",
+      "connection": "keep-alive",
+      "cookie": "session=s%3Aabc123def456; csrftoken=Zx9Q",
+      "user-agent": "KurtaCo-Support/1.4",
+      "x-request-id": "req-3be0f6d9",
+      "content-length": "170",
+      "content-type": "application/json"
+    },
+    "body": {
+      "amount": "₹1,299.00",
+      "reason": "Size exchange — ordered M, need L",
+      "refund_to": {
+        "method": "UPI",
+        "upi_id": "priya.sharma@okhdfcbank"
+      },
+      "customer_phone": "+91-98765-43210"
+    },
+    "body_encoding": "json",
+    "client_ip": "49.36.12.7"
+  },
+  "response": {
+    "status_code": 500
+  },
+  "exception": {
+    "type": "decimal.InvalidOperation",
+    "message": "[<class 'decimal.ConversionSyntax'>]",
+    "traceback_text": "Traceback (most recent call last):\n  File \"/app/shared/capture.py\", line 245, in __call__\n    await self.app(scope, tee_receive, tracking_send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__\n    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__\n    await self.app(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 683, in __call__\n    await self.middleware_stack(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 2965, in app\n    await route.handle(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 1381, in handle\n    await super().handle(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 289, in handle\n    await self.app(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 179, in app\n    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 165, in app\n    response = await f(request)\n               ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 769, in app\n    raw_response = await run_endpoint_function(\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 390, in run_endpoint_function\n    return await run_in_threadpool(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/starlette/concurrency.py\", line 34, in run_in_threadpool\n    return await anyio.to_thread.run_sync(func)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/to_thread.py\", line 65, in run_sync\n    return await get_async_backend().run_sync_in_worker_thread(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread\n    return await future\n           ^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run\n    result = context.run(func, *args)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/telemetry/_api.py\", line 251, in _run_sync_endpoint\n    return function(**arguments)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/demo_app/main.py\", line 68, in refund_order\n    return create_refund(_get_order(order_id), req)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/demo_app/refunds.py\", line 28, in create_refund\n    amount = parse_refund_amount(req.amount)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/demo_app/refunds.py\", line 24, in parse_refund_amount\n    return Decimal(raw)\n           ^^^^^^^^^^^^\ndecimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]\n",
+    "frames": [
+      {
+        "file": "<lib>/starlette/_exception_handler.py",
+        "line": 42,
+        "function": "wrapped_app",
+        "code": "await app(scope, receive, sender)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/fastapi/middleware/asyncexitstack.py",
+        "line": 18,
+        "function": "__call__",
+        "code": "await self.app(scope, receive, send)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/starlette/routing.py",
+        "line": 683,
+        "function": "__call__",
+        "code": "await self.middleware_stack(scope, receive, send)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/fastapi/routing.py",
+        "line": 2965,
+        "function": "app",
+        "code": "await route.handle(scope, receive, send)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/fastapi/routing.py",
+        "line": 1381,
+        "function": "handle",
+        "code": "await super().handle(scope, receive, send)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/starlette/routing.py",
+        "line": 289,
+        "function": "handle",
+        "code": "await self.app(scope, receive, send)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/fastapi/routing.py",
+        "line": 179,
+        "function": "app",
+        "code": "await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/starlette/_exception_handler.py",
+        "line": 53,
+        "function": "wrapped_app",
+        "code": "raise exc",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/starlette/_exception_handler.py",
+        "line": 42,
+        "function": "wrapped_app",
+        "code": "await app(scope, receive, sender)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/fastapi/routing.py",
+        "line": 165,
+        "function": "app",
+        "code": "response = await f(request)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/fastapi/routing.py",
+        "line": 769,
+        "function": "app",
+        "code": "raw_response = await run_endpoint_function(",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/fastapi/routing.py",
+        "line": 390,
+        "function": "run_endpoint_function",
+        "code": "return await run_in_threadpool(",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/starlette/concurrency.py",
+        "line": 34,
+        "function": "run_in_threadpool",
+        "code": "return await anyio.to_thread.run_sync(func)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/anyio/to_thread.py",
+        "line": 65,
+        "function": "run_sync",
+        "code": "return await get_async_backend().run_sync_in_worker_thread(",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/anyio/_backends/_asyncio.py",
+        "line": 2779,
+        "function": "run_sync_in_worker_thread",
+        "code": "return await future",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/anyio/_backends/_asyncio.py",
+        "line": 1124,
+        "function": "run",
+        "code": "result = context.run(func, *args)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "<lib>/fastapi/telemetry/_api.py",
+        "line": 251,
+        "function": "_run_sync_endpoint",
+        "code": "return function(**arguments)",
+        "in_app": false,
+        "context_before": [],
+        "context_after": []
+      },
+      {
+        "file": "demo_app/main.py",
+        "line": 68,
+        "function": "refund_order",
+        "code": "        return create_refund(_get_order(order_id), req)",
+        "in_app": true,
+        "context_before": [
+          "    @app.get(\"/orders/{order_id}\")",
+          "    def get_order(order_id: str) -> dict[str, Any]:",
+          "        return order_view(_get_order(order_id))",
+          "",
+          "    @app.post(\"/orders/{order_id}/refund\")",
+          "    def refund_order(order_id: str, req: RefundRequest) -> dict[str, str]:"
+        ],
+        "context_after": [
+          "",
+          "    @app.post(\"/webhooks/payments\")",
+          "    async def payment_webhook(request: Request) -> dict[str, Any]:",
+          "        return handle_payment_webhook(request.headers, await request.body())",
+          "",
+          "    return app"
+        ]
+      },
+      {
+        "file": "demo_app/refunds.py",
+        "line": 28,
+        "function": "create_refund",
+        "code": "    amount = parse_refund_amount(req.amount)",
+        "in_app": true,
+        "context_before": [
+          "",
+          "def parse_refund_amount(raw: str) -> Decimal:",
+          "    return Decimal(raw)",
+          "",
+          "",
+          "def create_refund(order: dict[str, Any], req: RefundRequest) -> dict[str, str]:"
+        ],
+        "context_after": [
+          "    if amount <= 0 or amount > order[\"total\"]:",
+          "        raise HTTPException(status_code=422, detail=\"refund exceeds order total\")",
+          "    paise = int(amount * 100)",
+          "    return {",
+          "        \"refund_id\": f\"RFD-{order['order_id']}-{paise}\",",
+          "        \"order_id\": order[\"order_id\"],"
+        ]
+      },
+      {
+        "file": "demo_app/refunds.py",
+        "line": 24,
+        "function": "parse_refund_amount",
+        "code": "    return Decimal(raw)",
+        "in_app": true,
+        "context_before": [
+          "    reason: str",
+          "    refund_to: RefundTarget",
+          "    customer_phone: str | None = None",
+          "",
+          "",
+          "def parse_refund_amount(raw: str) -> Decimal:"
+        ],
+        "context_after": [
+          "",
+          "",
+          "def create_refund(order: dict[str, Any], req: RefundRequest) -> dict[str, str]:",
+          "    amount = parse_refund_amount(req.amount)",
+          "    if amount <= 0 or amount > order[\"total\"]:",
+          "        raise HTTPException(status_code=422, detail=\"refund exceeds order total\")"
+        ]
+      }
+    ]
+  },
+  "scrub": {
+    "scrubber_version": "1.2.0",
+    "redaction_count": 0,
+    "redactions": []
+  }
+}

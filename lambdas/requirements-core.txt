@@ -1,0 +1,4 @@
+aws-lambda-powertools[tracer]==3.42.0
+pydantic==2.14.4
+# Pinned with the botocore that the X-Ray SDK pulls in, so the runtime boto3 is never mixed with it.
+boto3==1.45.0
