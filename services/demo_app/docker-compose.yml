@@ -1,0 +1,20 @@
+# docker compose -f services/demo_app/docker-compose.yml up --build
+services:
+  demo:
+    image: btm-demo:local
+    build:
+      context: ../..
+      dockerfile: services/demo_app/Dockerfile
+      args:
+        BTM_GIT_SHA: ${BTM_GIT_SHA:-unknown}
+    container_name: btm-demo
+    # Run as the host user so offline crash bundles land in ./.btm/crashes writable by you.
+    user: "${BTM_UID:-1000}:${BTM_GID:-1000}"
+    ports:
+      - "8000:8000"
+    environment:
+      BTM_API_URL: ${BTM_API_URL:-}
+      BTM_API_TOKEN: ${BTM_API_TOKEN:-}
+      BTM_CAPTURE_TIMEOUT_S: ${BTM_CAPTURE_TIMEOUT_S:-10}
+    volumes:
+      - ../../.btm/crashes:/data/crashes
