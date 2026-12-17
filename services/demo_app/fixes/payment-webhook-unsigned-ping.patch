@@ -1,0 +1,11 @@
+--- a/services/demo_app/demo_app/webhooks.py
++++ b/services/demo_app/demo_app/webhooks.py
+@@ -27,6 +27,8 @@
+         event = json.loads(raw_body)
+     except json.JSONDecodeError as err:
+         raise HTTPException(status_code=400, detail="webhook body must be JSON") from err
++    if event.get("event") == "webhook.verify":
++        return {"challenge": event.get("challenge")}
+     signature = headers[SIGNATURE_HEADER]
+     if not hmac.compare_digest(signature, sign(raw_body)):
+         raise HTTPException(status_code=401, detail="bad webhook signature")

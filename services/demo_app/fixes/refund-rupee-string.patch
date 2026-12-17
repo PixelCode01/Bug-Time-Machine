@@ -1,0 +1,12 @@
+--- a/services/demo_app/demo_app/refunds.py
++++ b/services/demo_app/demo_app/refunds.py
+@@ -21,7 +21,8 @@
+ 
+ 
+ def parse_refund_amount(raw: str) -> Decimal:
+-    return Decimal(raw)
++    cleaned = raw.replace("₹", "").replace("Rs.", "").replace(",", "").strip()
++    return Decimal(cleaned)
+ 
+ 
+ def create_refund(order: dict[str, Any], req: RefundRequest) -> dict[str, str]:

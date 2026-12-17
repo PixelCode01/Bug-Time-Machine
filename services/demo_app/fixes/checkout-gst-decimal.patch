@@ -1,0 +1,13 @@
+--- a/services/demo_app/demo_app/pricing.py
++++ b/services/demo_app/demo_app/pricing.py
+@@ -32,8 +32,8 @@
+         return Decimal("0.00")
+     if code not in COUPON_RATES:
+         raise HTTPException(status_code=422, detail="unknown coupon")
+-    rate = COUPON_RATES[code]
+-    return subtotal * rate
++    rate = Decimal(str(COUPON_RATES[code]))
++    return (subtotal * rate).quantize(PAISA, rounding=ROUND_HALF_UP)
+ 
+ 
+ def price_cart(items: list[CartItem], coupon_code: str | None) -> Quote:
