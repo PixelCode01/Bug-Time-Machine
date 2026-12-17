@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install
+        run: |
+          pip install -e ".[dev]"
+          npm install -g aws-cdk@2.1150.0
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Type check (strict)
+        run: mypy shared lambdas cli/btm_cli infra/btm_infra infra/app.py scripts
+      - name: Unit, fuzz and CDK assertion tests (no AWS)
+        run: pytest -q --cov=shared --cov=btm_cli --cov-report=term
+      - name: Dashboard demo backend (node --test)
+        run: node --test tests/js/
+      - name: Offline synth
+        env:
+          CDK_DEFAULT_ACCOUNT: "111111111111"
+          CDK_DEFAULT_REGION: ap-southeast-2
+          BTM_SOURCE_ONLY_ASSETS: "1"
+        run: cdk synth --app "python3 infra/app.py" -q
+      - name: CloudFormation lint
+        # W3005 is CDK's redundant DependsOn, which is harmless.
+        run: cfn-lint -i W3005 -- cdk.out/BtmStack.template.json cdk.out/BtmDemoSite.template.json
+      - name: Verify strict regression, wrong-price control and seasonal rounding
+        env:
+          PYTHON: python
+          BTM: btm
+        run: scripts/offline_demo.sh --sale-check
