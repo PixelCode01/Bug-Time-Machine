@@ -1,0 +1,92 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bug-time-machine"
+version = "0.1.0"
+description = "Scrubbed crash capture, Bedrock KB diagnosis and local replay for Python services"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+    "pydantic==2.14.4",
+    "httpx==0.29.0",
+    "typer==0.29.3",
+    "rich==15.0.0",
+]
+
+[project.optional-dependencies]
+demo = ["fastapi==0.168.1", "uvicorn==0.57.0"]
+lambda = ["aws-lambda-powertools[tracer]==3.42.0", "boto3==1.45.0", "strands-agents==1.69.0"]
+infra = ["aws-cdk-lib==2.279.0", "constructs==10.8.1", "cdk-nag==2.38.2"]
+dev = [
+    "bug-time-machine[demo,lambda,infra]",
+    "pytest>=9.0",
+    "respx>=0.22",
+    "moto[s3,dynamodb]>=5.1",
+    "ruff>=0.14",
+    "mypy>=1.13",
+    "boto3-stubs[s3,dynamodb,stepfunctions,secretsmanager,bedrock-agent,bedrock-agent-runtime]",
+    "hypothesis==6.174.1",
+    "pytest-cov>=6.0",
+    "cfn-lint>=1.40",
+    # botocore needs CRT to use `aws login` sessions (scripts/btm_aws.py, tests/eval)
+    "botocore[crt]",
+]
+
+[project.scripts]
+btm = "btm_cli.main:app"
+
+[tool.setuptools]
+packages = ["shared", "btm_cli", "demo_app"]
+
+[tool.setuptools.package-dir]
+shared = "shared"
+btm_cli = "cli/btm_cli"
+demo_app = "services/demo_app/demo_app"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "lambdas", "infra", "cli", "services/demo_app", "scripts"]
+addopts = "-ra -m 'not aws'"
+markers = [
+    "aws: needs deployed BtmStack and live Bedrock (run with -m aws)",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning:jsii.*",
+    "ignore::UserWarning:aws_lambda_powertools.*",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["build", "cdk.out", ".venv", "venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PT", "S"]
+# S105/S106 flag names like "x-btm-token" and "SECRET_KEY", which are identifiers, not secrets.
+ignore = ["RUF001", "RUF002", "RUF003", "S105", "S106"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S108", "S310", "S603", "S607"]
+"scripts/**" = ["S603"]
+"cli/btm_cli/{main,fixer,local}.py" = ["S603", "S607"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["btm_aws", "build_demo_data", "dashboard_preview", "shared", "btm_cli", "demo_app", "btm_infra", "ingest", "verify_pii", "diagnose_agent", "sync_postmortem"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = ["$MYPY_CONFIG_FILE_DIR", "$MYPY_CONFIG_FILE_DIR/lambdas", "$MYPY_CONFIG_FILE_DIR/cli", "$MYPY_CONFIG_FILE_DIR/services/demo_app", "$MYPY_CONFIG_FILE_DIR/infra", "$MYPY_CONFIG_FILE_DIR/scripts"]
+explicit_package_bases = true
+plugins = ["pydantic.mypy"]
+exclude = ["^build/", "^cdk\\.out/", "^tests/"]
+
+[[tool.mypy.overrides]]
+module = ["moto.*", "respx.*"]
+ignore_missing_imports = true
+
+[tool.setuptools.package-data]
+shared = ["winter10.json", "promotions.json"]

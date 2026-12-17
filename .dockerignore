@@ -1,0 +1,12 @@
+.venv
+.btm
+build
+cdk.out
+infra
+tests
+cli
+dashboard
+runbooks
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache

@@ -1,0 +1,11 @@
+{
+  "app": "python3 infra/app.py",
+  "context": {
+    "btmModelId": "global.anthropic.claude-sonnet-4-6",
+    "btmModelBaseId": "anthropic.claude-sonnet-4-6",
+    "btmKbMinScore": "0.40",
+    "btmDashboardOrigins": ["http://localhost:8787", "http://127.0.0.1:8787"],
+    "@aws-cdk/core:target-partitions": ["aws"]
+  },
+  "watch": {"exclude": ["cdk.out", "build", "**/__pycache__", ".venv"]}
+}
