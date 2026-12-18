@@ -1,6 +1,6 @@
 # Design decisions
 
-Short records of the choices that shape BTM. Each one states the alternative we rejected.
+Short records of the choices that shape BTM. Each one states the alternative I rejected.
 
 ## ADR-1: S3 Vectors for the Knowledge Base, not OpenSearch Serverless
 
