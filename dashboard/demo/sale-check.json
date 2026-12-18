@@ -1,0 +1,60 @@
+{
+  "control": {
+    "coupon": "WINTER10",
+    "status": 200,
+    "verdict": "MISMATCH",
+    "discount": "0.00",
+    "total": "2298.05",
+    "gst": "350.55",
+    "expected": {
+      "total": "2068.25",
+      "discount": "194.75",
+      "gst": "315.50",
+      "currency": "INR"
+    },
+    "overcharge": "229.80",
+    "fixed": {
+      "total": "2068.25",
+      "discount": "194.75",
+      "gst": "315.50",
+      "currency": "INR"
+    },
+    "newYear": {
+      "discount": "52.43",
+      "total": "350.54",
+      "currency": "INR"
+    }
+  },
+  "checked": "2026-12-18T15:03:10.108413+00:00",
+  "cases": [
+    {
+      "name": "Winter coupon",
+      "before": 500,
+      "after": 200,
+      "detail": "₹194.75 off · ₹2,068.25 total",
+      "passed": true
+    },
+    {
+      "name": "Payment ping",
+      "before": 500,
+      "after": 200,
+      "detail": "Challenge echoed",
+      "passed": true
+    },
+    {
+      "name": "Festive refund",
+      "before": 500,
+      "after": 200,
+      "detail": "₹1,299.00 via UPI",
+      "passed": true
+    },
+    {
+      "name": "Gift wrapping",
+      "before": 500,
+      "after": 200,
+      "detail": "1,200 gifts · 2,400 sheets",
+      "passed": true
+    }
+  ],
+  "canary_blocked": true
+}
