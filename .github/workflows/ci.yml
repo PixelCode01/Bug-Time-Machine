@@ -33,7 +33,7 @@ jobs:
       - name: Unit, fuzz and CDK assertion tests (no AWS)
         run: pytest -q --cov=shared --cov=btm_cli --cov-report=term
       - name: Dashboard demo backend (node --test)
-        run: node --test tests/js/
+        run: node --test tests/js/*.test.mjs
       - name: Offline synth
         env:
           CDK_DEFAULT_ACCOUNT: "111111111111"

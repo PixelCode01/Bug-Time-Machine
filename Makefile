@@ -45,7 +45,7 @@ test:
 	.venv/bin/pytest -q
 
 test-js:
-	node --test tests/js/
+	node --test tests/js/*.test.mjs
 
 eval:
 	.venv/bin/pytest -m aws tests/eval -s

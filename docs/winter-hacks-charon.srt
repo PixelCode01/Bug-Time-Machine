@@ -1,0 +1,217 @@
+1
+00:00:00,000 --> 00:00:02,418
+I thought I'd fixed it.
+
+2
+00:00:02,418 --> 00:00:05,055
+I mean, the checkout was working again.
+
+3
+00:00:05,055 --> 00:00:06,924
+But then I looked at the receipt.
+
+4
+00:00:06,924 --> 00:00:08,682
+The discount was gone.
+
+5
+00:00:08,682 --> 00:00:13,900
+That's almost ₹230 extra, on one order.
+
+6
+00:00:14,000 --> 00:00:19,385
+I built Bug Time Machine for the developer
+on call during a winter sale.
+
+7
+00:00:19,385 --> 00:00:24,900
+It saves the failed order, so you can test
+a fix before the New Year offer goes live.
+
+8
+00:00:25,000 --> 00:00:27,198
+Here's how it happened.
+
+9
+00:00:27,198 --> 00:00:28,627
+Two shirts, one mug.
+
+10
+00:00:28,627 --> 00:00:31,900
+Let's apply the winter coupon.
+
+11
+00:00:32,000 --> 00:00:34,034
+And there's the crash.
+
+12
+00:00:34,034 --> 00:00:37,660
+Python mixed a decimal price with a
+floating point rate.
+
+13
+00:00:37,660 --> 00:00:40,900
+Skipping the coupon just hides the problem.
+
+14
+00:00:41,000 --> 00:00:45,001
+Bug Time Machine scrubs the request before
+upload.
+
+15
+00:00:45,001 --> 00:00:46,935
+Lambda checks it again.
+
+16
+00:00:46,935 --> 00:00:50,900
+Now I can replay that same cart locally.
+
+17
+00:00:51,000 --> 00:00:54,132
+Both fixes give me the right price.
+
+18
+00:00:54,132 --> 00:00:57,900
+So, what happens when the New Year offer
+kicks in?
+
+19
+00:00:58,000 --> 00:01:01,187
+I tried fifty baskets with both offers.
+
+20
+00:01:01,187 --> 00:01:02,946
+Every request succeeded.
+
+21
+00:01:02,946 --> 00:01:05,748
+But A got fifteen receipts wrong.
+
+22
+00:01:05,748 --> 00:01:09,900
+B matched the store policy on all one
+hundred.
+
+23
+00:01:10,000 --> 00:01:11,979
+Here's why.
+
+24
+00:01:11,979 --> 00:01:17,900
+Fifteen percent off this mug comes to
+₹52.425.
+
+25
+00:01:18,000 --> 00:01:19,685
+Look at the last digit.
+
+26
+00:01:19,685 --> 00:01:24,190
+The store promised ₹52.43 off.
+
+27
+00:01:24,190 --> 00:01:26,883
+Build A gave one paisa less.
+
+28
+00:01:26,883 --> 00:01:28,900
+That's why I'd ship B.
+
+29
+00:01:29,000 --> 00:01:35,900
+Let's change B, keep the verifier exactly
+the same, and try one hoodie.
+
+30
+00:01:36,000 --> 00:01:38,585
+This time A passes.
+
+31
+00:01:38,585 --> 00:01:39,849
+B fails.
+
+32
+00:01:39,849 --> 00:01:42,900
+Those fifteen earlier failures still count,
+though.
+
+33
+00:01:43,000 --> 00:01:45,253
+Look at the tax.
+
+34
+00:01:45,253 --> 00:01:47,858
+B calculated it before the discount.
+
+35
+00:01:47,858 --> 00:01:51,900
+That's an extra ₹26.98.
+
+36
+00:01:52,000 --> 00:01:54,363
+I downloaded both tests.
+
+37
+00:01:54,363 --> 00:01:56,308
+The mug catches A.
+
+38
+00:01:56,308 --> 00:01:58,814
+The hoodie catches the changed B.
+
+39
+00:01:58,814 --> 00:02:00,900
+Either can stop a release.
+
+40
+00:02:01,000 --> 00:02:02,924
+Back to the mug.
+
+41
+00:02:02,924 --> 00:02:06,770
+On AWS, Lambda saved the approved receipt.
+
+42
+00:02:06,770 --> 00:02:11,001
+Bedrock was throttled, so rules handled
+diagnosis.
+
+43
+00:02:11,001 --> 00:02:13,900
+Step Functions waited.
+
+44
+00:02:14,000 --> 00:02:16,638
+The command line rejected A.
+
+45
+00:02:16,638 --> 00:02:19,660
+I tried sending just a success status to
+the API.
+
+46
+00:02:19,660 --> 00:02:22,900
+It refused to close the incident.
+
+47
+00:02:23,000 --> 00:02:25,638
+B got the price right.
+
+48
+00:02:25,638 --> 00:02:29,484
+The API checked the reported values against
+the saved receipt.
+
+49
+00:02:29,484 --> 00:02:33,900
+The workflow resumed and saved the report
+in S3.
+
+50
+00:02:34,000 --> 00:02:38,341
+Try the demo, or run make sale-check
+locally.
+
+51
+00:02:38,341 --> 00:02:42,900
+See if you can catch that extra paisa.

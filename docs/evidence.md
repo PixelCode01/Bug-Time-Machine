@@ -84,7 +84,7 @@ Run `make all` and `make sale-check`. The receipt tests are in `tests/unit/cli/t
 
 December 18, 2026. This supersedes the earlier single-cart verification for new deployments.
 
-**Local data.** The matrix in `dashboard/demo/matrix.json` covers 0–4 shirts, 1–5 mugs, 0–1 hoodies and the WINTER10 and NEWYEAR15 offers. These are 100 constructed cases per build, not a sample of customer traffic. Every request returned 200. A matched 85 receipts, B matched 100. All 15 discrepancies were NEWYEAR15. Twelve were ₹0.01 and three were ₹0.02. A separate run using the ZIP downloaded from CloudFront produced the same matrix byte for byte. The ZIP failed against A and passed against B.
+**Local data.** The matrix in `dashboard/demo/matrix.json` covers 0–4 shirts, 1–5 mugs, 0–1 hoodies and the WINTER10 and NEWYEAR15 offers. These are 100 constructed cases per build, not a sample of customer traffic. Every request returned 200. A matched 85 receipts, B matched 100. All 15 discrepancies were NEWYEAR15. Twelve were ₹0.01 and three were ₹0.02. A clean run with the ZIP downloaded from CloudFront reproduced all 100 cases and both summary counts. The V7 generator adds a top-level `suite` field to the recorded format, so the JSON files differ in metadata. The ZIP failed against A and passed against B.
 
 **AWS data.** A fresh local 500 for one NEWYEAR15 mug produced incident `crs_20261218T151035Z_dde252c4`. The CLI used the scrubbed payload with synthetic replacements on two local services. The API compared evidence against the approval saved at capture. This single execution used the Sydney stack and rule-based diagnosis. The 200 matrix requests ran separately on loopback.
 

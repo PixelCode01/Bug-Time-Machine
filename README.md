@@ -1,45 +1,96 @@
 # Bug Time Machine
 
-Bug Time Machine captures unhandled FastAPI crashes, strips personal data **inside your app process** before anything is sent to AWS, runs a second PII check at rest, diagnoses the bug from your runbooks (or deterministic rules when Bedrock quotas are blocked), and refuses to close an incident until your local replay actually passes.
+Imagine you’re buying two shirts and a mug during a winter sale. You apply a coupon and checkout crashes. A developer gets the page working again, but now the discount is gone. You’re about to pay **₹229.80 more** than the store promised.
 
-**The winter sale story:** at my fictional store (Kurta & Co.), a coupon crashes checkout. Skipping the discount makes the endpoint return HTTP 200 again, except it quietly overcharges shoppers by ₹229.80. Two different decimal fixes both restore the promised ₹2,068.25 winter cart — so are they both safe to ship?
+**Bug Time Machine lets developers replay a crash and check whether the fix actually solved the customer’s problem.** It saves the details needed to recreate the problem, such as the items in your cart and the coupon you used. It removes sensitive details like your email and card number before sending the report to AWS.
 
-[Try the recorded checkout](https://d3mmqpd155h0c0.cloudfront.net/) · [Inspect all 100 cases](dashboard/demo/matrix.json) · [Download the first failing case](https://d3mmqpd155h0c0.cloudfront.net/demo/newyear15.zip)
+In this example, replaying the crash means trying the same order on a test version of the shop. Bug Time Machine checks the new receipt against the store’s pricing rules. If the total is wrong, the bug stays open. The developer can save that order as a test for every future update.
 
-I replayed **50 synthetic baskets × 2 holiday offers** against two local builds. An independent [store policy](shared/promotions.json) computes expected receipts in integer paise. Both builds use `Decimal`; the only difference is how they round a discount that lands on exactly half a paisa.
+The demo uses a fictional shop called Kurta & Co. All orders are simulated. No one was charged.
+
+[Watch the demo on YouTube (2:43)](https://youtu.be/IOodzMTelwE) · [Try the recorded checkout](https://d3mmqpd155h0c0.cloudfront.net/)
+
+[Download MP4](https://raw.githubusercontent.com/PixelCode01/Bug-Time-Machine/main/docs/winter-hacks-charon.mp4) · [Captions](docs/winter-hacks-charon.srt) · [Inspect all 100 cases](dashboard/demo/matrix.json) · [Download the first failing case](https://d3mmqpd155h0c0.cloudfront.net/demo/newyear15.zip)
+
+<details>
+<summary>Find a section in this README</summary>
+
+- [Try it](#try-it-in-2-minutes)
+- [Why](#why-this-matters-during-the-winter-sale)
+- [Evidence](#evidence)
+- [Architecture](#architecture)
+- [PII protection](#two-layers-of-pii-protection)
+- [Quick start](#quick-start-local-no-aws)
+- [Planted bugs](#planted-bugs)
+- [Bedrock access](#checking-bedrock-access)
+- [Deploy](#deploy-to-aws)
+- [CLI](#cli)
+- [CI regressions](#production-crashes-as-ci-regression-tests)
+- [HTTP API](#http-api)
+- [Dashboard](#dashboard)
+- [Repository layout](#repository-layout)
+- [Testing](#testing)
+
+</details>
+
+## Which fix would you ship?
+
+I tried two fixes. Both brought the winter order back to **₹2,068.25**. But the New Year offer was about to go live. Would both fixes still charge the right price when the discount changed?
+
+I ran 50 sample baskets through both offers on each version of the checkout service. Both versions reported success on all 100 orders. **Build A got 15 receipts wrong. Build B got all 100 right.**
+
+I ran both builds locally. An independent [store policy](shared/promotions.json) calculates the expected receipt in whole paise. Both builds use `Decimal`. They differ only in how they round a discount that falls exactly halfway between two paise amounts.
 
 | Measured local result | Build A (half-even) | Build B (half-up) |
 |---|---:|---:|
-| HTTP 200 | 100/100 | 100/100 |
+| HTTP 200 (request succeeded) | 100/100 | 100/100 |
 | Receipts matching the policy | 85/100 | 100/100 |
 | WINTER10 · two shirts and a mug | ₹2,068.25 | ₹2,068.25 |
 | NEWYEAR15 · one mug | ₹350.55 | ₹350.54 |
-| Regression exit for the downloaded mug | 1 | 0 |
+| Exit code for the downloaded mug regression test | 1 (failed) | 0 (passed) |
 
-Here's why: the mug costs ₹349.50, so a 15% discount is ₹52.425. Store policy promises half-up rounding (₹52.43), while half-even rounds down to ₹52.42. In 3 of the 15 failing baskets, tax also shifted by one paisa. No real customers or payments were involved.
+One mug explains the difference. It costs ₹349.50, so 15% off comes to ₹52.425. The store rounds a half paisa up, giving the shopper ₹52.43 off. Build A rounds to the nearest even last digit, so the discount comes to ₹52.42. The shopper pays one paisa extra. In 3 of the 15 failing baskets, the tax also shifted by one paisa.
 
-**Swap the build and check again:** in the [dashboard](https://d3mmqpd155h0c0.cloudfront.net/), open *See release results* and click *Change B · test a hoodie*. For this control test I tweaked B in a disposable copy to apply demo GST before the discount. Build A matched ₹1,591.94 on the single hoodie while changed B returned ₹1,618.92 (+₹26.98), and A still failed 15 of the original cases. You can [inspect the control results](dashboard/demo/hoodie.json) or [download the hoodie test](https://d3mmqpd155h0c0.cloudfront.net/demo/hoodie.zip).
+### Try changing the winning build
 
-**Check your own run:** upload a generated `matrix.json` or `hoodie.json` using *Open local JSON*. The browser verifies the full set of cart IDs, policy revision, independent prices, receipt math, and summaries. It can clear either candidate, both, or neither, and clears the verdict on invalid files. Keep in mind the browser can't verify who produced the file and only supports these two synthetic suites — use a trusted runner for real release decisions.
+Open the [dashboard](https://d3mmqpd155h0c0.cloudfront.net/), select *See release results*, then *Change B · test a hoodie*.
 
-**Reproduce locally:** with Python 3.12 (plus Node.js for the dashboard tests), run `make install && make sale-check` from the repo root. It exits 0 only if the intentional bugs are caught and the fixed build passes. See [Try the download](#try-the-download) for manual replay steps.
+For this control test, I changed a disposable copy of B to calculate GST before applying the discount. I left the verifier alone. A got the hoodie price right at ₹1,591.94. The changed B returned ₹1,618.92, an extra ₹26.98. A still failed 15 of the original cases.
 
-**AWS check (Dec 18):** for a fresh one-mug incident on AWS, the CLI rejected Build A, the API rejected a status-only resolve with HTTP 422, Build B released the same Step Functions execution, and I confirmed the S3 post-mortem was written. Full timeline and limits: [docs/evidence.md](docs/evidence.md#new-year-release-check).
+You can [inspect the control results](dashboard/demo/hoodie.json) or [download the hoodie test](https://d3mmqpd155h0c0.cloudfront.net/demo/hoodie.zip).
+
+### Repeat the comparison locally
+
+From the repository root, run `make install && make sale-check` with Python 3.12. The dashboard tests also need Node.js. The command exits with code `0` only when it catches the intentional bugs and the fixed build passes. See [Try the download](#try-the-download) for manual replay steps.
+
+In the dashboard, choose *Open local JSON* and select the generated `matrix.json` or `hoodie.json`. The browser checks the full set of cart IDs, the policy revision, independently calculated prices, receipt arithmetic and summaries. Either build can pass, both can pass, or both can fail. An invalid file clears the verdict.
+
+The browser supports only these two synthetic test suites and can’t verify who produced the file. Use a trusted runner for real release decisions.
+
+### What happened on AWS
+
+On December 18, I recorded a fresh incident with the New Year mug. The command-line tool (CLI) rejected Build A. I then tried to close the incident by sending only a success status to the API. It returned HTTP 422 and left the incident open.
+
+Build B reported the correct receipt. The same Step Functions execution resumed, and I verified that the incident report was saved in S3. The [execution timeline](docs/evidence.md#new-year-release-check) includes the limits of this check.
+
+The recording below shows a test crash moving through the live dashboard. The dashboard also flags that someone fixed the same bug before.
 
 ![Recorded from the live deployment: a test crash is sent, scrubbed, checked, diagnosed and parked for a fix within seconds, and the dashboard notes that the same bug was fixed earlier](docs/img/dashboard-live.gif)
 
-### How it works in 4 steps
+## How it works in 4 steps
 
-When a FastAPI service raises an unhandled exception, the middleware scrubs the request and traceback in-process, uploads the scrubbed bundle to S3, and kicks off a Step Functions pipeline:
+When a FastAPI service raises an unhandled exception, Bug Time Machine’s middleware removes sensitive values from the request and traceback **inside the app process**. It sends the cleaned bundle to the capture API, which stores it in S3 and starts an AWS Step Functions workflow.
 
-1. **Second PII check:** an independent detector scans the stored snapshot and deletes it if anything slipped through.
-2. **Diagnosis:** with Bedrock model access enabled, a Strands agent diagnoses the crash using a Knowledge Base on S3 Vectors. When quotas block inference, it falls back to deterministic rules (the live AWS runs below used rules).
-3. **Replay-gated fix:** the workflow pauses. You run `btm replay <crash-id>` against your local service (redacted fields get synthetic replacements), patch the bug, and run `btm resolve` — which replays again and only releases the pipeline if the replay passes.
-4. **Post-mortem:** a markdown post-mortem is written to S3 and queued for KB ingestion (retrieval depends on successful ingestion and model quotas).
+1. **Check the stored copy.** A second, independent detector scans the snapshot for personally identifiable information (PII). If it finds any, the workflow deletes the snapshot.
+2. **Find the likely cause.** A Strands agent uses Amazon Bedrock to search your runbooks, the guides your team uses to troubleshoot failures. A Knowledge Base backed by S3 Vectors indexes those guides. If quotas block inference, deterministic rules take over. The live AWS runs below used those rules.
+3. **Test the fix.** The workflow pauses while you run `btm replay <crash-id>` against your local service. Replay substitutes synthetic values for redacted fields. Patch the bug and run `btm resolve`. It replays the request again and resumes the workflow only if the checks pass.
+4. **Save the incident report.** The workflow writes a Markdown post-mortem to S3 and queues it for ingestion into the Knowledge Base. Future diagnoses can retrieve it once ingestion succeeds and model quotas allow it.
 
-**AWS stack:** Amazon Bedrock (Strands agent + Knowledge Base on S3 Vectors with Titan embeddings), Step Functions, Lambda (arm64), API Gateway, DynamoDB, S3, Secrets Manager, CloudWatch, X-Ray, and CloudFront — all managed with CDK. Everything lives in one region (`ap-southeast-2` / Sydney by default; override with `BTM_REGION`). Since personal data is scrubbed inside your app, the region doesn't change what AWS sees.
+### AWS services
 
-**Jump to:** [Try it](#try-it-in-2-minutes) · [Why](#why-this-matters-during-the-winter-sale) · [Evidence](#evidence) · [Architecture](#architecture) · [PII protection](#two-layers-of-pii-protection) · [Quick start](#quick-start-local-no-aws) · [Planted bugs](#planted-bugs) · [Deploy](#deploy-to-aws) · [CLI](#cli) · [CI regressions](#production-crashes-as-ci-regression-tests) · [HTTP API](#http-api) · [Dashboard](#dashboard) · [Testing](#testing)
+The AWS Cloud Development Kit (CDK) manages the stack. Amazon Bedrock provides the Strands agent’s model and the Knowledge Base on S3 Vectors with Titan embeddings. The stack also uses Step Functions, Lambda (arm64), API Gateway, DynamoDB, S3, Secrets Manager, CloudWatch, X-Ray and CloudFront.
+
+The stack defaults to Sydney (`ap-southeast-2`). Set `BTM_REGION` to choose another region. The app scrubs the same fields before upload whichever region you choose.
 
 ## Try it in 2 minutes
 
@@ -55,13 +106,19 @@ Run `make` with no arguments to see a quick list of all main targets.
 
 ## Why this matters during the winter sale
 
-In the demo, Kurta & Co. launches a year-end discount. Full-price orders keep working, so only shoppers applying a coupon hit the crash — and on-call just needs to see what failed requests have in common.
+Full-price orders keep working during the year-end sale at Kurta & Co. Only shoppers who use a coupon see the crash. The developer on call needs a way to spot what those failed orders have in common.
 
-Because the scrubbed bundle keeps coupon codes and cart quantities, replaying it locally immediately exposes the bug: multiplying a `Decimal` price by a `float` discount. The fix switches to `Decimal` arithmetic and rounds to the nearest paisa. Once it's fixed, that exact checkout can live in CI as a regression test so the next sale doesn't break the same way.
+The scrubbed request keeps the coupon code and item quantities. Replaying it reveals that Python tried to multiply a `Decimal` price by a `float` discount rate. The fix uses `Decimal` arithmetic throughout and rounds to the nearest paisa. Saving the checkout as a regression test lets continuous integration (CI) check for the same bug on every change.
 
 ## Winter sale readiness
 
-After `make install`, run `make sale-check`. It boots original and patched services on loopback ports `8100–8106`, captures synthetic failures, verifies the scrubbed bundles independently, and replays them against both versions. It also spins up a temporary fifth service that skips the coupon and a sixth that uses half-even rounding only for discounts — the check passes only if that control returns HTTP 200 *and* fails the expected price check. As a sanity check, it also injects a synthetic email into an in-memory copy to make sure the detector flags it. It exits nonzero on any failure and prints the path to the JSON report when done.
+After `make install`, run `make sale-check`. A successful run means the checks caught the deliberate mistakes and the corrected service passed.
+
+1. The script starts temporary services on local loopback ports `8100–8106`. It captures synthetic failures, independently verifies the scrubbed bundles and replays them against the original and patched services.
+2. It tests deliberately flawed versions of checkout. The fifth service skips the coupon. The sixth uses half-even rounding only for discounts. Each control must return HTTP 200 and fail its expected price check. A separate version changes the order of the tax calculation for the hoodie test.
+3. It inserts a synthetic email into an in-memory copy to confirm the detector catches it.
+
+The script prints the JSON report path when it finishes. Any unexpected result gives a nonzero exit code.
 
 | Recorded local case | Original → patched | Response checks |
 |---|---|---|
@@ -75,7 +132,7 @@ The gift desk is a second FastAPI app with no matching diagnosis rule, showing t
 
 ## Evidence
 
-Measured against the live stack in `ap-southeast-2` on Dec 17, 2026. Bedrock model quotas were still pending approval, so these runs used rule-based diagnosis:
+I measured the following results on the live Sydney stack (`ap-southeast-2`) on December 17, 2026. Bedrock model quotas were pending approval, so these runs used rule-based diagnosis.
 
 | Metric | Result |
 |---|---|
@@ -85,7 +142,7 @@ Measured against the live stack in `ap-southeast-2` on Dec 17, 2026. Bedrock mod
 | Crash storms (Lambda concurrency limit 10) | 100 crashes in 4 bursts of 25: all 100 delivered, 0 lost ([details](docs/evidence.md)) |
 | First request after a cold start | 2.6 s (down from 4.3 s at 256 MB) |
 
-Covered by the offline test suite (515 Python tests and 16 JavaScript tests, excluding the live AWS eval):
+The offline suite covers the following claims. It includes 515 Python tests and 27 JavaScript tests. The live AWS evaluation runs separately.
 
 | Claim | How it's checked |
 |---|---|
@@ -102,7 +159,7 @@ For methodology and remaining checks (coverage, `cdk-nag`, retrieval, benchmarks
 
 ![How a crash moves: captured and scrubbed in your app, checked again in AWS, diagnosed from your runbooks on Bedrock, replayed and fixed by you, and closed only when the replay passes](docs/img/flow.png)
 
-In detail:
+The app captures the failure. AWS stores the scrubbed request and tracks the incident. The developer runs the replay locally. In the diagram, follow `VerifyPII` to see where an unsafe snapshot gets deleted, or `WaitForFixVerification` to see where a clean one waits up to 48 hours for a fix.
 
 ```mermaid
 flowchart LR
@@ -164,15 +221,26 @@ flowchart LR
 | Learning loop | `btm-sync-postmortem` writes `postmortems/<crash_id>.md` and triggers `StartIngestionJob` |
 | Observability | Powertools logs, metrics, and traces; X-Ray; CloudWatch dashboard `BugTimeMachine`; four alarms (below) |
 
-The four alarms are `btm-pii-blocked` (Layer 2 flagged something), `btm-pipeline-failed`, `btm-agent-fallback-high` (Bedrock degraded), and `btm-lambda-errors`. Export `BTM_ALARM_EMAIL` before running `make aws` if you want email notifications. Time from crash to replay-verified fix is also tracked as a metric and shown in both `btm resolve` and the dashboard.
+### Monitoring
+
+CloudWatch tracks the time from a crash to a replay-verified fix. You can see that metric in `btm resolve` and the dashboard. To receive email notifications, export `BTM_ALARM_EMAIL` before running `make aws`.
+
+| Alarm | What happened |
+|---|---|
+| `btm-pii-blocked` | The second privacy check blocked a snapshot |
+| `btm-pipeline-failed` | A workflow failed |
+| `btm-agent-fallback-high` | Diagnoses are falling back to rules more often, which can indicate degraded Bedrock access |
+| `btm-lambda-errors` | A Lambda function reported errors |
 
 ![Live CloudWatch widgets from the deployed stack: crash funnel, pipeline executions and diagnosis source as totals over 12 hours](docs/img/cloudwatch-live.png)
 
-*Pulled from the live `BugTimeMachine` dashboard with `aws cloudwatch get-metric-widget-image`. All diagnoses in this window used rules while Bedrock access was pending; executions that are neither succeeded nor failed are parked on `waitForTaskToken` waiting for a fix.*
+I pulled these widgets from the live `BugTimeMachine` dashboard with `aws cloudwatch get-metric-widget-image`. All diagnoses in this window used rules while Bedrock access was pending. Executions still in progress were waiting for a fix on `waitForTaskToken`.
 
 ## Two layers of PII protection
 
-1. **Layer 1, in-process (`shared/scrubber.py`):** a deterministic, idempotent scrubber that runs before anything leaves your app. It handles:
+The first layer removes sensitive data. The second checks the saved copy independently and blocks it if the detector can’t establish that it’s safe to process.
+
+1. **Layer 1 runs inside the app.** The scrubber in `shared/scrubber.py` runs before anything leaves your app. It’s deterministic and idempotent, so running it twice gives the same result as running it once. It handles the following data.
    - Emails, Indian and international phone numbers (`+91 98765 43210`, `09876543210`, `0091…`), JWTs, and bearer tokens.
    - PAN, Aadhaar-like 12-digit numbers, card numbers (13–19 digits, no Luhn check so it intentionally over-redacts), UPI IDs, and IPv4/IPv6 addresses.
    - Sensitive query params and body keys (`password`, `token`, `otp`, and similar).
@@ -180,9 +248,13 @@ The four alarms are `btm-pii-blocked` (Layer 2 flagged something), `btm-pipeline
    - Headers via an **allowlist**: a small safe set is kept, `authorization`/`cookie`/`x-api-key` and similar are redacted, and everything else is dropped.
 
    Order IDs, SKUs, coupon codes, timestamps, PIN codes, GSTINs, and rupee amounts like `₹1,299.00` are intentionally preserved so replays still reproduce the bug.
-2. **Layer 2, at rest (`shared/detector.py` in `btm-verify-pii`):** a separately written detector with broader patterns re-scans every stored snapshot, including dict keys. Any match, parse failure, schema mismatch, or size violation produces `PII_BLOCKED` and deletes the S3 object. The *Crash with personal data* button (scenario `pii-canary`) tests this path by intentionally bypassing Layer 1 and sending raw synthetic PII.
+2. **Layer 2 checks the stored snapshot.** The `btm-verify-pii` Lambda runs a separately written detector in `shared/detector.py`. It checks broader patterns, including dictionary keys. Any match, parse failure, schema mismatch or size violation sets `PII_BLOCKED` and deletes the S3 object.
 
-Redacted values are replaced with typed placeholders (`[REDACTED:EMAIL]`). During replay, each placeholder gets swapped for a fixed synthetic value (`replay.user@example.com`, `+919000000000`, etc.) so the request stays valid. Post-mortems are built purely from DynamoDB fields and re-scanned before going into the Knowledge Base.
+   To test this path, click *Crash with personal data*. This scenario (`pii-canary`) deliberately skips Layer 1 and sends synthetic personal data.
+
+During capture, the scrubber replaces sensitive values with typed placeholders such as `[REDACTED:EMAIL]`. During replay, each placeholder gets a fixed synthetic value such as `replay.user@example.com` or `+919000000000` so the request stays valid.
+
+Post-mortems use only DynamoDB fields. The workflow scans them again before adding them to the Knowledge Base.
 
 Hooking capture into a FastAPI app takes two lines:
 
@@ -194,15 +266,17 @@ app.add_middleware(BtmCaptureMiddleware, **BtmCaptureMiddleware.settings_from_en
 
 ## Quick start: local, no AWS
 
-Fastest way to see the whole loop:
+To see the whole loop on your machine, run this from the repository root.
 
 ```bash
 make install && make demo-offline
 ```
 
-This starts the buggy service, triggers all three crashes, replays each scrubbed bundle with `btm` (✗ 500), applies the 2-line patches in a temp copy, and replays again (✓ 200). Your repo files aren't touched.
+The demo starts the buggy service and triggers all three crashes. You should see each scrubbed request fail with HTTP 500 on the first `btm` replay. The script applies the two-line patches to a temporary copy and replays the requests again. This time all three return HTTP 200. Your repository files stay untouched.
 
-If you'd rather run it step by step (Python 3.12+; Docker is optional):
+### Run each step yourself
+
+Use Python 3.12 or later. Docker is optional.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
@@ -212,7 +286,7 @@ ruff check .
 pytest -v
 ```
 
-With `BTM_API_URL` unset, capture runs in **offline file mode** and saves scrubbed bundles to `.btm/crashes/`:
+Leave `BTM_API_URL` unset to use **offline file mode**. The app saves scrubbed bundles to `.btm/crashes/`. Choose one of the two startup commands below. If you start Uvicorn directly, run the `curl` request in a second terminal.
 
 ```bash
 docker compose -f services/demo_app/docker-compose.yml up --build -d     # http://localhost:8000
@@ -243,17 +317,19 @@ The demo app is the checkout/orders API for a fictional Indian apparel store. Ea
 | `refund-rupee-string` | `POST /orders/ORD-2026-000418/refund` `{"amount":"₹1,299.00"}` | `decimal.InvalidOperation` | strip `₹`, `Rs.`, and commas before calling `Decimal()` | `200`, refund `RFD-ORD-2026-000418-129900` |
 | `pii-canary` | Dashboard's *Crash with personal data* button (skips Layer 1 on purpose) | — | — | Ends `PII_BLOCKED`, snapshot deleted |
 
-After a live crash, the normal loop is: `btm replay` (✗) → `btm fix` (review diff, hit `y`) → rebuild → `btm replay` (✓) → `btm resolve`. From there, the resolved crash is automatically part of `btm regress`.
+After a live crash, run `btm replay` to reproduce the failure. Run `btm fix`, review the diff and press `y` to accept it. Rebuild the service and run `btm replay` again. Once it passes, run `btm resolve`. The resolved crash automatically joins the set of cases that `btm regress` checks.
 
 ## Checking Bedrock access
 
-Once deployed, run `make bedrock-probe`. It reads the deployed diagnosis model using your configured AWS profile and sends a tiny inference prompt, an embedding call, and a checkout runbook query (may incur a small AWS charge). It makes no changes and exits nonzero if any check is still pending.
+After deployment, run `make bedrock-probe` to see which parts of diagnosis are available. It uses your configured AWS profile to read the deployed model, send a small inference prompt, request an embedding and query the checkout runbook. These calls may incur a small AWS charge. The probe makes no changes and returns a nonzero exit code if any check is pending.
 
 When inference is throttled, the pipeline falls back to rules. Once Titan embeddings are enabled, run `.venv/bin/python scripts/btm_aws.py seed` to ingest the runbooks, re-run the probe, and verify live diagnosis sources and citations before depending on them.
 
 ## Deploy to AWS
 
-You'll need AWS credentials, Docker, Node.js, and model access in your BTM region (default `ap-southeast-2`; set `BTM_REGION` to override) for **Titan Text Embeddings V2** and a Claude Sonnet model (Nova Pro works as a backup). Then:
+You’ll need AWS credentials, Docker and Node.js. The default region is `ap-southeast-2`. Set `BTM_REGION` to change it.
+
+For runbook search and model-based diagnosis, enable **Titan Text Embeddings V2** and a Claude Sonnet model in that region. Nova Pro is the backup. You can deploy with rule-based diagnosis while you wait for model access.
 
 ```bash
 npm install -g aws-cdk@2.1150.0
@@ -263,7 +339,7 @@ source .venv/bin/activate   # puts `btm` on your PATH
 btm doctor && btm dashboard
 ```
 
-`make aws` runs `scripts/btm_aws.py all`, which executes these steps in order (you can run any step solo with `python scripts/btm_aws.py <step>`, and failures print a one-line fix):
+`make aws` runs `scripts/btm_aws.py all`. The five steps below run in order. You can also run one step with `python scripts/btm_aws.py <step>`. If a step fails, the script prints a one-line fix.
 
 | Step | What it does |
 |---|---|
@@ -272,17 +348,26 @@ btm doctor && btm dashboard
 | `seed` | Uploads `runbooks/`, indexes them, and tunes the relevance threshold so each planted bug finds its runbook |
 | `configure` | Writes `btm` CLI config from the stack outputs |
 | `smoke` | Confirms the PII canary is blocked/deleted and a real bug gets diagnosed |
+
+The following commands run separately. **Reset and teardown delete data.** Neither runs as part of `make aws`.
+
+| Optional command | What it does |
+|---|---|
 | `report` | Read-only summary of measured numbers saved to `.btm/event-report.md` |
 | `reset --yes` | Clears crash history before a demo while keeping the stack, runbooks, and seeded post-mortems |
 | `teardown --yes` | Deletes everything (`RemovalPolicy.DESTROY` on all buckets, tables, indices, and log groups) |
 
 Even without Bedrock access, `make aws` still deploys cleanly — diagnoses simply use rules with no runbook citations. Use `make aws-access` to check what's still pending at AWS, and `make aws-upgrade` to wait for approval, re-run the rollout, and confirm diagnoses switch over to the agent.
 
-Every `cdk synth` runs cdk-nag `AwsSolutions` checks. Intentional exceptions are documented in `infra/btm_infra/nag.py`, and any new finding breaks the deploy. To deploy manually instead: run `python scripts/build_lambdas.py && cdk deploy BtmStack --outputs-file cdk-outputs.json`, then sync `runbooks/` to the docs bucket and trigger a Knowledge Base ingestion job.
+Every `cdk synth` runs cdk-nag `AwsSolutions` checks. Intentional exceptions are documented in `infra/btm_infra/nag.py`, and any new finding breaks the deploy.
+
+To deploy manually, run `python scripts/build_lambdas.py && cdk deploy BtmStack --outputs-file cdk-outputs.json`, then sync `runbooks/` to the docs bucket and trigger a Knowledge Base ingestion job.
 
 ## CLI
 
-`make install` installs `btm` into `.venv/bin`. Run `source .venv/bin/activate` once per shell to invoke it directly:
+The command-line interface (CLI) lets you inspect a crash, replay it and verify a fix. Start with `btm list` to find a crash ID, then use `btm inspect <crash-id>` to see the details.
+
+`make install` puts `btm` in `.venv/bin`. Run `source .venv/bin/activate` once per shell to use the commands below.
 
 ```text
 btm configure --api-url <url> [--api-token <token>]        # ~/.config/btm/config.toml (mode 0600)
@@ -319,9 +404,17 @@ All commands support `--json`. Exit codes:
 
 ### Verify a business result
 
-`btm replay`, `resolve`, and `regress` all require HTTP 2xx to pass — redirects or client errors fail. For `checkout-orders` `POST /checkout`, the CLI also requires HTTP 200 along with `discount`, `gst`, `currency`, and `total` matching the [versioned store policy](shared/promotions.json). That policy covers INR, three catalog items, quantities 1–10 per line, and `WINTER10` or `NEWYEAR15`; unsupported checkouts fail as unverified. Other services keep their own response checks. Passing conflicting flags fails before the replay even runs.
+A successful HTTP response tells you the service handled the request. To check what the customer actually received, you also need an expected result.
 
-New captures on the updated API save the expected receipt and policy version with the incident. `resolve` sends only the four observed pricing fields plus version as price evidence, and the API checks them before firing the Step Functions callback. Make sure you deploy the updated handler and CLI together — older captures don't have a saved approval, so capture a fresh crash to test protected resolution.
+- `btm replay`, `resolve` and `regress` require HTTP 2xx for a successful fix. Redirects and client errors fail.
+- For `POST /checkout` on `checkout-orders`, the CLI requires HTTP 200 and checks `discount`, `gst`, `currency` and `total` against the [versioned store policy](shared/promotions.json).
+- The policy covers INR, three catalog items, quantities of 1–10 per line and the `WINTER10` or `NEWYEAR15` coupon. Unsupported checkouts fail as unverified. Other services keep their own response checks.
+
+Conflicting flags cause the command to fail before replay starts.
+
+The updated API saves the expected receipt and policy version when it captures a crash. For price evidence, `resolve` sends only the four observed pricing fields and the version. The API checks them before it sends the Step Functions callback.
+
+Deploy the updated handler and CLI together. Older captures have no saved approval, so capture a fresh crash to test protected resolution.
 
 You can also pass explicit assertions using the shell vars printed by the offline demo (with the patched service running locally):
 
@@ -330,9 +423,13 @@ btm replay "$CRASH_ID" --target http://127.0.0.1:8000 --bundle-dir "$WORK/crashe
   --expect-status 200 --expect-json '{"discount":"194.75","total":"2068.25","currency":"INR"}'
 ```
 
-`--expect-json` checks exact top-level fields and types while ignoring extra fields. `--expect-failure` expects a 5xx when reproducing a crash. The API rejects any passing claim backed by a non-2xx status. Note that the API trusts the authenticated CLI's reported values and can't attest which local binary generated them.
+`--expect-json` checks exact top-level fields and types while ignoring extra fields. `--expect-failure` expects a 5xx when reproducing a crash. The API rejects any passing claim backed by a non-2xx status.
 
-Only loopback origins are allowed for replay targets. Still, wire your local service to sandbox payment and notification backends — a loopback process can make outbound calls.
+**What the API can verify**
+
+The API trusts the authenticated CLI's reported values and can't attest which local binary generated them.
+
+Replay targets must use a loopback address. A local process can still call external services, so connect your payment and notification integrations to sandboxes before replaying a request.
 
 ### Try the download
 
@@ -359,13 +456,15 @@ BTM_CAPTURE_ENABLED=false PYTHONPATH="$PWD:$WORK/even" .venv/bin/python -m uvico
 BTM_CAPTURE_ENABLED=false PYTHONPATH="$PWD:$WORK/fixed/services/demo_app" .venv/bin/python -m uvicorn demo_app.main:app --host 127.0.0.1 --port 8000
 ```
 
-On the New Year mug, half-even exits `1` and half-up exits `0` (exit `7` means nothing is listening on that port). The coupon-bypass control runs from `$WORK/control`, and the changed B build runs on port `8106`. Pass `BTM_HOODIE_DIR` pointing at the extracted `hoodie.zip` cases folder to verify A exits `0` and changed B exits `1`.
+On the New Year mug, half-even exits `1` and half-up exits `0` (exit `7` means nothing is listening on that port).
+
+The coupon-bypass control runs from `$WORK/control`, and the changed B build runs on port `8106`. Pass `BTM_HOODIE_DIR` pointing at the extracted `hoodie.zip` cases folder to verify A exits `0` and changed B exits `1`.
 
 `make sale-check` also writes `boundaries.json` (16 receipts per original build plus 5 policy rejection checks), `policy.sha256`, `builds.sha256`, `matrix.json`, and the New Year ZIP inside the work directory. The dashboard serves reviewed copies from `dashboard/demo/`.
 
 ### Production crashes as CI regression tests
 
-Keep expected values independent of the build you're testing. The example [WINTER10 expectation](shared/winter10.json) only applies to that cart, so swap in your own crash ID and reviewed fields for both `resolve` and `pin`:
+A regression test checks that an old bug stays fixed. Keep the expected result independent of the build under test. The [WINTER10 expectation](shared/winter10.json) applies only to that cart. For your own case, use the same crash ID and reviewed fields in both `resolve` and `pin`.
 
 ```bash
 expected=$(cat shared/winter10.json)
@@ -375,11 +474,13 @@ btm regress --bundle-dir regressions --require-expectations --target http://loca
 
 For an offline capture, add `--from-bundle "captures/$CRASH_ID.json"` to `btm pin`. Keep the scrubbed JSON alongside its versioned `.expect` file (which stores the snapshot SHA-256). Both files are scanned for PII on save and load — still give them a quick review before committing or sharing.
 
-In strict mode (`--require-expectations`), missing/invalid expectations or modified snapshots fail the run. Plain `btm regress --bundle-dir` uses saved `.expect` files when present, and routes outside the protected checkout (plus older bundles without expectations or API-only regression) check HTTP success alone.
+Use `--require-expectations` in CI when a missing or invalid expectation or a modified snapshot should fail the run.
+
+Without strict mode, `btm regress --bundle-dir` uses saved `.expect` files when available. Outside the protected checkout, cases without additional assertions rely on HTTP success alone. This includes older bundles without expectations and API-only regression checks.
 
 ## HTTP API
 
-All routes require the `x-btm-token` header.
+Use these routes to connect another client to the workflow. All requests need the `x-btm-token` header. Start with `POST /crashes` and use the returned `crash_id` to follow the incident.
 
 | Route | Purpose |
 |---|---|
@@ -392,6 +493,8 @@ All routes require the `x-btm-token` header.
 
 ## Dashboard
 
+Use `btm dashboard` to follow live incidents. Choose `make preview` if you want to explore recorded examples without connecting to AWS.
+
 ```bash
 btm dashboard        # serves dashboard/ on :8787 and opens it connected (token passed via URL fragment)
 make preview         # offline: real scrubbed fixtures + rule-based diagnoses, no AWS needed
@@ -399,9 +502,16 @@ make preview         # offline: real scrubbed fixtures + rule-based diagnoses, n
 
 Deep links: `?crash=<id>` jumps straight to an incident, and `&view=payload` opens the raw-vs-scrubbed comparison.
 
-Adding `?demo` runs completely serverless: `dashboard/demo.js` steps through `dashboard/demo/data.json` (generated by `make demo-data` using the same scrubber and rules as `make preview`), advancing one pipeline stage per poll. It works on any static host and enables itself automatically when no API is configured. The hosted copy lives at https://d3mmqpd155h0c0.cloudfront.net/ (deployed via `python scripts/btm_aws.py demo-site` as the `BtmDemoSite` private S3 + CloudFront stack). `.github/workflows/pages.yml` can also publish it to GitHub Pages manually.
+### How the recorded demo works
 
-What you see:
+Add `?demo` to run the dashboard entirely in your browser. This mode also starts automatically when no API is configured. The dashboard works on any static host.
+
+`dashboard/demo.js` reads `dashboard/demo/data.json` and advances one workflow stage per poll. Run `make demo-data` to regenerate the file with the same scrubber and rules that `make preview` uses.
+
+The [hosted demo](https://d3mmqpd155h0c0.cloudfront.net/) runs on private S3 behind CloudFront. Deploy the `BtmDemoSite` stack with `python scripts/btm_aws.py demo-site`. You can also publish manually to GitHub Pages with `.github/workflows/pages.yml`.
+
+### Reading the dashboard
+
 - **Grouped incidents:** crashes with the same fingerprint and status collapse into a single row with a count, so a storm still looks like one bug.
 - **Full context per crash:** pipeline stage, diagnosis, suggested edit, copyable `btm replay` command, and the exact scrubbed payload stored in S3.
 - **Test crash buttons:** four buttons that send recorded store crashes through the live pipeline, including the PII canary that has to be blocked.
@@ -432,6 +542,8 @@ tests/                  scrubber, detector, demo app, Lambdas (moto), CLI (respx
 
 ## Testing
 
+Start with `make test` for Python and `make test-js` for the dashboard. Both run offline. The separate `make eval` command uses your deployed AWS stack.
+
 ```bash
 make lint typecheck test     # ruff, mypy --strict, pytest (no AWS)
 make fuzz                    # 10,000-example randomized scrubber fuzzing
@@ -443,7 +555,8 @@ make demo-offline            # three bugs end to end: capture → scrub → repl
 make eval                    # live diagnosis eval after deploy → .btm/eval-report.md
 ```
 
-The whole test suite runs offline:
+The offline suite checks the following parts of the system.
+
 - **Scrubber & detector:** matrix cases, false-positive guards, idempotence, and property-based fuzzing.
 - **Demo app:** every planted bug fails before patching and passes after.
 - **Lambda handlers:** S3, DynamoDB, and Secrets Manager run under `moto`; Step Functions and Bedrock are faked.
@@ -451,7 +564,7 @@ The whole test suite runs offline:
 - **CDK assertions:** IAM, S3 Vectors, state machine, alarms, and a check that every dashboard metric is actually emitted by a Lambda.
 - **Pipeline contract:** all four Lambdas chained through the synthesized state machine's `Parameters` and `ResultPath`.
 - **Agent safety:** prompt-injected edits, hallucinated citations, and PII echoed by the model are dropped or redacted.
-- **Dashboard demo backend:** `node --test tests/js/` verifies `?demo` matches the real API (status progression, payloads, refusals).
+- **Dashboard demo backend:** `node --test tests/js/*.test.mjs` verifies `?demo` matches the real API (status progression, payloads, refusals).
 
 More background: [docs/architecture.md](docs/architecture.md), [docs/security.md](docs/security.md), and [docs/decisions.md](docs/decisions.md).
 
