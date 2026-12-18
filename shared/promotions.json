@@ -1,0 +1,8 @@
+{
+  "revision": "v1",
+  "currency": "INR",
+  "prices_paise": {"TSHIRT-BLK-M": 79900, "MUG-STEEL": 34950, "HOODIE-GRY-L": 149900},
+  "discount_percent": {"WINTER10": 10, "NEWYEAR15": 15},
+  "tax_percent": 18,
+  "rounding": "HALF_UP"
+}
