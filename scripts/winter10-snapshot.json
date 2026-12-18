@@ -1,0 +1,321 @@
+{
+  "captured_at": "2026-12-18T07:25:54.641Z",
+  "crash_id": "crs_20261218T072655Z_74a03513",
+  "exception": {
+    "frames": [
+      {
+        "code": "await app(scope, receive, sender)",
+        "context_after": [],
+        "context_before": [],
+        "file": "<lib>/starlette/_exception_handler.py",
+        "function": "wrapped_app",
+        "in_app": false,
+        "line": 42
+      },
+      {
+        "code": "await self.app(scope, receive, send)",
+        "context_after": [],
+        "context_before": [],
+        "file": "<lib>/fastapi/middleware/asyncexitstack.py",
+        "function": "__call__",
+        "in_app": false,
+        "line": 18
+      },
+      {
+        "code": "await self.middleware_stack(scope, receive, send)",
+        "context_after": [],
+        "context_before": [],
+        "file": "<lib>/starlette/routing.py",
+        "function": "__call__",
+        "in_app": false,
+        "line": 683
+      },
+      {
+        "code": "await route.handle(scope, receive, send)",
+        "context_after": [],
+        "context_before": [],
+        "file": "<lib>/fastapi/routing.py",
+        "function": "app",
+        "in_app": false,
+        "line": 2965
+      },
+      {
+        "code": "await super().handle(scope, receive, send)",
+        "context_after": [],
+        "context_before": [],
+        "file": "<lib>/fastapi/routing.py",
+        "function": "handle",
+        "in_app": false,
+        "line": 1381
+      },
+      {
+        "code": "await self.app(scope, receive, send)",
+        "context_after": [],
+        "context_before": [],
+        "file": "<lib>/starlette/routing.py",
+        "function": "handle",
+        "in_app": false,
+        "line": 289
+      },
+      {
+        "code": "await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+        "context_after": [],
+        "context_before": [],
+        "file": "<lib>/fastapi/routing.py",
+        "function": "app",
+        "in_app": false,
+        "line": 179
+      },
+      {
+        "code": "raise exc",
+        "context_after": [],
+        "context_before": [],
+        "file": "<lib>/starlette/_exception_handler.py",
+        "function": "wrapped_app",
+        "in_app": false,
+        "line": 53
+      },
+      {
+        "code": "await app(scope, receive, sender)",
+        "context_after": [],
+        "context_before": [],
+        "file": "<lib>/starlette/_exception_handler.py",
+        "function": "wrapped_app",
+        "in_app": false,
+        "line": 42
+      },
+      {
+        "code": "response = await f(request)",
+        "context_after": [],
+        "context_before": [],
+        "file": "<lib>/fastapi/routing.py",
+        "function": "app",
+        "in_app": false,
+        "line": 165
+      },
+      {
+        "code": "raw_response = await run_endpoint_function(",
+        "context_after": [],
+        "context_before": [],
+        "file": "<lib>/fastapi/routing.py",
+        "function": "app",
+        "in_app": false,
+        "line": 769
+      },
+      {
+        "code": "return await run_in_threadpool(",
+        "context_after": [],
+        "context_before": [],
+        "file": "<lib>/fastapi/routing.py",
+        "function": "run_endpoint_function",
+        "in_app": false,
+        "line": 390
+      },
+      {
+        "code": "return await anyio.to_thread.run_sync(func)",
+        "context_after": [],
+        "context_before": [],
+        "file": "<lib>/starlette/concurrency.py",
+        "function": "run_in_threadpool",
+        "in_app": false,
+        "line": 34
+      },
+      {
+        "code": "return await get_async_backend().run_sync_in_worker_thread(",
+        "context_after": [],
+        "context_before": [],
+        "file": "<lib>/anyio/to_thread.py",
+        "function": "run_sync",
+        "in_app": false,
+        "line": 65
+      },
+      {
+        "code": "return await future",
+        "context_after": [],
+        "context_before": [],
+        "file": "<lib>/anyio/_backends/_asyncio.py",
+        "function": "run_sync_in_worker_thread",
+        "in_app": false,
+        "line": 2779
+      },
+      {
+        "code": "result = context.run(func, *args)",
+        "context_after": [],
+        "context_before": [],
+        "file": "<lib>/anyio/_backends/_asyncio.py",
+        "function": "run",
+        "in_app": false,
+        "line": 1124
+      },
+      {
+        "code": "return function(**arguments)",
+        "context_after": [],
+        "context_before": [],
+        "file": "<lib>/fastapi/telemetry/_api.py",
+        "function": "_run_sync_endpoint",
+        "in_app": false,
+        "line": 251
+      },
+      {
+        "code": "        quote = price_cart(req.items, req.coupon_code)",
+        "context_after": [
+          "        return quote",
+          "",
+          "    @app.get(\"/orders/{order_id}\")",
+          "    def get_order(order_id: str) -> dict[str, Any]:",
+          "        return order_view(_get_order(order_id))"
+        ],
+        "context_before": [
+          "    @app.get(\"/healthz\")",
+          "    def healthz() -> dict[str, str]:",
+          "        return {\"status\": \"ok\", \"git_sha\": os.environ.get(\"BTM_GIT_SHA\", \"unknown\")}",
+          "",
+          "    @app.post(\"/checkout\")",
+          "    def checkout(req: CheckoutRequest) -> Quote:"
+        ],
+        "file": "demo_app/main.py",
+        "function": "checkout",
+        "in_app": true,
+        "line": 59
+      },
+      {
+        "code": "    discount = apply_coupon(subtotal, coupon_code)",
+        "context_after": [
+          "    taxable = subtotal - discount",
+          "    gst = (taxable * GST_RATE).quantize(PAISA, rounding=ROUND_HALF_UP)",
+          "    return Quote(subtotal=subtotal, discount=discount, gst=gst, total=taxable + gst)"
+        ],
+        "context_before": [
+          "def price_cart(items: list[CartItem], coupon_code: str | None) -> Quote:",
+          "    subtotal = Decimal(\"0.00\")",
+          "    for item in items:",
+          "        if item.sku not in CATALOG:",
+          "            raise HTTPException(status_code=422, detail=f\"unknown sku {item.sku}\")",
+          "        subtotal += CATALOG[item.sku] * item.qty"
+        ],
+        "file": "demo_app/pricing.py",
+        "function": "price_cart",
+        "in_app": true,
+        "line": 45
+      },
+      {
+        "code": "    return subtotal * rate",
+        "context_after": [
+          "",
+          "",
+          "def price_cart(items: list[CartItem], coupon_code: str | None) -> Quote:",
+          "    subtotal = Decimal(\"0.00\")",
+          "    for item in items:",
+          "        if item.sku not in CATALOG:"
+        ],
+        "context_before": [
+          "def apply_coupon(subtotal: Decimal, code: str | None) -> Decimal:",
+          "    if code is None:",
+          "        return Decimal(\"0.00\")",
+          "    if code not in COUPON_RATES:",
+          "        raise HTTPException(status_code=422, detail=\"unknown coupon\")",
+          "    rate = COUPON_RATES[code]"
+        ],
+        "file": "demo_app/pricing.py",
+        "function": "apply_coupon",
+        "in_app": true,
+        "line": 36
+      }
+    ],
+    "message": "unsupported operand type(s) for *: 'decimal.Decimal' and 'float'",
+    "traceback_text": "Traceback (most recent call last):\n  File \"capture.py\", line 293, in __call__\n    await self.app(scope, tee_receive, tracking_send)\n  File \"exceptions.py\", line 63, in __call__\n    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n  File \"_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"asyncexitstack.py\", line 18, in __call__\n    await self.app(scope, receive, send)\n  File \"routing.py\", line 683, in __call__\n    await self.middleware_stack(scope, receive, send)\n  File \"routing.py\", line 2965, in app\n    await route.handle(scope, receive, send)\n  File \"routing.py\", line 1381, in handle\n    await super().handle(scope, receive, send)\n  File \"routing.py\", line 289, in handle\n    await self.app(scope, receive, send)\n  File \"routing.py\", line 179, in app\n    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n  File \"_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"routing.py\", line 165, in app\n    response = await f(request)\n               ^^^^^^^^^^^^^^^^\n  File \"routing.py\", line 769, in app\n    raw_response = await run_endpoint_function(\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"routing.py\", line 390, in run_endpoint_function\n    return await run_in_threadpool(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"concurrency.py\", line 34, in run_in_threadpool\n    return await anyio.to_thread.run_sync(func)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"to_thread.py\", line 65, in run_sync\n    return await get_async_backend().run_sync_in_worker_thread(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"_asyncio.py\", line 2779, in run_sync_in_worker_thread\n    return await future\n           ^^^^^^^^^^^^\n  File \"_asyncio.py\", line 1124, in run\n    result = context.run(func, *args)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"_api.py\", line 251, in _run_sync_endpoint\n    return function(**arguments)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"main.py\", line 59, in checkout\n    quote = price_cart(req.items, req.coupon_code)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"pricing.py\", line 45, in price_cart\n    discount = apply_coupon(subtotal, coupon_code)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"pricing.py\", line 36, in apply_coupon\n    return subtotal * rate\n           ~~~~~~~~~^~~~~~\nTypeError: unsupported operand type(s) for *: 'decimal.Decimal' and 'float'\n",
+    "type": "TypeError"
+  },
+  "fingerprint": "f3f9cfc988642002",
+  "ingested_at": "2026-12-18T07:26:55.861Z",
+  "request": {
+    "body": {
+      "coupon_code": "WINTER10",
+      "customer": {
+        "email": "[REDACTED:EMAIL]",
+        "name": "[REDACTED:NAME]",
+        "pan": "[REDACTED:PAN]",
+        "phone": "[REDACTED:PHONE_IN]"
+      },
+      "items": [
+        {
+          "qty": 2,
+          "sku": "TSHIRT-BLK-M"
+        },
+        {
+          "qty": 1,
+          "sku": "MUG-STEEL"
+        }
+      ],
+      "payment": {
+        "card_number": "[REDACTED:CARD]",
+        "method": "CARD",
+        "upi_id": null
+      }
+    },
+    "body_encoding": "json",
+    "client_ip": "[REDACTED:IP]",
+    "headers": {
+      "accept": "*/*",
+      "authorization": "[REDACTED:SECRET_HEADER]",
+      "content-length": "303",
+      "content-type": "application/json",
+      "host": "[REDACTED:IP]:8100",
+      "user-agent": "curl/8.24.0"
+    },
+    "method": "POST",
+    "path": "/checkout",
+    "query": {},
+    "route_template": "/checkout"
+  },
+  "response": {
+    "status_code": 500
+  },
+  "scenario_id": null,
+  "schema_version": "1.0",
+  "scrub": {
+    "redaction_count": 8,
+    "redactions": [
+      {
+        "kind": "IP",
+        "path": "$.request.headers.host"
+      },
+      {
+        "kind": "SECRET_HEADER",
+        "path": "$.request.headers.authorization"
+      },
+      {
+        "kind": "NAME",
+        "path": "$.request.body.customer.name"
+      },
+      {
+        "kind": "EMAIL",
+        "path": "$.request.body.customer.email"
+      },
+      {
+        "kind": "PHONE_IN",
+        "path": "$.request.body.customer.phone"
+      },
+      {
+        "kind": "PAN",
+        "path": "$.request.body.customer.pan"
+      },
+      {
+        "kind": "CARD",
+        "path": "$.request.body.payment.card_number"
+      },
+      {
+        "kind": "IP",
+        "path": "$.request.client_ip"
+      }
+    ],
+    "scrubber_version": "1.2.0"
+  },
+  "service": {
+    "environment": "local",
+    "git_sha": "unknown",
+    "name": "checkout-orders",
+    "python_version": "3.12.15",
+    "version": "0.1.0"
+  }
+}

@@ -1,0 +1,4427 @@
+{
+ "note": "Recorded demo data: scrubbed fixtures with rule-based diagnoses. No AWS involved.",
+ "list_keys": [
+  "crash_id",
+  "status",
+  "created_at",
+  "updated_at",
+  "service_name",
+  "route",
+  "exception_type",
+  "diagnosis_source",
+  "scenario_id",
+  "fingerprint"
+ ],
+ "seeds": [
+  {
+   "crash_id": "crs_20261218T065701Z_40b889de",
+   "minutes_ago": 42,
+   "steps": [
+    {
+     "crash_id": "crs_20261218T065701Z_40b889de",
+     "created_at": "2026-12-18T06:57:01.367Z",
+     "updated_at": "2026-12-18T06:57:01.367Z",
+     "service_name": "checkout-orders",
+     "route": "POST /orders/{order_id}/refund",
+     "exception_type": "decimal.InvalidOperation",
+     "exception_message": "[<class 'decimal.ConversionSyntax'>]",
+     "fingerprint": "d63747022cd13363",
+     "git_sha": "unknown",
+     "scenario_id": "refund-rupee-string",
+     "preview": true,
+     "resolution": {
+      "fix_commit": "a1b2c3d",
+      "fix_summary": "Strip ₹ and commas before Decimal()",
+      "accepted_at": "2026-12-18T07:01:13.367Z"
+     },
+     "postmortem_s3_uri": "s3://preview-kb-docs/postmortems/crs_20261218T065701Z_40b889de.md",
+     "simulated_input": {
+      "method": "POST",
+      "path": "/orders/ORD-2026-000418/refund",
+      "route_template": "/orders/{order_id}/refund",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "cookie": "session=s%3Aabc123def456; csrftoken=Zx9Q",
+       "user-agent": "KurtaCo-Support/1.4",
+       "x-request-id": "req-3be0f6d9",
+       "content-length": "170",
+       "content-type": "application/json"
+      },
+      "body": {
+       "amount": "₹1,299.00",
+       "reason": "Size exchange — ordered M, need L",
+       "refund_to": {
+        "method": "UPI",
+        "upi_id": "priya.sharma@okhdfcbank"
+       },
+       "customer_phone": "+91-98765-43210"
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "CAPTURED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T06:57:01.367Z",
+       "actor": "btm-ingest"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": null
+    },
+    {
+     "crash_id": "crs_20261218T065701Z_40b889de",
+     "created_at": "2026-12-18T06:57:01.367Z",
+     "updated_at": "2026-12-18T06:57:02.067Z",
+     "service_name": "checkout-orders",
+     "route": "POST /orders/{order_id}/refund",
+     "exception_type": "decimal.InvalidOperation",
+     "exception_message": "[<class 'decimal.ConversionSyntax'>]",
+     "fingerprint": "d63747022cd13363",
+     "git_sha": "unknown",
+     "scenario_id": "refund-rupee-string",
+     "preview": true,
+     "resolution": {
+      "fix_commit": "a1b2c3d",
+      "fix_summary": "Strip ₹ and commas before Decimal()",
+      "accepted_at": "2026-12-18T07:01:13.367Z"
+     },
+     "postmortem_s3_uri": "s3://preview-kb-docs/postmortems/crs_20261218T065701Z_40b889de.md",
+     "simulated_input": {
+      "method": "POST",
+      "path": "/orders/ORD-2026-000418/refund",
+      "route_template": "/orders/{order_id}/refund",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "cookie": "session=s%3Aabc123def456; csrftoken=Zx9Q",
+       "user-agent": "KurtaCo-Support/1.4",
+       "x-request-id": "req-3be0f6d9",
+       "content-length": "170",
+       "content-type": "application/json"
+      },
+      "body": {
+       "amount": "₹1,299.00",
+       "reason": "Size exchange — ordered M, need L",
+       "refund_to": {
+        "method": "UPI",
+        "upi_id": "priya.sharma@okhdfcbank"
+       },
+       "customer_phone": "+91-98765-43210"
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "PII_VERIFIED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T06:57:01.367Z",
+       "actor": "btm-ingest"
+      },
+      {
+       "status": "PII_VERIFIED",
+       "at": "2026-12-18T06:57:02.067Z",
+       "actor": "btm-verify-pii"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": "CLEAN"
+    },
+    {
+     "crash_id": "crs_20261218T065701Z_40b889de",
+     "created_at": "2026-12-18T06:57:01.367Z",
+     "updated_at": "2026-12-18T06:57:02.767Z",
+     "service_name": "checkout-orders",
+     "route": "POST /orders/{order_id}/refund",
+     "exception_type": "decimal.InvalidOperation",
+     "exception_message": "[<class 'decimal.ConversionSyntax'>]",
+     "fingerprint": "d63747022cd13363",
+     "git_sha": "unknown",
+     "scenario_id": "refund-rupee-string",
+     "preview": true,
+     "resolution": {
+      "fix_commit": "a1b2c3d",
+      "fix_summary": "Strip ₹ and commas before Decimal()",
+      "accepted_at": "2026-12-18T07:01:13.367Z"
+     },
+     "postmortem_s3_uri": "s3://preview-kb-docs/postmortems/crs_20261218T065701Z_40b889de.md",
+     "simulated_input": {
+      "method": "POST",
+      "path": "/orders/ORD-2026-000418/refund",
+      "route_template": "/orders/{order_id}/refund",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "cookie": "session=s%3Aabc123def456; csrftoken=Zx9Q",
+       "user-agent": "KurtaCo-Support/1.4",
+       "x-request-id": "req-3be0f6d9",
+       "content-length": "170",
+       "content-type": "application/json"
+      },
+      "body": {
+       "amount": "₹1,299.00",
+       "reason": "Size exchange — ordered M, need L",
+       "refund_to": {
+        "method": "UPI",
+        "upi_id": "priya.sharma@okhdfcbank"
+       },
+       "customer_phone": "+91-98765-43210"
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "DIAGNOSED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T06:57:01.367Z",
+       "actor": "btm-ingest"
+      },
+      {
+       "status": "PII_VERIFIED",
+       "at": "2026-12-18T06:57:02.067Z",
+       "actor": "btm-verify-pii"
+      },
+      {
+       "status": "DIAGNOSED",
+       "at": "2026-12-18T06:57:02.767Z",
+       "actor": "btm-diagnose-agent"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": "CLEAN",
+     "diagnosis": {
+      "summary": "Refund amount arrives as a formatted rupee string that Decimal() cannot parse.",
+      "root_cause": "parse_refund_amount() passes the client's display string (for example '₹1,299.00') straight to Decimal(), which rejects the currency symbol and grouping commas with ConversionSyntax.",
+      "category": "INPUT_PARSING",
+      "confidence": 0.6,
+      "suspected_file": "demo_app/refunds.py",
+      "suspected_function": "parse_refund_amount",
+      "suspected_line": 24,
+      "suggested_fix": "A client-formatted INR amount reached Decimal(). Strip '₹', 'Rs.' and grouping commas before conversion, or use parse_inr() (RB-003 §5).",
+      "fix_edits": [
+       {
+        "file": "demo_app/refunds.py",
+        "old": "    return Decimal(raw)",
+        "new": "    cleaned = raw.replace(\"₹\", \"\").replace(\"Rs.\", \"\").replace(\",\", \"\").strip()\n    return Decimal(cleaned)"
+       }
+      ],
+      "matched_runbook_uri": null,
+      "cited_s3_uris": [],
+      "runbook_ids": [
+       "RB-003",
+       "RB-001"
+      ],
+      "replay_notes": "Replay POST /orders/{order_id}/refund; amounts are never redacted, so the exact failing string is replayed.",
+      "schema_version": "1.0",
+      "crash_id": "crs_20261218T065701Z_40b889de",
+      "diagnosis_source": "FALLBACK_RULES",
+      "fix_edits_source": "RULES",
+      "fix_patch": "--- a/demo_app/refunds.py\n+++ b/demo_app/refunds.py\n@@ -22,5 +22,6 @@\n \n def parse_refund_amount(raw: str) -> Decimal:\n-    return Decimal(raw)\n+    cleaned = raw.replace(\"₹\", \"\").replace(\"Rs.\", \"\").replace(\",\", \"\").strip()\n+    return Decimal(cleaned)\n \n \n",
+      "citations": [],
+      "prior_incidents": [],
+      "replay_command": "btm replay crs_20261218T065701Z_40b889de --target http://localhost:8000",
+      "model_id": null,
+      "kb_min_score": 0.4,
+      "latency_ms": 3,
+      "usage": null,
+      "agent_error": "preview (no Bedrock call)",
+      "reused_from": null
+     },
+     "diagnosis_source": "FALLBACK_RULES"
+    },
+    {
+     "crash_id": "crs_20261218T065701Z_40b889de",
+     "created_at": "2026-12-18T06:57:01.367Z",
+     "updated_at": "2026-12-18T06:57:02.867Z",
+     "service_name": "checkout-orders",
+     "route": "POST /orders/{order_id}/refund",
+     "exception_type": "decimal.InvalidOperation",
+     "exception_message": "[<class 'decimal.ConversionSyntax'>]",
+     "fingerprint": "d63747022cd13363",
+     "git_sha": "unknown",
+     "scenario_id": "refund-rupee-string",
+     "preview": true,
+     "resolution": {
+      "fix_commit": "a1b2c3d",
+      "fix_summary": "Strip ₹ and commas before Decimal()",
+      "accepted_at": "2026-12-18T07:01:13.367Z"
+     },
+     "postmortem_s3_uri": "s3://preview-kb-docs/postmortems/crs_20261218T065701Z_40b889de.md",
+     "simulated_input": {
+      "method": "POST",
+      "path": "/orders/ORD-2026-000418/refund",
+      "route_template": "/orders/{order_id}/refund",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "cookie": "session=s%3Aabc123def456; csrftoken=Zx9Q",
+       "user-agent": "KurtaCo-Support/1.4",
+       "x-request-id": "req-3be0f6d9",
+       "content-length": "170",
+       "content-type": "application/json"
+      },
+      "body": {
+       "amount": "₹1,299.00",
+       "reason": "Size exchange — ordered M, need L",
+       "refund_to": {
+        "method": "UPI",
+        "upi_id": "priya.sharma@okhdfcbank"
+       },
+       "customer_phone": "+91-98765-43210"
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "AWAITING_FIX",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T06:57:01.367Z",
+       "actor": "btm-ingest"
+      },
+      {
+       "status": "PII_VERIFIED",
+       "at": "2026-12-18T06:57:02.067Z",
+       "actor": "btm-verify-pii"
+      },
+      {
+       "status": "DIAGNOSED",
+       "at": "2026-12-18T06:57:02.767Z",
+       "actor": "btm-diagnose-agent"
+      },
+      {
+       "status": "AWAITING_FIX",
+       "at": "2026-12-18T06:57:02.867Z",
+       "actor": "btm-ingest"
+      }
+     ],
+     "has_task_token": true,
+     "pii_verdict": "CLEAN",
+     "diagnosis": {
+      "summary": "Refund amount arrives as a formatted rupee string that Decimal() cannot parse.",
+      "root_cause": "parse_refund_amount() passes the client's display string (for example '₹1,299.00') straight to Decimal(), which rejects the currency symbol and grouping commas with ConversionSyntax.",
+      "category": "INPUT_PARSING",
+      "confidence": 0.6,
+      "suspected_file": "demo_app/refunds.py",
+      "suspected_function": "parse_refund_amount",
+      "suspected_line": 24,
+      "suggested_fix": "A client-formatted INR amount reached Decimal(). Strip '₹', 'Rs.' and grouping commas before conversion, or use parse_inr() (RB-003 §5).",
+      "fix_edits": [
+       {
+        "file": "demo_app/refunds.py",
+        "old": "    return Decimal(raw)",
+        "new": "    cleaned = raw.replace(\"₹\", \"\").replace(\"Rs.\", \"\").replace(\",\", \"\").strip()\n    return Decimal(cleaned)"
+       }
+      ],
+      "matched_runbook_uri": null,
+      "cited_s3_uris": [],
+      "runbook_ids": [
+       "RB-003",
+       "RB-001"
+      ],
+      "replay_notes": "Replay POST /orders/{order_id}/refund; amounts are never redacted, so the exact failing string is replayed.",
+      "schema_version": "1.0",
+      "crash_id": "crs_20261218T065701Z_40b889de",
+      "diagnosis_source": "FALLBACK_RULES",
+      "fix_edits_source": "RULES",
+      "fix_patch": "--- a/demo_app/refunds.py\n+++ b/demo_app/refunds.py\n@@ -22,5 +22,6 @@\n \n def parse_refund_amount(raw: str) -> Decimal:\n-    return Decimal(raw)\n+    cleaned = raw.replace(\"₹\", \"\").replace(\"Rs.\", \"\").replace(\",\", \"\").strip()\n+    return Decimal(cleaned)\n \n \n",
+      "citations": [],
+      "prior_incidents": [],
+      "replay_command": "btm replay crs_20261218T065701Z_40b889de --target http://localhost:8000",
+      "model_id": null,
+      "kb_min_score": 0.4,
+      "latency_ms": 3,
+      "usage": null,
+      "agent_error": "preview (no Bedrock call)",
+      "reused_from": null
+     },
+     "diagnosis_source": "FALLBACK_RULES"
+    },
+    {
+     "crash_id": "crs_20261218T065701Z_40b889de",
+     "created_at": "2026-12-18T06:57:01.367Z",
+     "updated_at": "2026-12-18T06:57:13.367Z",
+     "service_name": "checkout-orders",
+     "route": "POST /orders/{order_id}/refund",
+     "exception_type": "decimal.InvalidOperation",
+     "exception_message": "[<class 'decimal.ConversionSyntax'>]",
+     "fingerprint": "d63747022cd13363",
+     "git_sha": "unknown",
+     "scenario_id": "refund-rupee-string",
+     "preview": true,
+     "resolution": {
+      "fix_commit": "a1b2c3d",
+      "fix_summary": "Strip ₹ and commas before Decimal()",
+      "accepted_at": "2026-12-18T07:01:13.367Z"
+     },
+     "postmortem_s3_uri": "s3://preview-kb-docs/postmortems/crs_20261218T065701Z_40b889de.md",
+     "simulated_input": {
+      "method": "POST",
+      "path": "/orders/ORD-2026-000418/refund",
+      "route_template": "/orders/{order_id}/refund",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "cookie": "session=s%3Aabc123def456; csrftoken=Zx9Q",
+       "user-agent": "KurtaCo-Support/1.4",
+       "x-request-id": "req-3be0f6d9",
+       "content-length": "170",
+       "content-type": "application/json"
+      },
+      "body": {
+       "amount": "₹1,299.00",
+       "reason": "Size exchange — ordered M, need L",
+       "refund_to": {
+        "method": "UPI",
+        "upi_id": "priya.sharma@okhdfcbank"
+       },
+       "customer_phone": "+91-98765-43210"
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "RESOLVED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T06:57:01.367Z",
+       "actor": "btm-ingest"
+      },
+      {
+       "status": "PII_VERIFIED",
+       "at": "2026-12-18T06:57:02.067Z",
+       "actor": "btm-verify-pii"
+      },
+      {
+       "status": "DIAGNOSED",
+       "at": "2026-12-18T06:57:02.767Z",
+       "actor": "btm-diagnose-agent"
+      },
+      {
+       "status": "AWAITING_FIX",
+       "at": "2026-12-18T06:57:02.867Z",
+       "actor": "btm-ingest"
+      },
+      {
+       "status": "RESOLVED",
+       "at": "2026-12-18T06:57:13.367Z",
+       "actor": "btm-sync-postmortem"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": "CLEAN",
+     "diagnosis": {
+      "summary": "Refund amount arrives as a formatted rupee string that Decimal() cannot parse.",
+      "root_cause": "parse_refund_amount() passes the client's display string (for example '₹1,299.00') straight to Decimal(), which rejects the currency symbol and grouping commas with ConversionSyntax.",
+      "category": "INPUT_PARSING",
+      "confidence": 0.6,
+      "suspected_file": "demo_app/refunds.py",
+      "suspected_function": "parse_refund_amount",
+      "suspected_line": 24,
+      "suggested_fix": "A client-formatted INR amount reached Decimal(). Strip '₹', 'Rs.' and grouping commas before conversion, or use parse_inr() (RB-003 §5).",
+      "fix_edits": [
+       {
+        "file": "demo_app/refunds.py",
+        "old": "    return Decimal(raw)",
+        "new": "    cleaned = raw.replace(\"₹\", \"\").replace(\"Rs.\", \"\").replace(\",\", \"\").strip()\n    return Decimal(cleaned)"
+       }
+      ],
+      "matched_runbook_uri": null,
+      "cited_s3_uris": [],
+      "runbook_ids": [
+       "RB-003",
+       "RB-001"
+      ],
+      "replay_notes": "Replay POST /orders/{order_id}/refund; amounts are never redacted, so the exact failing string is replayed.",
+      "schema_version": "1.0",
+      "crash_id": "crs_20261218T065701Z_40b889de",
+      "diagnosis_source": "FALLBACK_RULES",
+      "fix_edits_source": "RULES",
+      "fix_patch": "--- a/demo_app/refunds.py\n+++ b/demo_app/refunds.py\n@@ -22,5 +22,6 @@\n \n def parse_refund_amount(raw: str) -> Decimal:\n-    return Decimal(raw)\n+    cleaned = raw.replace(\"₹\", \"\").replace(\"Rs.\", \"\").replace(\",\", \"\").strip()\n+    return Decimal(cleaned)\n \n \n",
+      "citations": [],
+      "prior_incidents": [],
+      "replay_command": "btm replay crs_20261218T065701Z_40b889de --target http://localhost:8000",
+      "model_id": null,
+      "kb_min_score": 0.4,
+      "latency_ms": 3,
+      "usage": null,
+      "agent_error": "preview (no Bedrock call)",
+      "reused_from": null
+     },
+     "diagnosis_source": "FALLBACK_RULES"
+    }
+   ],
+   "snapshot": {
+    "schema_version": "1.0",
+    "captured_at": "2026-12-18T07:39:01.365Z",
+    "service": {
+     "name": "checkout-orders",
+     "version": "0.1.0",
+     "git_sha": "unknown",
+     "environment": "local-docker",
+     "python_version": "3.12.8"
+    },
+    "request": {
+     "method": "POST",
+     "path": "/orders/ORD-2026-000418/refund",
+     "route_template": "/orders/{order_id}/refund",
+     "query": {},
+     "headers": {
+      "host": "testserver",
+      "accept": "*/*",
+      "cookie": "[REDACTED:SECRET_HEADER]",
+      "user-agent": "KurtaCo-Support/1.4",
+      "x-request-id": "req-3be0f6d9",
+      "content-length": "170",
+      "content-type": "application/json"
+     },
+     "body": {
+      "amount": "₹1,299.00",
+      "reason": "Size exchange — ordered M, need L",
+      "refund_to": {
+       "method": "UPI",
+       "upi_id": "[REDACTED:UPI]"
+      },
+      "customer_phone": "[REDACTED:PHONE_IN]"
+     },
+     "body_encoding": "json",
+     "client_ip": "[REDACTED:IP]"
+    },
+    "response": {
+     "status_code": 500
+    },
+    "exception": {
+     "type": "decimal.InvalidOperation",
+     "message": "[<class 'decimal.ConversionSyntax'>]",
+     "traceback_text": "Traceback (most recent call last):\n  File \"/app/shared/capture.py\", line 245, in __call__\n    await self.app(scope, tee_receive, tracking_send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__\n    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__\n    await self.app(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 683, in __call__\n    await self.middleware_stack(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 2965, in app\n    await route.handle(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 1381, in handle\n    await super().handle(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 289, in handle\n    await self.app(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 179, in app\n    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 165, in app\n    response = await f(request)\n               ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 769, in app\n    raw_response = await run_endpoint_function(\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 390, in run_endpoint_function\n    return await run_in_threadpool(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/starlette/concurrency.py\", line 34, in run_in_threadpool\n    return await anyio.to_thread.run_sync(func)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/to_thread.py\", line 65, in run_sync\n    return await get_async_backend().run_sync_in_worker_thread(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread\n    return await future\n           ^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run\n    result = context.run(func, *args)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/telemetry/_api.py\", line 251, in _run_sync_endpoint\n    return function(**arguments)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/demo_app/main.py\", line 68, in refund_order\n    return create_refund(_get_order(order_id), req)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/demo_app/refunds.py\", line 28, in create_refund\n    amount = parse_refund_amount(req.amount)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/demo_app/refunds.py\", line 24, in parse_refund_amount\n    return Decimal(raw)\n           ^^^^^^^^^^^^\ndecimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]\n",
+     "frames": [
+      {
+       "file": "<lib>/starlette/_exception_handler.py",
+       "line": 42,
+       "function": "wrapped_app",
+       "code": "await app(scope, receive, sender)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/middleware/asyncexitstack.py",
+       "line": 18,
+       "function": "__call__",
+       "code": "await self.app(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/routing.py",
+       "line": 683,
+       "function": "__call__",
+       "code": "await self.middleware_stack(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 2965,
+       "function": "app",
+       "code": "await route.handle(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 1381,
+       "function": "handle",
+       "code": "await super().handle(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/routing.py",
+       "line": 289,
+       "function": "handle",
+       "code": "await self.app(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 179,
+       "function": "app",
+       "code": "await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/_exception_handler.py",
+       "line": 53,
+       "function": "wrapped_app",
+       "code": "raise exc",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/_exception_handler.py",
+       "line": 42,
+       "function": "wrapped_app",
+       "code": "await app(scope, receive, sender)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 165,
+       "function": "app",
+       "code": "response = await f(request)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 769,
+       "function": "app",
+       "code": "raw_response = await run_endpoint_function(",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 390,
+       "function": "run_endpoint_function",
+       "code": "return await run_in_threadpool(",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/concurrency.py",
+       "line": 34,
+       "function": "run_in_threadpool",
+       "code": "return await anyio.to_thread.run_sync(func)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/anyio/to_thread.py",
+       "line": 65,
+       "function": "run_sync",
+       "code": "return await get_async_backend().run_sync_in_worker_thread(",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/anyio/_backends/_asyncio.py",
+       "line": 2779,
+       "function": "run_sync_in_worker_thread",
+       "code": "return await future",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/anyio/_backends/_asyncio.py",
+       "line": 1124,
+       "function": "run",
+       "code": "result = context.run(func, *args)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/telemetry/_api.py",
+       "line": 251,
+       "function": "_run_sync_endpoint",
+       "code": "return function(**arguments)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "demo_app/main.py",
+       "line": 68,
+       "function": "refund_order",
+       "code": "        return create_refund(_get_order(order_id), req)",
+       "in_app": true,
+       "context_before": [
+        "    @app.get(\"/orders/{order_id}\")",
+        "    def get_order(order_id: str) -> dict[str, Any]:",
+        "        return order_view(_get_order(order_id))",
+        "",
+        "    @app.post(\"/orders/{order_id}/refund\")",
+        "    def refund_order(order_id: str, req: RefundRequest) -> dict[str, str]:"
+       ],
+       "context_after": [
+        "",
+        "    @app.post(\"/webhooks/payments\")",
+        "    async def payment_webhook(request: Request) -> dict[str, Any]:",
+        "        return handle_payment_webhook(request.headers, await request.body())",
+        "",
+        "    return app"
+       ]
+      },
+      {
+       "file": "demo_app/refunds.py",
+       "line": 28,
+       "function": "create_refund",
+       "code": "    amount = parse_refund_amount(req.amount)",
+       "in_app": true,
+       "context_before": [
+        "",
+        "def parse_refund_amount(raw: str) -> Decimal:",
+        "    return Decimal(raw)",
+        "",
+        "",
+        "def create_refund(order: dict[str, Any], req: RefundRequest) -> dict[str, str]:"
+       ],
+       "context_after": [
+        "    if amount <= 0 or amount > order[\"total\"]:",
+        "        raise HTTPException(status_code=422, detail=\"refund exceeds order total\")",
+        "    paise = int(amount * 100)",
+        "    return {",
+        "        \"refund_id\": f\"RFD-{order['order_id']}-{paise}\",",
+        "        \"order_id\": order[\"order_id\"],"
+       ]
+      },
+      {
+       "file": "demo_app/refunds.py",
+       "line": 24,
+       "function": "parse_refund_amount",
+       "code": "    return Decimal(raw)",
+       "in_app": true,
+       "context_before": [
+        "    reason: str",
+        "    refund_to: RefundTarget",
+        "    customer_phone: str | None = None",
+        "",
+        "",
+        "def parse_refund_amount(raw: str) -> Decimal:"
+       ],
+       "context_after": [
+        "",
+        "",
+        "def create_refund(order: dict[str, Any], req: RefundRequest) -> dict[str, str]:",
+        "    amount = parse_refund_amount(req.amount)",
+        "    if amount <= 0 or amount > order[\"total\"]:",
+        "        raise HTTPException(status_code=422, detail=\"refund exceeds order total\")"
+       ]
+      }
+     ]
+    },
+    "scrub": {
+     "scrubber_version": "1.2.0",
+     "redaction_count": 4,
+     "redactions": [
+      {
+       "path": "$.request.headers.cookie",
+       "kind": "SECRET_HEADER"
+      },
+      {
+       "path": "$.request.body.refund_to.upi_id",
+       "kind": "UPI"
+      },
+      {
+       "path": "$.request.body.customer_phone",
+       "kind": "PHONE_IN"
+      },
+      {
+       "path": "$.request.client_ip",
+       "kind": "IP"
+      }
+     ]
+    },
+    "scenario_id": "refund-rupee-string",
+    "crash_id": "crs_20261218T065701Z_40b889de",
+    "ingested_at": "2026-12-18T06:57:01.367Z",
+    "fingerprint": "d63747022cd13363"
+   },
+   "simulated_input": {
+    "method": "POST",
+    "path": "/orders/ORD-2026-000418/refund",
+    "route_template": "/orders/{order_id}/refund",
+    "query": {},
+    "headers": {
+     "host": "testserver",
+     "accept": "*/*",
+     "accept-encoding": "gzip, deflate",
+     "connection": "keep-alive",
+     "cookie": "session=s%3Aabc123def456; csrftoken=Zx9Q",
+     "user-agent": "KurtaCo-Support/1.4",
+     "x-request-id": "req-3be0f6d9",
+     "content-length": "170",
+     "content-type": "application/json"
+    },
+    "body": {
+     "amount": "₹1,299.00",
+     "reason": "Size exchange — ordered M, need L",
+     "refund_to": {
+      "method": "UPI",
+      "upi_id": "priya.sharma@okhdfcbank"
+     },
+     "customer_phone": "+91-98765-43210"
+    },
+    "body_encoding": "json",
+    "client_ip": "49.36.12.7"
+   }
+  },
+  {
+   "crash_id": "crs_20261218T072101Z_64c2dfa2",
+   "minutes_ago": 18,
+   "steps": [
+    {
+     "crash_id": "crs_20261218T072101Z_64c2dfa2",
+     "created_at": "2026-12-18T07:21:01.368Z",
+     "updated_at": "2026-12-18T07:21:01.368Z",
+     "service_name": "checkout-orders",
+     "route": "POST /checkout",
+     "exception_type": "TypeError",
+     "exception_message": "unsupported operand type(s) for *: 'decimal.Decimal' and 'float'",
+     "fingerprint": "f3f9cfc988642002",
+     "git_sha": "unknown",
+     "scenario_id": "pii-canary",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/checkout",
+      "route_template": "/checkout",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjYW5hcnkifQ.c2lnbmF0dXJlLWNhbmFyeQ",
+       "user-agent": "KurtaCo-Android/5.9.1",
+       "x-request-id": "req-7d1c0b52",
+       "content-length": "260",
+       "content-type": "application/json"
+      },
+      "body": {
+       "customer": {
+        "name": "Priya Sharma",
+        "email": "canary.user@example.org",
+        "phone": "+91 98765 43210",
+        "pan": "ABCDE1234F"
+       },
+       "items": [
+        {
+         "sku": "HOODIE-GRY-L",
+         "qty": 1
+        }
+       ],
+       "coupon_code": "NEWYEAR15",
+       "payment": {
+        "method": "CARD",
+        "card_number": "4111 1111 1111 1111",
+        "upi_id": null
+       }
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "CAPTURED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:21:01.368Z",
+       "actor": "btm-ingest"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": null
+    },
+    {
+     "crash_id": "crs_20261218T072101Z_64c2dfa2",
+     "created_at": "2026-12-18T07:21:01.368Z",
+     "updated_at": "2026-12-18T07:21:02.268Z",
+     "service_name": "checkout-orders",
+     "route": "POST /checkout",
+     "exception_type": "TypeError",
+     "exception_message": "unsupported operand type(s) for *: 'decimal.Decimal' and 'float'",
+     "fingerprint": "f3f9cfc988642002",
+     "git_sha": "unknown",
+     "scenario_id": "pii-canary",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/checkout",
+      "route_template": "/checkout",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjYW5hcnkifQ.c2lnbmF0dXJlLWNhbmFyeQ",
+       "user-agent": "KurtaCo-Android/5.9.1",
+       "x-request-id": "req-7d1c0b52",
+       "content-length": "260",
+       "content-type": "application/json"
+      },
+      "body": {
+       "customer": {
+        "name": "Priya Sharma",
+        "email": "canary.user@example.org",
+        "phone": "+91 98765 43210",
+        "pan": "ABCDE1234F"
+       },
+       "items": [
+        {
+         "sku": "HOODIE-GRY-L",
+         "qty": 1
+        }
+       ],
+       "coupon_code": "NEWYEAR15",
+       "payment": {
+        "method": "CARD",
+        "card_number": "4111 1111 1111 1111",
+        "upi_id": null
+       }
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "PII_BLOCKED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:21:01.368Z",
+       "actor": "btm-ingest"
+      },
+      {
+       "status": "PII_BLOCKED",
+       "at": "2026-12-18T07:21:02.268Z",
+       "actor": "stepfunctions"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": "BLOCKED"
+    }
+   ],
+   "snapshot": null,
+   "simulated_input": {
+    "method": "POST",
+    "path": "/checkout",
+    "route_template": "/checkout",
+    "query": {},
+    "headers": {
+     "host": "testserver",
+     "accept": "*/*",
+     "accept-encoding": "gzip, deflate",
+     "connection": "keep-alive",
+     "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjYW5hcnkifQ.c2lnbmF0dXJlLWNhbmFyeQ",
+     "user-agent": "KurtaCo-Android/5.9.1",
+     "x-request-id": "req-7d1c0b52",
+     "content-length": "260",
+     "content-type": "application/json"
+    },
+    "body": {
+     "customer": {
+      "name": "Priya Sharma",
+      "email": "canary.user@example.org",
+      "phone": "+91 98765 43210",
+      "pan": "ABCDE1234F"
+     },
+     "items": [
+      {
+       "sku": "HOODIE-GRY-L",
+       "qty": 1
+      }
+     ],
+     "coupon_code": "NEWYEAR15",
+     "payment": {
+      "method": "CARD",
+      "card_number": "4111 1111 1111 1111",
+      "upi_id": null
+     }
+    },
+    "body_encoding": "json",
+    "client_ip": "49.36.12.7"
+   }
+  },
+  {
+   "crash_id": "crs_20261218T073001Z_ffba9077",
+   "minutes_ago": 9,
+   "steps": [
+    {
+     "crash_id": "crs_20261218T073001Z_ffba9077",
+     "created_at": "2026-12-18T07:30:01.370Z",
+     "updated_at": "2026-12-18T07:30:01.370Z",
+     "service_name": "checkout-orders",
+     "route": "POST /webhooks/payments",
+     "exception_type": "KeyError",
+     "exception_message": "'x-pg-signature'",
+     "fingerprint": "0b899e74ed448856",
+     "git_sha": "unknown",
+     "scenario_id": "payment-webhook-unsigned-ping",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/webhooks/payments",
+      "route_template": "/webhooks/payments",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "user-agent": "PaymentGateway-Webhooks/2.3",
+       "x-request-id": "req-91e4aa07",
+       "x-forwarded-for": "52.66.10.20",
+       "content-length": "87",
+       "content-type": "application/json"
+      },
+      "body": {
+       "event": "webhook.verify",
+       "challenge": "chl_4f9c2e7a1b",
+       "account_id": "acc_kurtaco_live"
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "CAPTURED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:30:01.370Z",
+       "actor": "btm-ingest"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": null
+    },
+    {
+     "crash_id": "crs_20261218T073001Z_ffba9077",
+     "created_at": "2026-12-18T07:30:01.370Z",
+     "updated_at": "2026-12-18T07:30:02.070Z",
+     "service_name": "checkout-orders",
+     "route": "POST /webhooks/payments",
+     "exception_type": "KeyError",
+     "exception_message": "'x-pg-signature'",
+     "fingerprint": "0b899e74ed448856",
+     "git_sha": "unknown",
+     "scenario_id": "payment-webhook-unsigned-ping",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/webhooks/payments",
+      "route_template": "/webhooks/payments",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "user-agent": "PaymentGateway-Webhooks/2.3",
+       "x-request-id": "req-91e4aa07",
+       "x-forwarded-for": "52.66.10.20",
+       "content-length": "87",
+       "content-type": "application/json"
+      },
+      "body": {
+       "event": "webhook.verify",
+       "challenge": "chl_4f9c2e7a1b",
+       "account_id": "acc_kurtaco_live"
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "PII_VERIFIED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:30:01.370Z",
+       "actor": "btm-ingest"
+      },
+      {
+       "status": "PII_VERIFIED",
+       "at": "2026-12-18T07:30:02.070Z",
+       "actor": "btm-verify-pii"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": "CLEAN"
+    },
+    {
+     "crash_id": "crs_20261218T073001Z_ffba9077",
+     "created_at": "2026-12-18T07:30:01.370Z",
+     "updated_at": "2026-12-18T07:30:02.770Z",
+     "service_name": "checkout-orders",
+     "route": "POST /webhooks/payments",
+     "exception_type": "KeyError",
+     "exception_message": "'x-pg-signature'",
+     "fingerprint": "0b899e74ed448856",
+     "git_sha": "unknown",
+     "scenario_id": "payment-webhook-unsigned-ping",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/webhooks/payments",
+      "route_template": "/webhooks/payments",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "user-agent": "PaymentGateway-Webhooks/2.3",
+       "x-request-id": "req-91e4aa07",
+       "x-forwarded-for": "52.66.10.20",
+       "content-length": "87",
+       "content-type": "application/json"
+      },
+      "body": {
+       "event": "webhook.verify",
+       "challenge": "chl_4f9c2e7a1b",
+       "account_id": "acc_kurtaco_live"
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "DIAGNOSED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:30:01.370Z",
+       "actor": "btm-ingest"
+      },
+      {
+       "status": "PII_VERIFIED",
+       "at": "2026-12-18T07:30:02.070Z",
+       "actor": "btm-verify-pii"
+      },
+      {
+       "status": "DIAGNOSED",
+       "at": "2026-12-18T07:30:02.770Z",
+       "actor": "btm-diagnose-agent"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": "CLEAN",
+     "diagnosis": {
+      "summary": "Payment webhook reads the signature header before handling unsigned pings.",
+      "root_cause": "handle_payment_webhook() indexes the x-pg-signature header unconditionally. The gateway's webhook.verify ping is unsigned by design, so the lookup raises KeyError and the gateway marks the endpoint unhealthy.",
+      "category": "MISSING_KEY",
+      "confidence": 0.6,
+      "suspected_file": "demo_app/webhooks.py",
+      "suspected_function": "handle_payment_webhook",
+      "suspected_line": 30,
+      "suggested_fix": "Answer webhook.verify pings with their challenge before reading the signature; keep signature verification for every other event (RB-002 §4).",
+      "fix_edits": [
+       {
+        "file": "demo_app/webhooks.py",
+        "old": "    signature = headers[SIGNATURE_HEADER]",
+        "new": "    if event.get(\"event\") == \"webhook.verify\":\n        return {\"challenge\": event.get(\"challenge\")}\n    signature = headers[SIGNATURE_HEADER]"
+       }
+      ],
+      "matched_runbook_uri": null,
+      "cited_s3_uris": [],
+      "runbook_ids": [
+       "RB-002",
+       "PM-2025-044"
+      ],
+      "replay_notes": "Replay POST /webhooks/payments; the replay sends no signature header, exactly like the gateway's verification ping.",
+      "schema_version": "1.0",
+      "crash_id": "crs_20261218T073001Z_ffba9077",
+      "diagnosis_source": "FALLBACK_RULES",
+      "fix_edits_source": "RULES",
+      "fix_patch": "--- a/demo_app/webhooks.py\n+++ b/demo_app/webhooks.py\n@@ -28,4 +28,6 @@\n     except json.JSONDecodeError as err:\n         raise HTTPException(status_code=400, detail=\"webhook body must be JSON\") from err\n+    if event.get(\"event\") == \"webhook.verify\":\n+        return {\"challenge\": event.get(\"challenge\")}\n     signature = headers[SIGNATURE_HEADER]\n     if not hmac.compare_digest(signature, sign(raw_body)):\n",
+      "citations": [],
+      "prior_incidents": [],
+      "replay_command": "btm replay crs_20261218T073001Z_ffba9077 --target http://localhost:8000",
+      "model_id": null,
+      "kb_min_score": 0.4,
+      "latency_ms": 3,
+      "usage": null,
+      "agent_error": "preview (no Bedrock call)",
+      "reused_from": null
+     },
+     "diagnosis_source": "FALLBACK_RULES"
+    },
+    {
+     "crash_id": "crs_20261218T073001Z_ffba9077",
+     "created_at": "2026-12-18T07:30:01.370Z",
+     "updated_at": "2026-12-18T07:30:02.870Z",
+     "service_name": "checkout-orders",
+     "route": "POST /webhooks/payments",
+     "exception_type": "KeyError",
+     "exception_message": "'x-pg-signature'",
+     "fingerprint": "0b899e74ed448856",
+     "git_sha": "unknown",
+     "scenario_id": "payment-webhook-unsigned-ping",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/webhooks/payments",
+      "route_template": "/webhooks/payments",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "user-agent": "PaymentGateway-Webhooks/2.3",
+       "x-request-id": "req-91e4aa07",
+       "x-forwarded-for": "52.66.10.20",
+       "content-length": "87",
+       "content-type": "application/json"
+      },
+      "body": {
+       "event": "webhook.verify",
+       "challenge": "chl_4f9c2e7a1b",
+       "account_id": "acc_kurtaco_live"
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "AWAITING_FIX",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:30:01.370Z",
+       "actor": "btm-ingest"
+      },
+      {
+       "status": "PII_VERIFIED",
+       "at": "2026-12-18T07:30:02.070Z",
+       "actor": "btm-verify-pii"
+      },
+      {
+       "status": "DIAGNOSED",
+       "at": "2026-12-18T07:30:02.770Z",
+       "actor": "btm-diagnose-agent"
+      },
+      {
+       "status": "AWAITING_FIX",
+       "at": "2026-12-18T07:30:02.870Z",
+       "actor": "btm-ingest"
+      }
+     ],
+     "has_task_token": true,
+     "pii_verdict": "CLEAN",
+     "diagnosis": {
+      "summary": "Payment webhook reads the signature header before handling unsigned pings.",
+      "root_cause": "handle_payment_webhook() indexes the x-pg-signature header unconditionally. The gateway's webhook.verify ping is unsigned by design, so the lookup raises KeyError and the gateway marks the endpoint unhealthy.",
+      "category": "MISSING_KEY",
+      "confidence": 0.6,
+      "suspected_file": "demo_app/webhooks.py",
+      "suspected_function": "handle_payment_webhook",
+      "suspected_line": 30,
+      "suggested_fix": "Answer webhook.verify pings with their challenge before reading the signature; keep signature verification for every other event (RB-002 §4).",
+      "fix_edits": [
+       {
+        "file": "demo_app/webhooks.py",
+        "old": "    signature = headers[SIGNATURE_HEADER]",
+        "new": "    if event.get(\"event\") == \"webhook.verify\":\n        return {\"challenge\": event.get(\"challenge\")}\n    signature = headers[SIGNATURE_HEADER]"
+       }
+      ],
+      "matched_runbook_uri": null,
+      "cited_s3_uris": [],
+      "runbook_ids": [
+       "RB-002",
+       "PM-2025-044"
+      ],
+      "replay_notes": "Replay POST /webhooks/payments; the replay sends no signature header, exactly like the gateway's verification ping.",
+      "schema_version": "1.0",
+      "crash_id": "crs_20261218T073001Z_ffba9077",
+      "diagnosis_source": "FALLBACK_RULES",
+      "fix_edits_source": "RULES",
+      "fix_patch": "--- a/demo_app/webhooks.py\n+++ b/demo_app/webhooks.py\n@@ -28,4 +28,6 @@\n     except json.JSONDecodeError as err:\n         raise HTTPException(status_code=400, detail=\"webhook body must be JSON\") from err\n+    if event.get(\"event\") == \"webhook.verify\":\n+        return {\"challenge\": event.get(\"challenge\")}\n     signature = headers[SIGNATURE_HEADER]\n     if not hmac.compare_digest(signature, sign(raw_body)):\n",
+      "citations": [],
+      "prior_incidents": [],
+      "replay_command": "btm replay crs_20261218T073001Z_ffba9077 --target http://localhost:8000",
+      "model_id": null,
+      "kb_min_score": 0.4,
+      "latency_ms": 3,
+      "usage": null,
+      "agent_error": "preview (no Bedrock call)",
+      "reused_from": null
+     },
+     "diagnosis_source": "FALLBACK_RULES"
+    }
+   ],
+   "snapshot": {
+    "schema_version": "1.0",
+    "captured_at": "2026-12-18T07:39:01.368Z",
+    "service": {
+     "name": "checkout-orders",
+     "version": "0.1.0",
+     "git_sha": "unknown",
+     "environment": "local-docker",
+     "python_version": "3.12.8"
+    },
+    "request": {
+     "method": "POST",
+     "path": "/webhooks/payments",
+     "route_template": "/webhooks/payments",
+     "query": {},
+     "headers": {
+      "host": "testserver",
+      "accept": "*/*",
+      "user-agent": "PaymentGateway-Webhooks/2.3",
+      "x-request-id": "req-91e4aa07",
+      "content-length": "87",
+      "content-type": "application/json"
+     },
+     "body": {
+      "event": "webhook.verify",
+      "challenge": "chl_4f9c2e7a1b",
+      "account_id": "acc_kurtaco_live"
+     },
+     "body_encoding": "json",
+     "client_ip": "[REDACTED:IP]"
+    },
+    "response": {
+     "status_code": 500
+    },
+    "exception": {
+     "type": "KeyError",
+     "message": "'x-pg-signature'",
+     "traceback_text": "Traceback (most recent call last):\n  File \"/app/shared/capture.py\", line 245, in __call__\n    await self.app(scope, tee_receive, tracking_send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__\n    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__\n    await self.app(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 683, in __call__\n    await self.middleware_stack(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 2965, in app\n    await route.handle(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 1381, in handle\n    await super().handle(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 289, in handle\n    await self.app(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 179, in app\n    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 165, in app\n    response = await f(request)\n               ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 769, in app\n    raw_response = await run_endpoint_function(\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 388, in run_endpoint_function\n    return await dependant.call(**values)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/demo_app/main.py\", line 72, in payment_webhook\n    return handle_payment_webhook(request.headers, await request.body())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/demo_app/webhooks.py\", line 30, in handle_payment_webhook\n    signature = headers[SIGNATURE_HEADER]\n                ~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/starlette/datastructures.py\", line 565, in __getitem__\n    raise KeyError(key)\nKeyError: 'x-pg-signature'\n",
+     "frames": [
+      {
+       "file": "<lib>/capture.py",
+       "line": 245,
+       "function": "__call__",
+       "code": "await self.app(scope, tee_receive, tracking_send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/middleware/exceptions.py",
+       "line": 63,
+       "function": "__call__",
+       "code": "await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/_exception_handler.py",
+       "line": 53,
+       "function": "wrapped_app",
+       "code": "raise exc",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/_exception_handler.py",
+       "line": 42,
+       "function": "wrapped_app",
+       "code": "await app(scope, receive, sender)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/middleware/asyncexitstack.py",
+       "line": 18,
+       "function": "__call__",
+       "code": "await self.app(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/routing.py",
+       "line": 683,
+       "function": "__call__",
+       "code": "await self.middleware_stack(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 2965,
+       "function": "app",
+       "code": "await route.handle(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 1381,
+       "function": "handle",
+       "code": "await super().handle(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/routing.py",
+       "line": 289,
+       "function": "handle",
+       "code": "await self.app(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 179,
+       "function": "app",
+       "code": "await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/_exception_handler.py",
+       "line": 53,
+       "function": "wrapped_app",
+       "code": "raise exc",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/_exception_handler.py",
+       "line": 42,
+       "function": "wrapped_app",
+       "code": "await app(scope, receive, sender)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 165,
+       "function": "app",
+       "code": "response = await f(request)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 769,
+       "function": "app",
+       "code": "raw_response = await run_endpoint_function(",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 388,
+       "function": "run_endpoint_function",
+       "code": "return await dependant.call(**values)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "demo_app/main.py",
+       "line": 72,
+       "function": "payment_webhook",
+       "code": "        return handle_payment_webhook(request.headers, await request.body())",
+       "in_app": true,
+       "context_before": [
+        "    @app.post(\"/orders/{order_id}/refund\")",
+        "    def refund_order(order_id: str, req: RefundRequest) -> dict[str, str]:",
+        "        return create_refund(_get_order(order_id), req)",
+        "",
+        "    @app.post(\"/webhooks/payments\")",
+        "    async def payment_webhook(request: Request) -> dict[str, Any]:"
+       ],
+       "context_after": [
+        "",
+        "    return app",
+        "",
+        "",
+        "app = create_app()"
+       ]
+      },
+      {
+       "file": "demo_app/webhooks.py",
+       "line": 30,
+       "function": "handle_payment_webhook",
+       "code": "    signature = headers[SIGNATURE_HEADER]",
+       "in_app": true,
+       "context_before": [
+        "",
+        "def handle_payment_webhook(headers: Mapping[str, str], raw_body: bytes) -> dict[str, Any]:",
+        "    try:",
+        "        event = json.loads(raw_body)",
+        "    except json.JSONDecodeError as err:",
+        "        raise HTTPException(status_code=400, detail=\"webhook body must be JSON\") from err"
+       ],
+       "context_after": [
+        "    if not hmac.compare_digest(signature, sign(raw_body)):",
+        "        raise HTTPException(status_code=401, detail=\"bad webhook signature\")",
+        "    if event.get(\"event\") == \"payment.captured\":",
+        "        order = ORDERS.get(event.get(\"order_id\", \"\"))",
+        "        if order is None:",
+        "            raise HTTPException(status_code=404, detail=\"order not found\")"
+       ]
+      },
+      {
+       "file": "<lib>/starlette/datastructures.py",
+       "line": 565,
+       "function": "__getitem__",
+       "code": "raise KeyError(key)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      }
+     ]
+    },
+    "scrub": {
+     "scrubber_version": "1.2.0",
+     "redaction_count": 1,
+     "redactions": [
+      {
+       "path": "$.request.client_ip",
+       "kind": "IP"
+      }
+     ]
+    },
+    "scenario_id": "payment-webhook-unsigned-ping",
+    "crash_id": "crs_20261218T073001Z_ffba9077",
+    "ingested_at": "2026-12-18T07:30:01.370Z",
+    "fingerprint": "0b899e74ed448856"
+   },
+   "simulated_input": {
+    "method": "POST",
+    "path": "/webhooks/payments",
+    "route_template": "/webhooks/payments",
+    "query": {},
+    "headers": {
+     "host": "testserver",
+     "accept": "*/*",
+     "accept-encoding": "gzip, deflate",
+     "connection": "keep-alive",
+     "user-agent": "PaymentGateway-Webhooks/2.3",
+     "x-request-id": "req-91e4aa07",
+     "x-forwarded-for": "52.66.10.20",
+     "content-length": "87",
+     "content-type": "application/json"
+    },
+    "body": {
+     "event": "webhook.verify",
+     "challenge": "chl_4f9c2e7a1b",
+     "account_id": "acc_kurtaco_live"
+    },
+    "body_encoding": "json",
+    "client_ip": "49.36.12.7"
+   }
+  },
+  {
+   "crash_id": "crs_20261218T073601Z_ccb21fa9",
+   "minutes_ago": 3,
+   "steps": [
+    {
+     "crash_id": "crs_20261218T073601Z_ccb21fa9",
+     "created_at": "2026-12-18T07:36:01.372Z",
+     "updated_at": "2026-12-18T07:36:01.372Z",
+     "service_name": "checkout-orders",
+     "route": "POST /checkout",
+     "exception_type": "TypeError",
+     "exception_message": "unsupported operand type(s) for *: 'decimal.Decimal' and 'float'",
+     "fingerprint": "f3f9cfc988642002",
+     "git_sha": "unknown",
+     "scenario_id": "checkout-gst-decimal",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/checkout",
+      "route_template": "/checkout",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMTAyNCIsIm5hbWUiOiJQcml5YSJ9.dGVzdC1zaWduYXR1cmUtbm90LXJlYWw",
+       "user-agent": "KurtaCo-Android/5.9.1",
+       "x-request-id": "req-7d1c0b52",
+       "content-length": "260",
+       "content-type": "application/json"
+      },
+      "body": {
+       "customer": {
+        "name": "Priya Sharma",
+        "email": "priya.sharma@example.in",
+        "phone": "+91 98765 43210",
+        "pan": "ABCDE1234F"
+       },
+       "items": [
+        {
+         "qty": 2,
+         "sku": "TSHIRT-BLK-M"
+        },
+        {
+         "qty": 1,
+         "sku": "MUG-STEEL"
+        }
+       ],
+       "coupon_code": "WINTER10",
+       "payment": {
+        "method": "CARD",
+        "card_number": "4111 1111 1111 1111",
+        "upi_id": null
+       }
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "CAPTURED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:36:01.372Z",
+       "actor": "btm-ingest"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": null
+    },
+    {
+     "crash_id": "crs_20261218T073601Z_ccb21fa9",
+     "created_at": "2026-12-18T07:36:01.372Z",
+     "updated_at": "2026-12-18T07:36:02.072Z",
+     "service_name": "checkout-orders",
+     "route": "POST /checkout",
+     "exception_type": "TypeError",
+     "exception_message": "unsupported operand type(s) for *: 'decimal.Decimal' and 'float'",
+     "fingerprint": "f3f9cfc988642002",
+     "git_sha": "unknown",
+     "scenario_id": "checkout-gst-decimal",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/checkout",
+      "route_template": "/checkout",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMTAyNCIsIm5hbWUiOiJQcml5YSJ9.dGVzdC1zaWduYXR1cmUtbm90LXJlYWw",
+       "user-agent": "KurtaCo-Android/5.9.1",
+       "x-request-id": "req-7d1c0b52",
+       "content-length": "260",
+       "content-type": "application/json"
+      },
+      "body": {
+       "customer": {
+        "name": "Priya Sharma",
+        "email": "priya.sharma@example.in",
+        "phone": "+91 98765 43210",
+        "pan": "ABCDE1234F"
+       },
+       "items": [
+        {
+         "qty": 2,
+         "sku": "TSHIRT-BLK-M"
+        },
+        {
+         "qty": 1,
+         "sku": "MUG-STEEL"
+        }
+       ],
+       "coupon_code": "WINTER10",
+       "payment": {
+        "method": "CARD",
+        "card_number": "4111 1111 1111 1111",
+        "upi_id": null
+       }
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "PII_VERIFIED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:36:01.372Z",
+       "actor": "btm-ingest"
+      },
+      {
+       "status": "PII_VERIFIED",
+       "at": "2026-12-18T07:36:02.072Z",
+       "actor": "btm-verify-pii"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": "CLEAN"
+    },
+    {
+     "crash_id": "crs_20261218T073601Z_ccb21fa9",
+     "created_at": "2026-12-18T07:36:01.372Z",
+     "updated_at": "2026-12-18T07:36:02.772Z",
+     "service_name": "checkout-orders",
+     "route": "POST /checkout",
+     "exception_type": "TypeError",
+     "exception_message": "unsupported operand type(s) for *: 'decimal.Decimal' and 'float'",
+     "fingerprint": "f3f9cfc988642002",
+     "git_sha": "unknown",
+     "scenario_id": "checkout-gst-decimal",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/checkout",
+      "route_template": "/checkout",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMTAyNCIsIm5hbWUiOiJQcml5YSJ9.dGVzdC1zaWduYXR1cmUtbm90LXJlYWw",
+       "user-agent": "KurtaCo-Android/5.9.1",
+       "x-request-id": "req-7d1c0b52",
+       "content-length": "260",
+       "content-type": "application/json"
+      },
+      "body": {
+       "customer": {
+        "name": "Priya Sharma",
+        "email": "priya.sharma@example.in",
+        "phone": "+91 98765 43210",
+        "pan": "ABCDE1234F"
+       },
+       "items": [
+        {
+         "qty": 2,
+         "sku": "TSHIRT-BLK-M"
+        },
+        {
+         "qty": 1,
+         "sku": "MUG-STEEL"
+        }
+       ],
+       "coupon_code": "WINTER10",
+       "payment": {
+        "method": "CARD",
+        "card_number": "4111 1111 1111 1111",
+        "upi_id": null
+       }
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "DIAGNOSED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:36:01.372Z",
+       "actor": "btm-ingest"
+      },
+      {
+       "status": "PII_VERIFIED",
+       "at": "2026-12-18T07:36:02.072Z",
+       "actor": "btm-verify-pii"
+      },
+      {
+       "status": "DIAGNOSED",
+       "at": "2026-12-18T07:36:02.772Z",
+       "actor": "btm-diagnose-agent"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": "CLEAN",
+     "diagnosis": {
+      "summary": "Coupon discount multiplies a Decimal subtotal by a float rate.",
+      "root_cause": "apply_coupon() multiplies the Decimal cart subtotal by a coupon rate that COUPON_RATES stores as a float; Python refuses to mix Decimal and float, so every checkout with a coupon fails while coupon-less checkouts succeed.",
+      "category": "TYPE_MISMATCH",
+      "confidence": 0.6,
+      "suspected_file": "demo_app/pricing.py",
+      "suspected_function": "apply_coupon",
+      "suspected_line": 36,
+      "suggested_fix": "Money math mixed Decimal and float. Convert the rate with Decimal(str(rate)) and quantize to 0.01 with ROUND_HALF_UP (RB-001 §3).",
+      "fix_edits": [
+       {
+        "file": "demo_app/pricing.py",
+        "old": "    rate = COUPON_RATES[code]\n    return subtotal * rate",
+        "new": "    rate = Decimal(str(COUPON_RATES[code]))\n    return (subtotal * rate).quantize(PAISA, rounding=ROUND_HALF_UP)"
+       }
+      ],
+      "matched_runbook_uri": null,
+      "cited_s3_uris": [],
+      "runbook_ids": [
+       "RB-001",
+       "PM-2025-031"
+      ],
+      "replay_notes": "Replay POST /checkout with any coupon in COUPON_RATES; redacted customer fields do not affect the failure.",
+      "schema_version": "1.0",
+      "crash_id": "crs_20261218T073601Z_ccb21fa9",
+      "diagnosis_source": "FALLBACK_RULES",
+      "fix_edits_source": "RULES",
+      "fix_patch": "--- a/demo_app/pricing.py\n+++ b/demo_app/pricing.py\n@@ -33,6 +33,6 @@\n     if code not in COUPON_RATES:\n         raise HTTPException(status_code=422, detail=\"unknown coupon\")\n-    rate = COUPON_RATES[code]\n-    return subtotal * rate\n+    rate = Decimal(str(COUPON_RATES[code]))\n+    return (subtotal * rate).quantize(PAISA, rounding=ROUND_HALF_UP)\n \n \n",
+      "citations": [],
+      "prior_incidents": [],
+      "replay_command": "btm replay crs_20261218T073601Z_ccb21fa9 --target http://localhost:8000",
+      "model_id": null,
+      "kb_min_score": 0.4,
+      "latency_ms": 3,
+      "usage": null,
+      "agent_error": "preview (no Bedrock call)",
+      "reused_from": null
+     },
+     "diagnosis_source": "FALLBACK_RULES"
+    },
+    {
+     "crash_id": "crs_20261218T073601Z_ccb21fa9",
+     "created_at": "2026-12-18T07:36:01.372Z",
+     "updated_at": "2026-12-18T07:36:02.872Z",
+     "service_name": "checkout-orders",
+     "route": "POST /checkout",
+     "exception_type": "TypeError",
+     "exception_message": "unsupported operand type(s) for *: 'decimal.Decimal' and 'float'",
+     "fingerprint": "f3f9cfc988642002",
+     "git_sha": "unknown",
+     "scenario_id": "checkout-gst-decimal",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/checkout",
+      "route_template": "/checkout",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMTAyNCIsIm5hbWUiOiJQcml5YSJ9.dGVzdC1zaWduYXR1cmUtbm90LXJlYWw",
+       "user-agent": "KurtaCo-Android/5.9.1",
+       "x-request-id": "req-7d1c0b52",
+       "content-length": "260",
+       "content-type": "application/json"
+      },
+      "body": {
+       "customer": {
+        "name": "Priya Sharma",
+        "email": "priya.sharma@example.in",
+        "phone": "+91 98765 43210",
+        "pan": "ABCDE1234F"
+       },
+       "items": [
+        {
+         "qty": 2,
+         "sku": "TSHIRT-BLK-M"
+        },
+        {
+         "qty": 1,
+         "sku": "MUG-STEEL"
+        }
+       ],
+       "coupon_code": "WINTER10",
+       "payment": {
+        "method": "CARD",
+        "card_number": "4111 1111 1111 1111",
+        "upi_id": null
+       }
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "AWAITING_FIX",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:36:01.372Z",
+       "actor": "btm-ingest"
+      },
+      {
+       "status": "PII_VERIFIED",
+       "at": "2026-12-18T07:36:02.072Z",
+       "actor": "btm-verify-pii"
+      },
+      {
+       "status": "DIAGNOSED",
+       "at": "2026-12-18T07:36:02.772Z",
+       "actor": "btm-diagnose-agent"
+      },
+      {
+       "status": "AWAITING_FIX",
+       "at": "2026-12-18T07:36:02.872Z",
+       "actor": "btm-ingest"
+      }
+     ],
+     "has_task_token": true,
+     "pii_verdict": "CLEAN",
+     "diagnosis": {
+      "summary": "Coupon discount multiplies a Decimal subtotal by a float rate.",
+      "root_cause": "apply_coupon() multiplies the Decimal cart subtotal by a coupon rate that COUPON_RATES stores as a float; Python refuses to mix Decimal and float, so every checkout with a coupon fails while coupon-less checkouts succeed.",
+      "category": "TYPE_MISMATCH",
+      "confidence": 0.6,
+      "suspected_file": "demo_app/pricing.py",
+      "suspected_function": "apply_coupon",
+      "suspected_line": 36,
+      "suggested_fix": "Money math mixed Decimal and float. Convert the rate with Decimal(str(rate)) and quantize to 0.01 with ROUND_HALF_UP (RB-001 §3).",
+      "fix_edits": [
+       {
+        "file": "demo_app/pricing.py",
+        "old": "    rate = COUPON_RATES[code]\n    return subtotal * rate",
+        "new": "    rate = Decimal(str(COUPON_RATES[code]))\n    return (subtotal * rate).quantize(PAISA, rounding=ROUND_HALF_UP)"
+       }
+      ],
+      "matched_runbook_uri": null,
+      "cited_s3_uris": [],
+      "runbook_ids": [
+       "RB-001",
+       "PM-2025-031"
+      ],
+      "replay_notes": "Replay POST /checkout with any coupon in COUPON_RATES; redacted customer fields do not affect the failure.",
+      "schema_version": "1.0",
+      "crash_id": "crs_20261218T073601Z_ccb21fa9",
+      "diagnosis_source": "FALLBACK_RULES",
+      "fix_edits_source": "RULES",
+      "fix_patch": "--- a/demo_app/pricing.py\n+++ b/demo_app/pricing.py\n@@ -33,6 +33,6 @@\n     if code not in COUPON_RATES:\n         raise HTTPException(status_code=422, detail=\"unknown coupon\")\n-    rate = COUPON_RATES[code]\n-    return subtotal * rate\n+    rate = Decimal(str(COUPON_RATES[code]))\n+    return (subtotal * rate).quantize(PAISA, rounding=ROUND_HALF_UP)\n \n \n",
+      "citations": [],
+      "prior_incidents": [],
+      "replay_command": "btm replay crs_20261218T073601Z_ccb21fa9 --target http://localhost:8000",
+      "model_id": null,
+      "kb_min_score": 0.4,
+      "latency_ms": 3,
+      "usage": null,
+      "agent_error": "preview (no Bedrock call)",
+      "reused_from": null
+     },
+     "diagnosis_source": "FALLBACK_RULES"
+    }
+   ],
+   "snapshot": {
+    "schema_version": "1.0",
+    "captured_at": "2026-12-18T07:39:01.370Z",
+    "service": {
+     "name": "checkout-orders",
+     "version": "0.1.0",
+     "git_sha": "unknown",
+     "environment": "local-docker",
+     "python_version": "3.12.8"
+    },
+    "request": {
+     "method": "POST",
+     "path": "/checkout",
+     "route_template": "/checkout",
+     "query": {},
+     "headers": {
+      "host": "testserver",
+      "accept": "*/*",
+      "authorization": "[REDACTED:SECRET_HEADER]",
+      "user-agent": "KurtaCo-Android/5.9.1",
+      "x-request-id": "req-7d1c0b52",
+      "content-length": "260",
+      "content-type": "application/json"
+     },
+     "body": {
+      "customer": {
+       "name": "[REDACTED:NAME]",
+       "email": "[REDACTED:EMAIL]",
+       "phone": "[REDACTED:PHONE_IN]",
+       "pan": "[REDACTED:PAN]"
+      },
+      "items": [
+       {
+        "qty": 2,
+        "sku": "TSHIRT-BLK-M"
+       },
+       {
+        "qty": 1,
+        "sku": "MUG-STEEL"
+       }
+      ],
+      "coupon_code": "WINTER10",
+      "payment": {
+       "method": "CARD",
+       "card_number": "[REDACTED:CARD]",
+       "upi_id": null
+      }
+     },
+     "body_encoding": "json",
+     "client_ip": "[REDACTED:IP]"
+    },
+    "response": {
+     "status_code": 500
+    },
+    "exception": {
+     "type": "TypeError",
+     "message": "unsupported operand type(s) for *: 'decimal.Decimal' and 'float'",
+     "traceback_text": "Traceback (most recent call last):\n  File \"/app/shared/capture.py\", line 245, in __call__\n    await self.app(scope, tee_receive, tracking_send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__\n    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__\n    await self.app(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 683, in __call__\n    await self.middleware_stack(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 2965, in app\n    await route.handle(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 1381, in handle\n    await super().handle(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 289, in handle\n    await self.app(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 179, in app\n    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 165, in app\n    response = await f(request)\n               ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 769, in app\n    raw_response = await run_endpoint_function(\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 390, in run_endpoint_function\n    return await run_in_threadpool(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/starlette/concurrency.py\", line 34, in run_in_threadpool\n    return await anyio.to_thread.run_sync(func)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/to_thread.py\", line 65, in run_sync\n    return await get_async_backend().run_sync_in_worker_thread(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread\n    return await future\n           ^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run\n    result = context.run(func, *args)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/telemetry/_api.py\", line 251, in _run_sync_endpoint\n    return function(**arguments)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/demo_app/main.py\", line 59, in checkout\n    quote = price_cart(req.items, req.coupon_code)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/demo_app/pricing.py\", line 45, in price_cart\n    discount = apply_coupon(subtotal, coupon_code)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/demo_app/pricing.py\", line 36, in apply_coupon\n    return subtotal * rate\n           ~~~~~~~~~^~~~~~\nTypeError: unsupported operand type(s) for *: 'decimal.Decimal' and 'float'\n",
+     "frames": [
+      {
+       "file": "<lib>/starlette/_exception_handler.py",
+       "line": 42,
+       "function": "wrapped_app",
+       "code": "await app(scope, receive, sender)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/middleware/asyncexitstack.py",
+       "line": 18,
+       "function": "__call__",
+       "code": "await self.app(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/routing.py",
+       "line": 683,
+       "function": "__call__",
+       "code": "await self.middleware_stack(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 2965,
+       "function": "app",
+       "code": "await route.handle(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 1381,
+       "function": "handle",
+       "code": "await super().handle(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/routing.py",
+       "line": 289,
+       "function": "handle",
+       "code": "await self.app(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 179,
+       "function": "app",
+       "code": "await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/_exception_handler.py",
+       "line": 53,
+       "function": "wrapped_app",
+       "code": "raise exc",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/_exception_handler.py",
+       "line": 42,
+       "function": "wrapped_app",
+       "code": "await app(scope, receive, sender)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 165,
+       "function": "app",
+       "code": "response = await f(request)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 769,
+       "function": "app",
+       "code": "raw_response = await run_endpoint_function(",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 390,
+       "function": "run_endpoint_function",
+       "code": "return await run_in_threadpool(",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/concurrency.py",
+       "line": 34,
+       "function": "run_in_threadpool",
+       "code": "return await anyio.to_thread.run_sync(func)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/anyio/to_thread.py",
+       "line": 65,
+       "function": "run_sync",
+       "code": "return await get_async_backend().run_sync_in_worker_thread(",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/anyio/_backends/_asyncio.py",
+       "line": 2779,
+       "function": "run_sync_in_worker_thread",
+       "code": "return await future",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/anyio/_backends/_asyncio.py",
+       "line": 1124,
+       "function": "run",
+       "code": "result = context.run(func, *args)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/telemetry/_api.py",
+       "line": 251,
+       "function": "_run_sync_endpoint",
+       "code": "return function(**arguments)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "demo_app/main.py",
+       "line": 59,
+       "function": "checkout",
+       "code": "        quote = price_cart(req.items, req.coupon_code)",
+       "in_app": true,
+       "context_before": [
+        "    @app.get(\"/healthz\")",
+        "    def healthz() -> dict[str, str]:",
+        "        return {\"status\": \"ok\", \"git_sha\": os.environ.get(\"BTM_GIT_SHA\", \"unknown\")}",
+        "",
+        "    @app.post(\"/checkout\")",
+        "    def checkout(req: CheckoutRequest) -> Quote:"
+       ],
+       "context_after": [
+        "        return quote",
+        "",
+        "    @app.get(\"/orders/{order_id}\")",
+        "    def get_order(order_id: str) -> dict[str, Any]:",
+        "        return order_view(_get_order(order_id))"
+       ]
+      },
+      {
+       "file": "demo_app/pricing.py",
+       "line": 45,
+       "function": "price_cart",
+       "code": "    discount = apply_coupon(subtotal, coupon_code)",
+       "in_app": true,
+       "context_before": [
+        "def price_cart(items: list[CartItem], coupon_code: str | None) -> Quote:",
+        "    subtotal = Decimal(\"0.00\")",
+        "    for item in items:",
+        "        if item.sku not in CATALOG:",
+        "            raise HTTPException(status_code=422, detail=f\"unknown sku {item.sku}\")",
+        "        subtotal += CATALOG[item.sku] * item.qty"
+       ],
+       "context_after": [
+        "    taxable = subtotal - discount",
+        "    gst = (taxable * GST_RATE).quantize(PAISA, rounding=ROUND_HALF_UP)",
+        "    return Quote(subtotal=subtotal, discount=discount, gst=gst, total=taxable + gst)"
+       ]
+      },
+      {
+       "file": "demo_app/pricing.py",
+       "line": 36,
+       "function": "apply_coupon",
+       "code": "    return subtotal * rate",
+       "in_app": true,
+       "context_before": [
+        "def apply_coupon(subtotal: Decimal, code: str | None) -> Decimal:",
+        "    if code is None:",
+        "        return Decimal(\"0.00\")",
+        "    if code not in COUPON_RATES:",
+        "        raise HTTPException(status_code=422, detail=\"unknown coupon\")",
+        "    rate = COUPON_RATES[code]"
+       ],
+       "context_after": [
+        "",
+        "",
+        "def price_cart(items: list[CartItem], coupon_code: str | None) -> Quote:",
+        "    subtotal = Decimal(\"0.00\")",
+        "    for item in items:",
+        "        if item.sku not in CATALOG:"
+       ]
+      }
+     ]
+    },
+    "scrub": {
+     "scrubber_version": "1.2.0",
+     "redaction_count": 7,
+     "redactions": [
+      {
+       "path": "$.request.headers.authorization",
+       "kind": "SECRET_HEADER"
+      },
+      {
+       "path": "$.request.body.customer.name",
+       "kind": "NAME"
+      },
+      {
+       "path": "$.request.body.customer.email",
+       "kind": "EMAIL"
+      },
+      {
+       "path": "$.request.body.customer.phone",
+       "kind": "PHONE_IN"
+      },
+      {
+       "path": "$.request.body.customer.pan",
+       "kind": "PAN"
+      },
+      {
+       "path": "$.request.body.payment.card_number",
+       "kind": "CARD"
+      },
+      {
+       "path": "$.request.client_ip",
+       "kind": "IP"
+      }
+     ]
+    },
+    "scenario_id": "checkout-gst-decimal",
+    "crash_id": "crs_20261218T073601Z_ccb21fa9",
+    "ingested_at": "2026-12-18T07:36:01.372Z",
+    "fingerprint": "f3f9cfc988642002"
+   },
+   "simulated_input": {
+    "method": "POST",
+    "path": "/checkout",
+    "route_template": "/checkout",
+    "query": {},
+    "headers": {
+     "host": "testserver",
+     "accept": "*/*",
+     "accept-encoding": "gzip, deflate",
+     "connection": "keep-alive",
+     "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMTAyNCIsIm5hbWUiOiJQcml5YSJ9.dGVzdC1zaWduYXR1cmUtbm90LXJlYWw",
+     "user-agent": "KurtaCo-Android/5.9.1",
+     "x-request-id": "req-7d1c0b52",
+     "content-length": "260",
+     "content-type": "application/json"
+    },
+    "body": {
+     "customer": {
+      "name": "Priya Sharma",
+      "email": "priya.sharma@example.in",
+      "phone": "+91 98765 43210",
+      "pan": "ABCDE1234F"
+     },
+     "items": [
+      {
+       "qty": 2,
+       "sku": "TSHIRT-BLK-M"
+      },
+      {
+       "qty": 1,
+       "sku": "MUG-STEEL"
+      }
+     ],
+     "coupon_code": "WINTER10",
+     "payment": {
+      "method": "CARD",
+      "card_number": "4111 1111 1111 1111",
+      "upi_id": null
+     }
+    },
+    "body_encoding": "json",
+    "client_ip": "49.36.12.7"
+   }
+  }
+ ],
+ "scenarios": {
+  "checkout-gst-decimal": {
+   "crash_id": "crs_20261218T073901Z_d68b72fa",
+   "minutes_ago": 0,
+   "steps": [
+    {
+     "crash_id": "crs_20261218T073901Z_d68b72fa",
+     "created_at": "2026-12-18T07:39:01.375Z",
+     "updated_at": "2026-12-18T07:39:01.375Z",
+     "service_name": "checkout-orders",
+     "route": "POST /checkout",
+     "exception_type": "TypeError",
+     "exception_message": "unsupported operand type(s) for *: 'decimal.Decimal' and 'float'",
+     "fingerprint": "f3f9cfc988642002",
+     "git_sha": "unknown",
+     "scenario_id": "checkout-gst-decimal",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/checkout",
+      "route_template": "/checkout",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMTAyNCIsIm5hbWUiOiJQcml5YSJ9.dGVzdC1zaWduYXR1cmUtbm90LXJlYWw",
+       "user-agent": "KurtaCo-Android/5.9.1",
+       "x-request-id": "req-7d1c0b52",
+       "content-length": "260",
+       "content-type": "application/json"
+      },
+      "body": {
+       "customer": {
+        "name": "Priya Sharma",
+        "email": "priya.sharma@example.in",
+        "phone": "+91 98765 43210",
+        "pan": "ABCDE1234F"
+       },
+       "items": [
+        {
+         "qty": 2,
+         "sku": "TSHIRT-BLK-M"
+        },
+        {
+         "qty": 1,
+         "sku": "MUG-STEEL"
+        }
+       ],
+       "coupon_code": "WINTER10",
+       "payment": {
+        "method": "CARD",
+        "card_number": "4111 1111 1111 1111",
+        "upi_id": null
+       }
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "CAPTURED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:39:01.375Z",
+       "actor": "btm-ingest"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": null
+    },
+    {
+     "crash_id": "crs_20261218T073901Z_d68b72fa",
+     "created_at": "2026-12-18T07:39:01.375Z",
+     "updated_at": "2026-12-18T07:39:02.075Z",
+     "service_name": "checkout-orders",
+     "route": "POST /checkout",
+     "exception_type": "TypeError",
+     "exception_message": "unsupported operand type(s) for *: 'decimal.Decimal' and 'float'",
+     "fingerprint": "f3f9cfc988642002",
+     "git_sha": "unknown",
+     "scenario_id": "checkout-gst-decimal",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/checkout",
+      "route_template": "/checkout",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMTAyNCIsIm5hbWUiOiJQcml5YSJ9.dGVzdC1zaWduYXR1cmUtbm90LXJlYWw",
+       "user-agent": "KurtaCo-Android/5.9.1",
+       "x-request-id": "req-7d1c0b52",
+       "content-length": "260",
+       "content-type": "application/json"
+      },
+      "body": {
+       "customer": {
+        "name": "Priya Sharma",
+        "email": "priya.sharma@example.in",
+        "phone": "+91 98765 43210",
+        "pan": "ABCDE1234F"
+       },
+       "items": [
+        {
+         "qty": 2,
+         "sku": "TSHIRT-BLK-M"
+        },
+        {
+         "qty": 1,
+         "sku": "MUG-STEEL"
+        }
+       ],
+       "coupon_code": "WINTER10",
+       "payment": {
+        "method": "CARD",
+        "card_number": "4111 1111 1111 1111",
+        "upi_id": null
+       }
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "PII_VERIFIED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:39:01.375Z",
+       "actor": "btm-ingest"
+      },
+      {
+       "status": "PII_VERIFIED",
+       "at": "2026-12-18T07:39:02.075Z",
+       "actor": "btm-verify-pii"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": "CLEAN"
+    },
+    {
+     "crash_id": "crs_20261218T073901Z_d68b72fa",
+     "created_at": "2026-12-18T07:39:01.375Z",
+     "updated_at": "2026-12-18T07:39:02.775Z",
+     "service_name": "checkout-orders",
+     "route": "POST /checkout",
+     "exception_type": "TypeError",
+     "exception_message": "unsupported operand type(s) for *: 'decimal.Decimal' and 'float'",
+     "fingerprint": "f3f9cfc988642002",
+     "git_sha": "unknown",
+     "scenario_id": "checkout-gst-decimal",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/checkout",
+      "route_template": "/checkout",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMTAyNCIsIm5hbWUiOiJQcml5YSJ9.dGVzdC1zaWduYXR1cmUtbm90LXJlYWw",
+       "user-agent": "KurtaCo-Android/5.9.1",
+       "x-request-id": "req-7d1c0b52",
+       "content-length": "260",
+       "content-type": "application/json"
+      },
+      "body": {
+       "customer": {
+        "name": "Priya Sharma",
+        "email": "priya.sharma@example.in",
+        "phone": "+91 98765 43210",
+        "pan": "ABCDE1234F"
+       },
+       "items": [
+        {
+         "qty": 2,
+         "sku": "TSHIRT-BLK-M"
+        },
+        {
+         "qty": 1,
+         "sku": "MUG-STEEL"
+        }
+       ],
+       "coupon_code": "WINTER10",
+       "payment": {
+        "method": "CARD",
+        "card_number": "4111 1111 1111 1111",
+        "upi_id": null
+       }
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "DIAGNOSED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:39:01.375Z",
+       "actor": "btm-ingest"
+      },
+      {
+       "status": "PII_VERIFIED",
+       "at": "2026-12-18T07:39:02.075Z",
+       "actor": "btm-verify-pii"
+      },
+      {
+       "status": "DIAGNOSED",
+       "at": "2026-12-18T07:39:02.775Z",
+       "actor": "btm-diagnose-agent"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": "CLEAN",
+     "diagnosis": {
+      "summary": "Coupon discount multiplies a Decimal subtotal by a float rate.",
+      "root_cause": "apply_coupon() multiplies the Decimal cart subtotal by a coupon rate that COUPON_RATES stores as a float; Python refuses to mix Decimal and float, so every checkout with a coupon fails while coupon-less checkouts succeed.",
+      "category": "TYPE_MISMATCH",
+      "confidence": 0.6,
+      "suspected_file": "demo_app/pricing.py",
+      "suspected_function": "apply_coupon",
+      "suspected_line": 36,
+      "suggested_fix": "Money math mixed Decimal and float. Convert the rate with Decimal(str(rate)) and quantize to 0.01 with ROUND_HALF_UP (RB-001 §3).",
+      "fix_edits": [
+       {
+        "file": "demo_app/pricing.py",
+        "old": "    rate = COUPON_RATES[code]\n    return subtotal * rate",
+        "new": "    rate = Decimal(str(COUPON_RATES[code]))\n    return (subtotal * rate).quantize(PAISA, rounding=ROUND_HALF_UP)"
+       }
+      ],
+      "matched_runbook_uri": null,
+      "cited_s3_uris": [],
+      "runbook_ids": [
+       "RB-001",
+       "PM-2025-031"
+      ],
+      "replay_notes": "Replay POST /checkout with any coupon in COUPON_RATES; redacted customer fields do not affect the failure.",
+      "schema_version": "1.0",
+      "crash_id": "crs_20261218T073901Z_d68b72fa",
+      "diagnosis_source": "FALLBACK_RULES",
+      "fix_edits_source": "RULES",
+      "fix_patch": "--- a/demo_app/pricing.py\n+++ b/demo_app/pricing.py\n@@ -33,6 +33,6 @@\n     if code not in COUPON_RATES:\n         raise HTTPException(status_code=422, detail=\"unknown coupon\")\n-    rate = COUPON_RATES[code]\n-    return subtotal * rate\n+    rate = Decimal(str(COUPON_RATES[code]))\n+    return (subtotal * rate).quantize(PAISA, rounding=ROUND_HALF_UP)\n \n \n",
+      "citations": [],
+      "prior_incidents": [],
+      "replay_command": "btm replay crs_20261218T073901Z_d68b72fa --target http://localhost:8000",
+      "model_id": null,
+      "kb_min_score": 0.4,
+      "latency_ms": 3,
+      "usage": null,
+      "agent_error": "preview (no Bedrock call)",
+      "reused_from": null
+     },
+     "diagnosis_source": "FALLBACK_RULES"
+    },
+    {
+     "crash_id": "crs_20261218T073901Z_d68b72fa",
+     "created_at": "2026-12-18T07:39:01.375Z",
+     "updated_at": "2026-12-18T07:39:02.875Z",
+     "service_name": "checkout-orders",
+     "route": "POST /checkout",
+     "exception_type": "TypeError",
+     "exception_message": "unsupported operand type(s) for *: 'decimal.Decimal' and 'float'",
+     "fingerprint": "f3f9cfc988642002",
+     "git_sha": "unknown",
+     "scenario_id": "checkout-gst-decimal",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/checkout",
+      "route_template": "/checkout",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMTAyNCIsIm5hbWUiOiJQcml5YSJ9.dGVzdC1zaWduYXR1cmUtbm90LXJlYWw",
+       "user-agent": "KurtaCo-Android/5.9.1",
+       "x-request-id": "req-7d1c0b52",
+       "content-length": "260",
+       "content-type": "application/json"
+      },
+      "body": {
+       "customer": {
+        "name": "Priya Sharma",
+        "email": "priya.sharma@example.in",
+        "phone": "+91 98765 43210",
+        "pan": "ABCDE1234F"
+       },
+       "items": [
+        {
+         "qty": 2,
+         "sku": "TSHIRT-BLK-M"
+        },
+        {
+         "qty": 1,
+         "sku": "MUG-STEEL"
+        }
+       ],
+       "coupon_code": "WINTER10",
+       "payment": {
+        "method": "CARD",
+        "card_number": "4111 1111 1111 1111",
+        "upi_id": null
+       }
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "AWAITING_FIX",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:39:01.375Z",
+       "actor": "btm-ingest"
+      },
+      {
+       "status": "PII_VERIFIED",
+       "at": "2026-12-18T07:39:02.075Z",
+       "actor": "btm-verify-pii"
+      },
+      {
+       "status": "DIAGNOSED",
+       "at": "2026-12-18T07:39:02.775Z",
+       "actor": "btm-diagnose-agent"
+      },
+      {
+       "status": "AWAITING_FIX",
+       "at": "2026-12-18T07:39:02.875Z",
+       "actor": "btm-ingest"
+      }
+     ],
+     "has_task_token": true,
+     "pii_verdict": "CLEAN",
+     "diagnosis": {
+      "summary": "Coupon discount multiplies a Decimal subtotal by a float rate.",
+      "root_cause": "apply_coupon() multiplies the Decimal cart subtotal by a coupon rate that COUPON_RATES stores as a float; Python refuses to mix Decimal and float, so every checkout with a coupon fails while coupon-less checkouts succeed.",
+      "category": "TYPE_MISMATCH",
+      "confidence": 0.6,
+      "suspected_file": "demo_app/pricing.py",
+      "suspected_function": "apply_coupon",
+      "suspected_line": 36,
+      "suggested_fix": "Money math mixed Decimal and float. Convert the rate with Decimal(str(rate)) and quantize to 0.01 with ROUND_HALF_UP (RB-001 §3).",
+      "fix_edits": [
+       {
+        "file": "demo_app/pricing.py",
+        "old": "    rate = COUPON_RATES[code]\n    return subtotal * rate",
+        "new": "    rate = Decimal(str(COUPON_RATES[code]))\n    return (subtotal * rate).quantize(PAISA, rounding=ROUND_HALF_UP)"
+       }
+      ],
+      "matched_runbook_uri": null,
+      "cited_s3_uris": [],
+      "runbook_ids": [
+       "RB-001",
+       "PM-2025-031"
+      ],
+      "replay_notes": "Replay POST /checkout with any coupon in COUPON_RATES; redacted customer fields do not affect the failure.",
+      "schema_version": "1.0",
+      "crash_id": "crs_20261218T073901Z_d68b72fa",
+      "diagnosis_source": "FALLBACK_RULES",
+      "fix_edits_source": "RULES",
+      "fix_patch": "--- a/demo_app/pricing.py\n+++ b/demo_app/pricing.py\n@@ -33,6 +33,6 @@\n     if code not in COUPON_RATES:\n         raise HTTPException(status_code=422, detail=\"unknown coupon\")\n-    rate = COUPON_RATES[code]\n-    return subtotal * rate\n+    rate = Decimal(str(COUPON_RATES[code]))\n+    return (subtotal * rate).quantize(PAISA, rounding=ROUND_HALF_UP)\n \n \n",
+      "citations": [],
+      "prior_incidents": [],
+      "replay_command": "btm replay crs_20261218T073901Z_d68b72fa --target http://localhost:8000",
+      "model_id": null,
+      "kb_min_score": 0.4,
+      "latency_ms": 3,
+      "usage": null,
+      "agent_error": "preview (no Bedrock call)",
+      "reused_from": null
+     },
+     "diagnosis_source": "FALLBACK_RULES"
+    }
+   ],
+   "snapshot": {
+    "schema_version": "1.0",
+    "captured_at": "2026-12-18T07:39:01.373Z",
+    "service": {
+     "name": "checkout-orders",
+     "version": "0.1.0",
+     "git_sha": "unknown",
+     "environment": "local-docker",
+     "python_version": "3.12.8"
+    },
+    "request": {
+     "method": "POST",
+     "path": "/checkout",
+     "route_template": "/checkout",
+     "query": {},
+     "headers": {
+      "host": "testserver",
+      "accept": "*/*",
+      "authorization": "[REDACTED:SECRET_HEADER]",
+      "user-agent": "KurtaCo-Android/5.9.1",
+      "x-request-id": "req-7d1c0b52",
+      "content-length": "260",
+      "content-type": "application/json"
+     },
+     "body": {
+      "customer": {
+       "name": "[REDACTED:NAME]",
+       "email": "[REDACTED:EMAIL]",
+       "phone": "[REDACTED:PHONE_IN]",
+       "pan": "[REDACTED:PAN]"
+      },
+      "items": [
+       {
+        "qty": 2,
+        "sku": "TSHIRT-BLK-M"
+       },
+       {
+        "qty": 1,
+        "sku": "MUG-STEEL"
+       }
+      ],
+      "coupon_code": "WINTER10",
+      "payment": {
+       "method": "CARD",
+       "card_number": "[REDACTED:CARD]",
+       "upi_id": null
+      }
+     },
+     "body_encoding": "json",
+     "client_ip": "[REDACTED:IP]"
+    },
+    "response": {
+     "status_code": 500
+    },
+    "exception": {
+     "type": "TypeError",
+     "message": "unsupported operand type(s) for *: 'decimal.Decimal' and 'float'",
+     "traceback_text": "Traceback (most recent call last):\n  File \"/app/shared/capture.py\", line 245, in __call__\n    await self.app(scope, tee_receive, tracking_send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__\n    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__\n    await self.app(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 683, in __call__\n    await self.middleware_stack(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 2965, in app\n    await route.handle(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 1381, in handle\n    await super().handle(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 289, in handle\n    await self.app(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 179, in app\n    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 165, in app\n    response = await f(request)\n               ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 769, in app\n    raw_response = await run_endpoint_function(\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 390, in run_endpoint_function\n    return await run_in_threadpool(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/starlette/concurrency.py\", line 34, in run_in_threadpool\n    return await anyio.to_thread.run_sync(func)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/to_thread.py\", line 65, in run_sync\n    return await get_async_backend().run_sync_in_worker_thread(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread\n    return await future\n           ^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run\n    result = context.run(func, *args)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/telemetry/_api.py\", line 251, in _run_sync_endpoint\n    return function(**arguments)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/demo_app/main.py\", line 59, in checkout\n    quote = price_cart(req.items, req.coupon_code)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/demo_app/pricing.py\", line 45, in price_cart\n    discount = apply_coupon(subtotal, coupon_code)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/demo_app/pricing.py\", line 36, in apply_coupon\n    return subtotal * rate\n           ~~~~~~~~~^~~~~~\nTypeError: unsupported operand type(s) for *: 'decimal.Decimal' and 'float'\n",
+     "frames": [
+      {
+       "file": "<lib>/starlette/_exception_handler.py",
+       "line": 42,
+       "function": "wrapped_app",
+       "code": "await app(scope, receive, sender)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/middleware/asyncexitstack.py",
+       "line": 18,
+       "function": "__call__",
+       "code": "await self.app(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/routing.py",
+       "line": 683,
+       "function": "__call__",
+       "code": "await self.middleware_stack(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 2965,
+       "function": "app",
+       "code": "await route.handle(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 1381,
+       "function": "handle",
+       "code": "await super().handle(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/routing.py",
+       "line": 289,
+       "function": "handle",
+       "code": "await self.app(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 179,
+       "function": "app",
+       "code": "await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/_exception_handler.py",
+       "line": 53,
+       "function": "wrapped_app",
+       "code": "raise exc",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/_exception_handler.py",
+       "line": 42,
+       "function": "wrapped_app",
+       "code": "await app(scope, receive, sender)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 165,
+       "function": "app",
+       "code": "response = await f(request)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 769,
+       "function": "app",
+       "code": "raw_response = await run_endpoint_function(",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 390,
+       "function": "run_endpoint_function",
+       "code": "return await run_in_threadpool(",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/concurrency.py",
+       "line": 34,
+       "function": "run_in_threadpool",
+       "code": "return await anyio.to_thread.run_sync(func)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/anyio/to_thread.py",
+       "line": 65,
+       "function": "run_sync",
+       "code": "return await get_async_backend().run_sync_in_worker_thread(",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/anyio/_backends/_asyncio.py",
+       "line": 2779,
+       "function": "run_sync_in_worker_thread",
+       "code": "return await future",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/anyio/_backends/_asyncio.py",
+       "line": 1124,
+       "function": "run",
+       "code": "result = context.run(func, *args)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/telemetry/_api.py",
+       "line": 251,
+       "function": "_run_sync_endpoint",
+       "code": "return function(**arguments)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "demo_app/main.py",
+       "line": 59,
+       "function": "checkout",
+       "code": "        quote = price_cart(req.items, req.coupon_code)",
+       "in_app": true,
+       "context_before": [
+        "    @app.get(\"/healthz\")",
+        "    def healthz() -> dict[str, str]:",
+        "        return {\"status\": \"ok\", \"git_sha\": os.environ.get(\"BTM_GIT_SHA\", \"unknown\")}",
+        "",
+        "    @app.post(\"/checkout\")",
+        "    def checkout(req: CheckoutRequest) -> Quote:"
+       ],
+       "context_after": [
+        "        return quote",
+        "",
+        "    @app.get(\"/orders/{order_id}\")",
+        "    def get_order(order_id: str) -> dict[str, Any]:",
+        "        return order_view(_get_order(order_id))"
+       ]
+      },
+      {
+       "file": "demo_app/pricing.py",
+       "line": 45,
+       "function": "price_cart",
+       "code": "    discount = apply_coupon(subtotal, coupon_code)",
+       "in_app": true,
+       "context_before": [
+        "def price_cart(items: list[CartItem], coupon_code: str | None) -> Quote:",
+        "    subtotal = Decimal(\"0.00\")",
+        "    for item in items:",
+        "        if item.sku not in CATALOG:",
+        "            raise HTTPException(status_code=422, detail=f\"unknown sku {item.sku}\")",
+        "        subtotal += CATALOG[item.sku] * item.qty"
+       ],
+       "context_after": [
+        "    taxable = subtotal - discount",
+        "    gst = (taxable * GST_RATE).quantize(PAISA, rounding=ROUND_HALF_UP)",
+        "    return Quote(subtotal=subtotal, discount=discount, gst=gst, total=taxable + gst)"
+       ]
+      },
+      {
+       "file": "demo_app/pricing.py",
+       "line": 36,
+       "function": "apply_coupon",
+       "code": "    return subtotal * rate",
+       "in_app": true,
+       "context_before": [
+        "def apply_coupon(subtotal: Decimal, code: str | None) -> Decimal:",
+        "    if code is None:",
+        "        return Decimal(\"0.00\")",
+        "    if code not in COUPON_RATES:",
+        "        raise HTTPException(status_code=422, detail=\"unknown coupon\")",
+        "    rate = COUPON_RATES[code]"
+       ],
+       "context_after": [
+        "",
+        "",
+        "def price_cart(items: list[CartItem], coupon_code: str | None) -> Quote:",
+        "    subtotal = Decimal(\"0.00\")",
+        "    for item in items:",
+        "        if item.sku not in CATALOG:"
+       ]
+      }
+     ]
+    },
+    "scrub": {
+     "scrubber_version": "1.2.0",
+     "redaction_count": 7,
+     "redactions": [
+      {
+       "path": "$.request.headers.authorization",
+       "kind": "SECRET_HEADER"
+      },
+      {
+       "path": "$.request.body.customer.name",
+       "kind": "NAME"
+      },
+      {
+       "path": "$.request.body.customer.email",
+       "kind": "EMAIL"
+      },
+      {
+       "path": "$.request.body.customer.phone",
+       "kind": "PHONE_IN"
+      },
+      {
+       "path": "$.request.body.customer.pan",
+       "kind": "PAN"
+      },
+      {
+       "path": "$.request.body.payment.card_number",
+       "kind": "CARD"
+      },
+      {
+       "path": "$.request.client_ip",
+       "kind": "IP"
+      }
+     ]
+    },
+    "scenario_id": "checkout-gst-decimal",
+    "crash_id": "crs_20261218T073901Z_d68b72fa",
+    "ingested_at": "2026-12-18T07:39:01.375Z",
+    "fingerprint": "f3f9cfc988642002"
+   },
+   "simulated_input": {
+    "method": "POST",
+    "path": "/checkout",
+    "route_template": "/checkout",
+    "query": {},
+    "headers": {
+     "host": "testserver",
+     "accept": "*/*",
+     "accept-encoding": "gzip, deflate",
+     "connection": "keep-alive",
+     "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c3JfMTAyNCIsIm5hbWUiOiJQcml5YSJ9.dGVzdC1zaWduYXR1cmUtbm90LXJlYWw",
+     "user-agent": "KurtaCo-Android/5.9.1",
+     "x-request-id": "req-7d1c0b52",
+     "content-length": "260",
+     "content-type": "application/json"
+    },
+    "body": {
+     "customer": {
+      "name": "Priya Sharma",
+      "email": "priya.sharma@example.in",
+      "phone": "+91 98765 43210",
+      "pan": "ABCDE1234F"
+     },
+     "items": [
+      {
+       "qty": 2,
+       "sku": "TSHIRT-BLK-M"
+      },
+      {
+       "qty": 1,
+       "sku": "MUG-STEEL"
+      }
+     ],
+     "coupon_code": "WINTER10",
+     "payment": {
+      "method": "CARD",
+      "card_number": "4111 1111 1111 1111",
+      "upi_id": null
+     }
+    },
+    "body_encoding": "json",
+    "client_ip": "49.36.12.7"
+   }
+  },
+  "payment-webhook-unsigned-ping": {
+   "crash_id": "crs_20261218T073901Z_b29f2b42",
+   "minutes_ago": 0,
+   "steps": [
+    {
+     "crash_id": "crs_20261218T073901Z_b29f2b42",
+     "created_at": "2026-12-18T07:39:01.377Z",
+     "updated_at": "2026-12-18T07:39:01.377Z",
+     "service_name": "checkout-orders",
+     "route": "POST /webhooks/payments",
+     "exception_type": "KeyError",
+     "exception_message": "'x-pg-signature'",
+     "fingerprint": "0b899e74ed448856",
+     "git_sha": "unknown",
+     "scenario_id": "payment-webhook-unsigned-ping",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/webhooks/payments",
+      "route_template": "/webhooks/payments",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "user-agent": "PaymentGateway-Webhooks/2.3",
+       "x-request-id": "req-91e4aa07",
+       "x-forwarded-for": "52.66.10.20",
+       "content-length": "87",
+       "content-type": "application/json"
+      },
+      "body": {
+       "event": "webhook.verify",
+       "challenge": "chl_4f9c2e7a1b",
+       "account_id": "acc_kurtaco_live"
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "CAPTURED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:39:01.377Z",
+       "actor": "btm-ingest"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": null
+    },
+    {
+     "crash_id": "crs_20261218T073901Z_b29f2b42",
+     "created_at": "2026-12-18T07:39:01.377Z",
+     "updated_at": "2026-12-18T07:39:02.077Z",
+     "service_name": "checkout-orders",
+     "route": "POST /webhooks/payments",
+     "exception_type": "KeyError",
+     "exception_message": "'x-pg-signature'",
+     "fingerprint": "0b899e74ed448856",
+     "git_sha": "unknown",
+     "scenario_id": "payment-webhook-unsigned-ping",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/webhooks/payments",
+      "route_template": "/webhooks/payments",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "user-agent": "PaymentGateway-Webhooks/2.3",
+       "x-request-id": "req-91e4aa07",
+       "x-forwarded-for": "52.66.10.20",
+       "content-length": "87",
+       "content-type": "application/json"
+      },
+      "body": {
+       "event": "webhook.verify",
+       "challenge": "chl_4f9c2e7a1b",
+       "account_id": "acc_kurtaco_live"
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "PII_VERIFIED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:39:01.377Z",
+       "actor": "btm-ingest"
+      },
+      {
+       "status": "PII_VERIFIED",
+       "at": "2026-12-18T07:39:02.077Z",
+       "actor": "btm-verify-pii"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": "CLEAN"
+    },
+    {
+     "crash_id": "crs_20261218T073901Z_b29f2b42",
+     "created_at": "2026-12-18T07:39:01.377Z",
+     "updated_at": "2026-12-18T07:39:02.777Z",
+     "service_name": "checkout-orders",
+     "route": "POST /webhooks/payments",
+     "exception_type": "KeyError",
+     "exception_message": "'x-pg-signature'",
+     "fingerprint": "0b899e74ed448856",
+     "git_sha": "unknown",
+     "scenario_id": "payment-webhook-unsigned-ping",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/webhooks/payments",
+      "route_template": "/webhooks/payments",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "user-agent": "PaymentGateway-Webhooks/2.3",
+       "x-request-id": "req-91e4aa07",
+       "x-forwarded-for": "52.66.10.20",
+       "content-length": "87",
+       "content-type": "application/json"
+      },
+      "body": {
+       "event": "webhook.verify",
+       "challenge": "chl_4f9c2e7a1b",
+       "account_id": "acc_kurtaco_live"
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "DIAGNOSED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:39:01.377Z",
+       "actor": "btm-ingest"
+      },
+      {
+       "status": "PII_VERIFIED",
+       "at": "2026-12-18T07:39:02.077Z",
+       "actor": "btm-verify-pii"
+      },
+      {
+       "status": "DIAGNOSED",
+       "at": "2026-12-18T07:39:02.777Z",
+       "actor": "btm-diagnose-agent"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": "CLEAN",
+     "diagnosis": {
+      "summary": "Payment webhook reads the signature header before handling unsigned pings.",
+      "root_cause": "handle_payment_webhook() indexes the x-pg-signature header unconditionally. The gateway's webhook.verify ping is unsigned by design, so the lookup raises KeyError and the gateway marks the endpoint unhealthy.",
+      "category": "MISSING_KEY",
+      "confidence": 0.6,
+      "suspected_file": "demo_app/webhooks.py",
+      "suspected_function": "handle_payment_webhook",
+      "suspected_line": 30,
+      "suggested_fix": "Answer webhook.verify pings with their challenge before reading the signature; keep signature verification for every other event (RB-002 §4).",
+      "fix_edits": [
+       {
+        "file": "demo_app/webhooks.py",
+        "old": "    signature = headers[SIGNATURE_HEADER]",
+        "new": "    if event.get(\"event\") == \"webhook.verify\":\n        return {\"challenge\": event.get(\"challenge\")}\n    signature = headers[SIGNATURE_HEADER]"
+       }
+      ],
+      "matched_runbook_uri": null,
+      "cited_s3_uris": [],
+      "runbook_ids": [
+       "RB-002",
+       "PM-2025-044"
+      ],
+      "replay_notes": "Replay POST /webhooks/payments; the replay sends no signature header, exactly like the gateway's verification ping.",
+      "schema_version": "1.0",
+      "crash_id": "crs_20261218T073901Z_b29f2b42",
+      "diagnosis_source": "FALLBACK_RULES",
+      "fix_edits_source": "RULES",
+      "fix_patch": "--- a/demo_app/webhooks.py\n+++ b/demo_app/webhooks.py\n@@ -28,4 +28,6 @@\n     except json.JSONDecodeError as err:\n         raise HTTPException(status_code=400, detail=\"webhook body must be JSON\") from err\n+    if event.get(\"event\") == \"webhook.verify\":\n+        return {\"challenge\": event.get(\"challenge\")}\n     signature = headers[SIGNATURE_HEADER]\n     if not hmac.compare_digest(signature, sign(raw_body)):\n",
+      "citations": [],
+      "prior_incidents": [],
+      "replay_command": "btm replay crs_20261218T073901Z_b29f2b42 --target http://localhost:8000",
+      "model_id": null,
+      "kb_min_score": 0.4,
+      "latency_ms": 3,
+      "usage": null,
+      "agent_error": "preview (no Bedrock call)",
+      "reused_from": null
+     },
+     "diagnosis_source": "FALLBACK_RULES"
+    },
+    {
+     "crash_id": "crs_20261218T073901Z_b29f2b42",
+     "created_at": "2026-12-18T07:39:01.377Z",
+     "updated_at": "2026-12-18T07:39:02.877Z",
+     "service_name": "checkout-orders",
+     "route": "POST /webhooks/payments",
+     "exception_type": "KeyError",
+     "exception_message": "'x-pg-signature'",
+     "fingerprint": "0b899e74ed448856",
+     "git_sha": "unknown",
+     "scenario_id": "payment-webhook-unsigned-ping",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/webhooks/payments",
+      "route_template": "/webhooks/payments",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "user-agent": "PaymentGateway-Webhooks/2.3",
+       "x-request-id": "req-91e4aa07",
+       "x-forwarded-for": "52.66.10.20",
+       "content-length": "87",
+       "content-type": "application/json"
+      },
+      "body": {
+       "event": "webhook.verify",
+       "challenge": "chl_4f9c2e7a1b",
+       "account_id": "acc_kurtaco_live"
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "AWAITING_FIX",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:39:01.377Z",
+       "actor": "btm-ingest"
+      },
+      {
+       "status": "PII_VERIFIED",
+       "at": "2026-12-18T07:39:02.077Z",
+       "actor": "btm-verify-pii"
+      },
+      {
+       "status": "DIAGNOSED",
+       "at": "2026-12-18T07:39:02.777Z",
+       "actor": "btm-diagnose-agent"
+      },
+      {
+       "status": "AWAITING_FIX",
+       "at": "2026-12-18T07:39:02.877Z",
+       "actor": "btm-ingest"
+      }
+     ],
+     "has_task_token": true,
+     "pii_verdict": "CLEAN",
+     "diagnosis": {
+      "summary": "Payment webhook reads the signature header before handling unsigned pings.",
+      "root_cause": "handle_payment_webhook() indexes the x-pg-signature header unconditionally. The gateway's webhook.verify ping is unsigned by design, so the lookup raises KeyError and the gateway marks the endpoint unhealthy.",
+      "category": "MISSING_KEY",
+      "confidence": 0.6,
+      "suspected_file": "demo_app/webhooks.py",
+      "suspected_function": "handle_payment_webhook",
+      "suspected_line": 30,
+      "suggested_fix": "Answer webhook.verify pings with their challenge before reading the signature; keep signature verification for every other event (RB-002 §4).",
+      "fix_edits": [
+       {
+        "file": "demo_app/webhooks.py",
+        "old": "    signature = headers[SIGNATURE_HEADER]",
+        "new": "    if event.get(\"event\") == \"webhook.verify\":\n        return {\"challenge\": event.get(\"challenge\")}\n    signature = headers[SIGNATURE_HEADER]"
+       }
+      ],
+      "matched_runbook_uri": null,
+      "cited_s3_uris": [],
+      "runbook_ids": [
+       "RB-002",
+       "PM-2025-044"
+      ],
+      "replay_notes": "Replay POST /webhooks/payments; the replay sends no signature header, exactly like the gateway's verification ping.",
+      "schema_version": "1.0",
+      "crash_id": "crs_20261218T073901Z_b29f2b42",
+      "diagnosis_source": "FALLBACK_RULES",
+      "fix_edits_source": "RULES",
+      "fix_patch": "--- a/demo_app/webhooks.py\n+++ b/demo_app/webhooks.py\n@@ -28,4 +28,6 @@\n     except json.JSONDecodeError as err:\n         raise HTTPException(status_code=400, detail=\"webhook body must be JSON\") from err\n+    if event.get(\"event\") == \"webhook.verify\":\n+        return {\"challenge\": event.get(\"challenge\")}\n     signature = headers[SIGNATURE_HEADER]\n     if not hmac.compare_digest(signature, sign(raw_body)):\n",
+      "citations": [],
+      "prior_incidents": [],
+      "replay_command": "btm replay crs_20261218T073901Z_b29f2b42 --target http://localhost:8000",
+      "model_id": null,
+      "kb_min_score": 0.4,
+      "latency_ms": 3,
+      "usage": null,
+      "agent_error": "preview (no Bedrock call)",
+      "reused_from": null
+     },
+     "diagnosis_source": "FALLBACK_RULES"
+    }
+   ],
+   "snapshot": {
+    "schema_version": "1.0",
+    "captured_at": "2026-12-18T07:39:01.375Z",
+    "service": {
+     "name": "checkout-orders",
+     "version": "0.1.0",
+     "git_sha": "unknown",
+     "environment": "local-docker",
+     "python_version": "3.12.8"
+    },
+    "request": {
+     "method": "POST",
+     "path": "/webhooks/payments",
+     "route_template": "/webhooks/payments",
+     "query": {},
+     "headers": {
+      "host": "testserver",
+      "accept": "*/*",
+      "user-agent": "PaymentGateway-Webhooks/2.3",
+      "x-request-id": "req-91e4aa07",
+      "content-length": "87",
+      "content-type": "application/json"
+     },
+     "body": {
+      "event": "webhook.verify",
+      "challenge": "chl_4f9c2e7a1b",
+      "account_id": "acc_kurtaco_live"
+     },
+     "body_encoding": "json",
+     "client_ip": "[REDACTED:IP]"
+    },
+    "response": {
+     "status_code": 500
+    },
+    "exception": {
+     "type": "KeyError",
+     "message": "'x-pg-signature'",
+     "traceback_text": "Traceback (most recent call last):\n  File \"/app/shared/capture.py\", line 245, in __call__\n    await self.app(scope, tee_receive, tracking_send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__\n    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__\n    await self.app(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 683, in __call__\n    await self.middleware_stack(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 2965, in app\n    await route.handle(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 1381, in handle\n    await super().handle(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 289, in handle\n    await self.app(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 179, in app\n    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 165, in app\n    response = await f(request)\n               ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 769, in app\n    raw_response = await run_endpoint_function(\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 388, in run_endpoint_function\n    return await dependant.call(**values)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/demo_app/main.py\", line 72, in payment_webhook\n    return handle_payment_webhook(request.headers, await request.body())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/demo_app/webhooks.py\", line 30, in handle_payment_webhook\n    signature = headers[SIGNATURE_HEADER]\n                ~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/starlette/datastructures.py\", line 565, in __getitem__\n    raise KeyError(key)\nKeyError: 'x-pg-signature'\n",
+     "frames": [
+      {
+       "file": "<lib>/capture.py",
+       "line": 245,
+       "function": "__call__",
+       "code": "await self.app(scope, tee_receive, tracking_send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/middleware/exceptions.py",
+       "line": 63,
+       "function": "__call__",
+       "code": "await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/_exception_handler.py",
+       "line": 53,
+       "function": "wrapped_app",
+       "code": "raise exc",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/_exception_handler.py",
+       "line": 42,
+       "function": "wrapped_app",
+       "code": "await app(scope, receive, sender)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/middleware/asyncexitstack.py",
+       "line": 18,
+       "function": "__call__",
+       "code": "await self.app(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/routing.py",
+       "line": 683,
+       "function": "__call__",
+       "code": "await self.middleware_stack(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 2965,
+       "function": "app",
+       "code": "await route.handle(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 1381,
+       "function": "handle",
+       "code": "await super().handle(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/routing.py",
+       "line": 289,
+       "function": "handle",
+       "code": "await self.app(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 179,
+       "function": "app",
+       "code": "await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/_exception_handler.py",
+       "line": 53,
+       "function": "wrapped_app",
+       "code": "raise exc",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/_exception_handler.py",
+       "line": 42,
+       "function": "wrapped_app",
+       "code": "await app(scope, receive, sender)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 165,
+       "function": "app",
+       "code": "response = await f(request)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 769,
+       "function": "app",
+       "code": "raw_response = await run_endpoint_function(",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 388,
+       "function": "run_endpoint_function",
+       "code": "return await dependant.call(**values)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "demo_app/main.py",
+       "line": 72,
+       "function": "payment_webhook",
+       "code": "        return handle_payment_webhook(request.headers, await request.body())",
+       "in_app": true,
+       "context_before": [
+        "    @app.post(\"/orders/{order_id}/refund\")",
+        "    def refund_order(order_id: str, req: RefundRequest) -> dict[str, str]:",
+        "        return create_refund(_get_order(order_id), req)",
+        "",
+        "    @app.post(\"/webhooks/payments\")",
+        "    async def payment_webhook(request: Request) -> dict[str, Any]:"
+       ],
+       "context_after": [
+        "",
+        "    return app",
+        "",
+        "",
+        "app = create_app()"
+       ]
+      },
+      {
+       "file": "demo_app/webhooks.py",
+       "line": 30,
+       "function": "handle_payment_webhook",
+       "code": "    signature = headers[SIGNATURE_HEADER]",
+       "in_app": true,
+       "context_before": [
+        "",
+        "def handle_payment_webhook(headers: Mapping[str, str], raw_body: bytes) -> dict[str, Any]:",
+        "    try:",
+        "        event = json.loads(raw_body)",
+        "    except json.JSONDecodeError as err:",
+        "        raise HTTPException(status_code=400, detail=\"webhook body must be JSON\") from err"
+       ],
+       "context_after": [
+        "    if not hmac.compare_digest(signature, sign(raw_body)):",
+        "        raise HTTPException(status_code=401, detail=\"bad webhook signature\")",
+        "    if event.get(\"event\") == \"payment.captured\":",
+        "        order = ORDERS.get(event.get(\"order_id\", \"\"))",
+        "        if order is None:",
+        "            raise HTTPException(status_code=404, detail=\"order not found\")"
+       ]
+      },
+      {
+       "file": "<lib>/starlette/datastructures.py",
+       "line": 565,
+       "function": "__getitem__",
+       "code": "raise KeyError(key)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      }
+     ]
+    },
+    "scrub": {
+     "scrubber_version": "1.2.0",
+     "redaction_count": 1,
+     "redactions": [
+      {
+       "path": "$.request.client_ip",
+       "kind": "IP"
+      }
+     ]
+    },
+    "scenario_id": "payment-webhook-unsigned-ping",
+    "crash_id": "crs_20261218T073901Z_b29f2b42",
+    "ingested_at": "2026-12-18T07:39:01.377Z",
+    "fingerprint": "0b899e74ed448856"
+   },
+   "simulated_input": {
+    "method": "POST",
+    "path": "/webhooks/payments",
+    "route_template": "/webhooks/payments",
+    "query": {},
+    "headers": {
+     "host": "testserver",
+     "accept": "*/*",
+     "accept-encoding": "gzip, deflate",
+     "connection": "keep-alive",
+     "user-agent": "PaymentGateway-Webhooks/2.3",
+     "x-request-id": "req-91e4aa07",
+     "x-forwarded-for": "52.66.10.20",
+     "content-length": "87",
+     "content-type": "application/json"
+    },
+    "body": {
+     "event": "webhook.verify",
+     "challenge": "chl_4f9c2e7a1b",
+     "account_id": "acc_kurtaco_live"
+    },
+    "body_encoding": "json",
+    "client_ip": "49.36.12.7"
+   }
+  },
+  "refund-rupee-string": {
+   "crash_id": "crs_20261218T073901Z_82e65b2e",
+   "minutes_ago": 0,
+   "steps": [
+    {
+     "crash_id": "crs_20261218T073901Z_82e65b2e",
+     "created_at": "2026-12-18T07:39:01.379Z",
+     "updated_at": "2026-12-18T07:39:01.379Z",
+     "service_name": "checkout-orders",
+     "route": "POST /orders/{order_id}/refund",
+     "exception_type": "decimal.InvalidOperation",
+     "exception_message": "[<class 'decimal.ConversionSyntax'>]",
+     "fingerprint": "d63747022cd13363",
+     "git_sha": "unknown",
+     "scenario_id": "refund-rupee-string",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/orders/ORD-2026-000418/refund",
+      "route_template": "/orders/{order_id}/refund",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "cookie": "session=s%3Aabc123def456; csrftoken=Zx9Q",
+       "user-agent": "KurtaCo-Support/1.4",
+       "x-request-id": "req-3be0f6d9",
+       "content-length": "170",
+       "content-type": "application/json"
+      },
+      "body": {
+       "amount": "₹1,299.00",
+       "reason": "Size exchange — ordered M, need L",
+       "refund_to": {
+        "method": "UPI",
+        "upi_id": "priya.sharma@okhdfcbank"
+       },
+       "customer_phone": "+91-98765-43210"
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "CAPTURED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:39:01.379Z",
+       "actor": "btm-ingest"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": null
+    },
+    {
+     "crash_id": "crs_20261218T073901Z_82e65b2e",
+     "created_at": "2026-12-18T07:39:01.379Z",
+     "updated_at": "2026-12-18T07:39:02.079Z",
+     "service_name": "checkout-orders",
+     "route": "POST /orders/{order_id}/refund",
+     "exception_type": "decimal.InvalidOperation",
+     "exception_message": "[<class 'decimal.ConversionSyntax'>]",
+     "fingerprint": "d63747022cd13363",
+     "git_sha": "unknown",
+     "scenario_id": "refund-rupee-string",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/orders/ORD-2026-000418/refund",
+      "route_template": "/orders/{order_id}/refund",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "cookie": "session=s%3Aabc123def456; csrftoken=Zx9Q",
+       "user-agent": "KurtaCo-Support/1.4",
+       "x-request-id": "req-3be0f6d9",
+       "content-length": "170",
+       "content-type": "application/json"
+      },
+      "body": {
+       "amount": "₹1,299.00",
+       "reason": "Size exchange — ordered M, need L",
+       "refund_to": {
+        "method": "UPI",
+        "upi_id": "priya.sharma@okhdfcbank"
+       },
+       "customer_phone": "+91-98765-43210"
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "PII_VERIFIED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:39:01.379Z",
+       "actor": "btm-ingest"
+      },
+      {
+       "status": "PII_VERIFIED",
+       "at": "2026-12-18T07:39:02.079Z",
+       "actor": "btm-verify-pii"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": "CLEAN"
+    },
+    {
+     "crash_id": "crs_20261218T073901Z_82e65b2e",
+     "created_at": "2026-12-18T07:39:01.379Z",
+     "updated_at": "2026-12-18T07:39:02.779Z",
+     "service_name": "checkout-orders",
+     "route": "POST /orders/{order_id}/refund",
+     "exception_type": "decimal.InvalidOperation",
+     "exception_message": "[<class 'decimal.ConversionSyntax'>]",
+     "fingerprint": "d63747022cd13363",
+     "git_sha": "unknown",
+     "scenario_id": "refund-rupee-string",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/orders/ORD-2026-000418/refund",
+      "route_template": "/orders/{order_id}/refund",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "cookie": "session=s%3Aabc123def456; csrftoken=Zx9Q",
+       "user-agent": "KurtaCo-Support/1.4",
+       "x-request-id": "req-3be0f6d9",
+       "content-length": "170",
+       "content-type": "application/json"
+      },
+      "body": {
+       "amount": "₹1,299.00",
+       "reason": "Size exchange — ordered M, need L",
+       "refund_to": {
+        "method": "UPI",
+        "upi_id": "priya.sharma@okhdfcbank"
+       },
+       "customer_phone": "+91-98765-43210"
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "DIAGNOSED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:39:01.379Z",
+       "actor": "btm-ingest"
+      },
+      {
+       "status": "PII_VERIFIED",
+       "at": "2026-12-18T07:39:02.079Z",
+       "actor": "btm-verify-pii"
+      },
+      {
+       "status": "DIAGNOSED",
+       "at": "2026-12-18T07:39:02.779Z",
+       "actor": "btm-diagnose-agent"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": "CLEAN",
+     "diagnosis": {
+      "summary": "Refund amount arrives as a formatted rupee string that Decimal() cannot parse.",
+      "root_cause": "parse_refund_amount() passes the client's display string (for example '₹1,299.00') straight to Decimal(), which rejects the currency symbol and grouping commas with ConversionSyntax.",
+      "category": "INPUT_PARSING",
+      "confidence": 0.6,
+      "suspected_file": "demo_app/refunds.py",
+      "suspected_function": "parse_refund_amount",
+      "suspected_line": 24,
+      "suggested_fix": "A client-formatted INR amount reached Decimal(). Strip '₹', 'Rs.' and grouping commas before conversion, or use parse_inr() (RB-003 §5).",
+      "fix_edits": [
+       {
+        "file": "demo_app/refunds.py",
+        "old": "    return Decimal(raw)",
+        "new": "    cleaned = raw.replace(\"₹\", \"\").replace(\"Rs.\", \"\").replace(\",\", \"\").strip()\n    return Decimal(cleaned)"
+       }
+      ],
+      "matched_runbook_uri": null,
+      "cited_s3_uris": [],
+      "runbook_ids": [
+       "RB-003",
+       "RB-001"
+      ],
+      "replay_notes": "Replay POST /orders/{order_id}/refund; amounts are never redacted, so the exact failing string is replayed.",
+      "schema_version": "1.0",
+      "crash_id": "crs_20261218T073901Z_82e65b2e",
+      "diagnosis_source": "FALLBACK_RULES",
+      "fix_edits_source": "RULES",
+      "fix_patch": "--- a/demo_app/refunds.py\n+++ b/demo_app/refunds.py\n@@ -22,5 +22,6 @@\n \n def parse_refund_amount(raw: str) -> Decimal:\n-    return Decimal(raw)\n+    cleaned = raw.replace(\"₹\", \"\").replace(\"Rs.\", \"\").replace(\",\", \"\").strip()\n+    return Decimal(cleaned)\n \n \n",
+      "citations": [],
+      "prior_incidents": [
+       {
+        "crash_id": "crs_20261218T065701Z_40b889de",
+        "fix_commit": "a1b2c3d",
+        "fix_summary": "Strip ₹ and commas before Decimal()",
+        "resolved_at": "2026-12-18T07:01:13.367Z",
+        "postmortem_s3_uri": "s3://preview-kb-docs/postmortems/crs_20261218T065701Z_40b889de.md"
+       }
+      ],
+      "replay_command": "btm replay crs_20261218T073901Z_82e65b2e --target http://localhost:8000",
+      "model_id": null,
+      "kb_min_score": 0.4,
+      "latency_ms": 3,
+      "usage": null,
+      "agent_error": "preview (no Bedrock call)",
+      "reused_from": null
+     },
+     "diagnosis_source": "FALLBACK_RULES"
+    },
+    {
+     "crash_id": "crs_20261218T073901Z_82e65b2e",
+     "created_at": "2026-12-18T07:39:01.379Z",
+     "updated_at": "2026-12-18T07:39:02.879Z",
+     "service_name": "checkout-orders",
+     "route": "POST /orders/{order_id}/refund",
+     "exception_type": "decimal.InvalidOperation",
+     "exception_message": "[<class 'decimal.ConversionSyntax'>]",
+     "fingerprint": "d63747022cd13363",
+     "git_sha": "unknown",
+     "scenario_id": "refund-rupee-string",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/orders/ORD-2026-000418/refund",
+      "route_template": "/orders/{order_id}/refund",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "cookie": "session=s%3Aabc123def456; csrftoken=Zx9Q",
+       "user-agent": "KurtaCo-Support/1.4",
+       "x-request-id": "req-3be0f6d9",
+       "content-length": "170",
+       "content-type": "application/json"
+      },
+      "body": {
+       "amount": "₹1,299.00",
+       "reason": "Size exchange — ordered M, need L",
+       "refund_to": {
+        "method": "UPI",
+        "upi_id": "priya.sharma@okhdfcbank"
+       },
+       "customer_phone": "+91-98765-43210"
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "AWAITING_FIX",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:39:01.379Z",
+       "actor": "btm-ingest"
+      },
+      {
+       "status": "PII_VERIFIED",
+       "at": "2026-12-18T07:39:02.079Z",
+       "actor": "btm-verify-pii"
+      },
+      {
+       "status": "DIAGNOSED",
+       "at": "2026-12-18T07:39:02.779Z",
+       "actor": "btm-diagnose-agent"
+      },
+      {
+       "status": "AWAITING_FIX",
+       "at": "2026-12-18T07:39:02.879Z",
+       "actor": "btm-ingest"
+      }
+     ],
+     "has_task_token": true,
+     "pii_verdict": "CLEAN",
+     "diagnosis": {
+      "summary": "Refund amount arrives as a formatted rupee string that Decimal() cannot parse.",
+      "root_cause": "parse_refund_amount() passes the client's display string (for example '₹1,299.00') straight to Decimal(), which rejects the currency symbol and grouping commas with ConversionSyntax.",
+      "category": "INPUT_PARSING",
+      "confidence": 0.6,
+      "suspected_file": "demo_app/refunds.py",
+      "suspected_function": "parse_refund_amount",
+      "suspected_line": 24,
+      "suggested_fix": "A client-formatted INR amount reached Decimal(). Strip '₹', 'Rs.' and grouping commas before conversion, or use parse_inr() (RB-003 §5).",
+      "fix_edits": [
+       {
+        "file": "demo_app/refunds.py",
+        "old": "    return Decimal(raw)",
+        "new": "    cleaned = raw.replace(\"₹\", \"\").replace(\"Rs.\", \"\").replace(\",\", \"\").strip()\n    return Decimal(cleaned)"
+       }
+      ],
+      "matched_runbook_uri": null,
+      "cited_s3_uris": [],
+      "runbook_ids": [
+       "RB-003",
+       "RB-001"
+      ],
+      "replay_notes": "Replay POST /orders/{order_id}/refund; amounts are never redacted, so the exact failing string is replayed.",
+      "schema_version": "1.0",
+      "crash_id": "crs_20261218T073901Z_82e65b2e",
+      "diagnosis_source": "FALLBACK_RULES",
+      "fix_edits_source": "RULES",
+      "fix_patch": "--- a/demo_app/refunds.py\n+++ b/demo_app/refunds.py\n@@ -22,5 +22,6 @@\n \n def parse_refund_amount(raw: str) -> Decimal:\n-    return Decimal(raw)\n+    cleaned = raw.replace(\"₹\", \"\").replace(\"Rs.\", \"\").replace(\",\", \"\").strip()\n+    return Decimal(cleaned)\n \n \n",
+      "citations": [],
+      "prior_incidents": [
+       {
+        "crash_id": "crs_20261218T065701Z_40b889de",
+        "fix_commit": "a1b2c3d",
+        "fix_summary": "Strip ₹ and commas before Decimal()",
+        "resolved_at": "2026-12-18T07:01:13.367Z",
+        "postmortem_s3_uri": "s3://preview-kb-docs/postmortems/crs_20261218T065701Z_40b889de.md"
+       }
+      ],
+      "replay_command": "btm replay crs_20261218T073901Z_82e65b2e --target http://localhost:8000",
+      "model_id": null,
+      "kb_min_score": 0.4,
+      "latency_ms": 3,
+      "usage": null,
+      "agent_error": "preview (no Bedrock call)",
+      "reused_from": null
+     },
+     "diagnosis_source": "FALLBACK_RULES"
+    }
+   ],
+   "snapshot": {
+    "schema_version": "1.0",
+    "captured_at": "2026-12-18T07:39:01.377Z",
+    "service": {
+     "name": "checkout-orders",
+     "version": "0.1.0",
+     "git_sha": "unknown",
+     "environment": "local-docker",
+     "python_version": "3.12.8"
+    },
+    "request": {
+     "method": "POST",
+     "path": "/orders/ORD-2026-000418/refund",
+     "route_template": "/orders/{order_id}/refund",
+     "query": {},
+     "headers": {
+      "host": "testserver",
+      "accept": "*/*",
+      "cookie": "[REDACTED:SECRET_HEADER]",
+      "user-agent": "KurtaCo-Support/1.4",
+      "x-request-id": "req-3be0f6d9",
+      "content-length": "170",
+      "content-type": "application/json"
+     },
+     "body": {
+      "amount": "₹1,299.00",
+      "reason": "Size exchange — ordered M, need L",
+      "refund_to": {
+       "method": "UPI",
+       "upi_id": "[REDACTED:UPI]"
+      },
+      "customer_phone": "[REDACTED:PHONE_IN]"
+     },
+     "body_encoding": "json",
+     "client_ip": "[REDACTED:IP]"
+    },
+    "response": {
+     "status_code": 500
+    },
+    "exception": {
+     "type": "decimal.InvalidOperation",
+     "message": "[<class 'decimal.ConversionSyntax'>]",
+     "traceback_text": "Traceback (most recent call last):\n  File \"/app/shared/capture.py\", line 245, in __call__\n    await self.app(scope, tee_receive, tracking_send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__\n    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__\n    await self.app(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 683, in __call__\n    await self.middleware_stack(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 2965, in app\n    await route.handle(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 1381, in handle\n    await super().handle(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/routing.py\", line 289, in handle\n    await self.app(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 179, in app\n    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 165, in app\n    response = await f(request)\n               ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 769, in app\n    raw_response = await run_endpoint_function(\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/routing.py\", line 390, in run_endpoint_function\n    return await run_in_threadpool(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/starlette/concurrency.py\", line 34, in run_in_threadpool\n    return await anyio.to_thread.run_sync(func)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/to_thread.py\", line 65, in run_sync\n    return await get_async_backend().run_sync_in_worker_thread(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread\n    return await future\n           ^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run\n    result = context.run(func, *args)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/fastapi/telemetry/_api.py\", line 251, in _run_sync_endpoint\n    return function(**arguments)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/demo_app/main.py\", line 68, in refund_order\n    return create_refund(_get_order(order_id), req)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/demo_app/refunds.py\", line 28, in create_refund\n    amount = parse_refund_amount(req.amount)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/demo_app/refunds.py\", line 24, in parse_refund_amount\n    return Decimal(raw)\n           ^^^^^^^^^^^^\ndecimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]\n",
+     "frames": [
+      {
+       "file": "<lib>/starlette/_exception_handler.py",
+       "line": 42,
+       "function": "wrapped_app",
+       "code": "await app(scope, receive, sender)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/middleware/asyncexitstack.py",
+       "line": 18,
+       "function": "__call__",
+       "code": "await self.app(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/routing.py",
+       "line": 683,
+       "function": "__call__",
+       "code": "await self.middleware_stack(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 2965,
+       "function": "app",
+       "code": "await route.handle(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 1381,
+       "function": "handle",
+       "code": "await super().handle(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/routing.py",
+       "line": 289,
+       "function": "handle",
+       "code": "await self.app(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 179,
+       "function": "app",
+       "code": "await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/_exception_handler.py",
+       "line": 53,
+       "function": "wrapped_app",
+       "code": "raise exc",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/_exception_handler.py",
+       "line": 42,
+       "function": "wrapped_app",
+       "code": "await app(scope, receive, sender)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 165,
+       "function": "app",
+       "code": "response = await f(request)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 769,
+       "function": "app",
+       "code": "raw_response = await run_endpoint_function(",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/routing.py",
+       "line": 390,
+       "function": "run_endpoint_function",
+       "code": "return await run_in_threadpool(",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/starlette/concurrency.py",
+       "line": 34,
+       "function": "run_in_threadpool",
+       "code": "return await anyio.to_thread.run_sync(func)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/anyio/to_thread.py",
+       "line": 65,
+       "function": "run_sync",
+       "code": "return await get_async_backend().run_sync_in_worker_thread(",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/anyio/_backends/_asyncio.py",
+       "line": 2779,
+       "function": "run_sync_in_worker_thread",
+       "code": "return await future",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/anyio/_backends/_asyncio.py",
+       "line": 1124,
+       "function": "run",
+       "code": "result = context.run(func, *args)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "<lib>/fastapi/telemetry/_api.py",
+       "line": 251,
+       "function": "_run_sync_endpoint",
+       "code": "return function(**arguments)",
+       "in_app": false,
+       "context_before": [],
+       "context_after": []
+      },
+      {
+       "file": "demo_app/main.py",
+       "line": 68,
+       "function": "refund_order",
+       "code": "        return create_refund(_get_order(order_id), req)",
+       "in_app": true,
+       "context_before": [
+        "    @app.get(\"/orders/{order_id}\")",
+        "    def get_order(order_id: str) -> dict[str, Any]:",
+        "        return order_view(_get_order(order_id))",
+        "",
+        "    @app.post(\"/orders/{order_id}/refund\")",
+        "    def refund_order(order_id: str, req: RefundRequest) -> dict[str, str]:"
+       ],
+       "context_after": [
+        "",
+        "    @app.post(\"/webhooks/payments\")",
+        "    async def payment_webhook(request: Request) -> dict[str, Any]:",
+        "        return handle_payment_webhook(request.headers, await request.body())",
+        "",
+        "    return app"
+       ]
+      },
+      {
+       "file": "demo_app/refunds.py",
+       "line": 28,
+       "function": "create_refund",
+       "code": "    amount = parse_refund_amount(req.amount)",
+       "in_app": true,
+       "context_before": [
+        "",
+        "def parse_refund_amount(raw: str) -> Decimal:",
+        "    return Decimal(raw)",
+        "",
+        "",
+        "def create_refund(order: dict[str, Any], req: RefundRequest) -> dict[str, str]:"
+       ],
+       "context_after": [
+        "    if amount <= 0 or amount > order[\"total\"]:",
+        "        raise HTTPException(status_code=422, detail=\"refund exceeds order total\")",
+        "    paise = int(amount * 100)",
+        "    return {",
+        "        \"refund_id\": f\"RFD-{order['order_id']}-{paise}\",",
+        "        \"order_id\": order[\"order_id\"],"
+       ]
+      },
+      {
+       "file": "demo_app/refunds.py",
+       "line": 24,
+       "function": "parse_refund_amount",
+       "code": "    return Decimal(raw)",
+       "in_app": true,
+       "context_before": [
+        "    reason: str",
+        "    refund_to: RefundTarget",
+        "    customer_phone: str | None = None",
+        "",
+        "",
+        "def parse_refund_amount(raw: str) -> Decimal:"
+       ],
+       "context_after": [
+        "",
+        "",
+        "def create_refund(order: dict[str, Any], req: RefundRequest) -> dict[str, str]:",
+        "    amount = parse_refund_amount(req.amount)",
+        "    if amount <= 0 or amount > order[\"total\"]:",
+        "        raise HTTPException(status_code=422, detail=\"refund exceeds order total\")"
+       ]
+      }
+     ]
+    },
+    "scrub": {
+     "scrubber_version": "1.2.0",
+     "redaction_count": 4,
+     "redactions": [
+      {
+       "path": "$.request.headers.cookie",
+       "kind": "SECRET_HEADER"
+      },
+      {
+       "path": "$.request.body.refund_to.upi_id",
+       "kind": "UPI"
+      },
+      {
+       "path": "$.request.body.customer_phone",
+       "kind": "PHONE_IN"
+      },
+      {
+       "path": "$.request.client_ip",
+       "kind": "IP"
+      }
+     ]
+    },
+    "scenario_id": "refund-rupee-string",
+    "crash_id": "crs_20261218T073901Z_82e65b2e",
+    "ingested_at": "2026-12-18T07:39:01.379Z",
+    "fingerprint": "d63747022cd13363"
+   },
+   "simulated_input": {
+    "method": "POST",
+    "path": "/orders/ORD-2026-000418/refund",
+    "route_template": "/orders/{order_id}/refund",
+    "query": {},
+    "headers": {
+     "host": "testserver",
+     "accept": "*/*",
+     "accept-encoding": "gzip, deflate",
+     "connection": "keep-alive",
+     "cookie": "session=s%3Aabc123def456; csrftoken=Zx9Q",
+     "user-agent": "KurtaCo-Support/1.4",
+     "x-request-id": "req-3be0f6d9",
+     "content-length": "170",
+     "content-type": "application/json"
+    },
+    "body": {
+     "amount": "₹1,299.00",
+     "reason": "Size exchange — ordered M, need L",
+     "refund_to": {
+      "method": "UPI",
+      "upi_id": "priya.sharma@okhdfcbank"
+     },
+     "customer_phone": "+91-98765-43210"
+    },
+    "body_encoding": "json",
+    "client_ip": "49.36.12.7"
+   }
+  },
+  "pii-canary": {
+   "crash_id": "crs_20261218T073901Z_5686d93f",
+   "minutes_ago": 0,
+   "steps": [
+    {
+     "crash_id": "crs_20261218T073901Z_5686d93f",
+     "created_at": "2026-12-18T07:39:01.379Z",
+     "updated_at": "2026-12-18T07:39:01.379Z",
+     "service_name": "checkout-orders",
+     "route": "POST /checkout",
+     "exception_type": "TypeError",
+     "exception_message": "unsupported operand type(s) for *: 'decimal.Decimal' and 'float'",
+     "fingerprint": "f3f9cfc988642002",
+     "git_sha": "unknown",
+     "scenario_id": "pii-canary",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/checkout",
+      "route_template": "/checkout",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjYW5hcnkifQ.c2lnbmF0dXJlLWNhbmFyeQ",
+       "user-agent": "KurtaCo-Android/5.9.1",
+       "x-request-id": "req-7d1c0b52",
+       "content-length": "260",
+       "content-type": "application/json"
+      },
+      "body": {
+       "customer": {
+        "name": "Priya Sharma",
+        "email": "canary.user@example.org",
+        "phone": "+91 98765 43210",
+        "pan": "ABCDE1234F"
+       },
+       "items": [
+        {
+         "sku": "HOODIE-GRY-L",
+         "qty": 1
+        }
+       ],
+       "coupon_code": "NEWYEAR15",
+       "payment": {
+        "method": "CARD",
+        "card_number": "4111 1111 1111 1111",
+        "upi_id": null
+       }
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "CAPTURED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:39:01.379Z",
+       "actor": "btm-ingest"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": null
+    },
+    {
+     "crash_id": "crs_20261218T073901Z_5686d93f",
+     "created_at": "2026-12-18T07:39:01.379Z",
+     "updated_at": "2026-12-18T07:39:02.279Z",
+     "service_name": "checkout-orders",
+     "route": "POST /checkout",
+     "exception_type": "TypeError",
+     "exception_message": "unsupported operand type(s) for *: 'decimal.Decimal' and 'float'",
+     "fingerprint": "f3f9cfc988642002",
+     "git_sha": "unknown",
+     "scenario_id": "pii-canary",
+     "preview": true,
+     "simulated_input": {
+      "method": "POST",
+      "path": "/checkout",
+      "route_template": "/checkout",
+      "query": {},
+      "headers": {
+       "host": "testserver",
+       "accept": "*/*",
+       "accept-encoding": "gzip, deflate",
+       "connection": "keep-alive",
+       "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjYW5hcnkifQ.c2lnbmF0dXJlLWNhbmFyeQ",
+       "user-agent": "KurtaCo-Android/5.9.1",
+       "x-request-id": "req-7d1c0b52",
+       "content-length": "260",
+       "content-type": "application/json"
+      },
+      "body": {
+       "customer": {
+        "name": "Priya Sharma",
+        "email": "canary.user@example.org",
+        "phone": "+91 98765 43210",
+        "pan": "ABCDE1234F"
+       },
+       "items": [
+        {
+         "sku": "HOODIE-GRY-L",
+         "qty": 1
+        }
+       ],
+       "coupon_code": "NEWYEAR15",
+       "payment": {
+        "method": "CARD",
+        "card_number": "4111 1111 1111 1111",
+        "upi_id": null
+       }
+      },
+      "body_encoding": "json",
+      "client_ip": "49.36.12.7"
+     },
+     "status": "PII_BLOCKED",
+     "history": [
+      {
+       "status": "CAPTURED",
+       "at": "2026-12-18T07:39:01.379Z",
+       "actor": "btm-ingest"
+      },
+      {
+       "status": "PII_BLOCKED",
+       "at": "2026-12-18T07:39:02.279Z",
+       "actor": "stepfunctions"
+      }
+     ],
+     "has_task_token": false,
+     "pii_verdict": "BLOCKED"
+    }
+   ],
+   "snapshot": null,
+   "simulated_input": {
+    "method": "POST",
+    "path": "/checkout",
+    "route_template": "/checkout",
+    "query": {},
+    "headers": {
+     "host": "testserver",
+     "accept": "*/*",
+     "accept-encoding": "gzip, deflate",
+     "connection": "keep-alive",
+     "authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjYW5hcnkifQ.c2lnbmF0dXJlLWNhbmFyeQ",
+     "user-agent": "KurtaCo-Android/5.9.1",
+     "x-request-id": "req-7d1c0b52",
+     "content-length": "260",
+     "content-type": "application/json"
+    },
+    "body": {
+     "customer": {
+      "name": "Priya Sharma",
+      "email": "canary.user@example.org",
+      "phone": "+91 98765 43210",
+      "pan": "ABCDE1234F"
+     },
+     "items": [
+      {
+       "sku": "HOODIE-GRY-L",
+       "qty": 1
+      }
+     ],
+     "coupon_code": "NEWYEAR15",
+     "payment": {
+      "method": "CARD",
+      "card_number": "4111 1111 1111 1111",
+      "upi_id": null
+     }
+    },
+    "body_encoding": "json",
+    "client_ip": "49.36.12.7"
+   }
+  }
+ }
+}
