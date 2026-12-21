@@ -8,6 +8,8 @@ In this example, replaying the crash means trying the same order on a test versi
 
 The demo uses a fictional shop called Kurta & Co. All orders are simulated. No one was charged.
 
+**[How I built Bug Time Machine on AWS](https://builder.aws.com/content/3NgWlGFnmnwzDM9X8uNnONJtjSt/how-i-built-bug-time-machine-on-aws-to-catch-bugs-that-developers-think-theyve-fixed)** · Read the story on AWS Builder Center.
+
 [Watch the demo on YouTube (2:43)](https://youtu.be/IOodzMTelwE) · [Try the recorded checkout](https://d3mmqpd155h0c0.cloudfront.net/)
 
 [Download MP4](https://raw.githubusercontent.com/PixelCode01/Bug-Time-Machine/main/docs/winter-hacks-charon.mp4) · [Captions](docs/winter-hacks-charon.srt) · [Inspect all 100 cases](dashboard/demo/matrix.json) · [Download the first failing case](https://d3mmqpd155h0c0.cloudfront.net/demo/newyear15.zip)
